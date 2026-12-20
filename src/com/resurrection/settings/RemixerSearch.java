@@ -1,6 +1,7 @@
 package com.resurrection.settings;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.XmlResourceParser;
 import android.os.Bundle;
 import android.provider.SearchIndexableResource;
@@ -56,6 +57,8 @@ public class RemixerSearch {
     /** Result keys for entries that open a screen: the entry's key after this. */
     static final String OPEN_PREFIX = "remixer_open:";
     static final String ACTION_OPEN = "com.resurrection.settings.action.SEARCH_OPEN";
+    /** The hub card that opens RR Backup. */
+    static final String KEY_BACKUP = "remixer_backup";
 
     private static final class Page {
         final int xml;
@@ -146,6 +149,20 @@ public class RemixerSearch {
                     raw.intentTargetClass = RemixerSearchTrampoline.class.getName();
                     raws.add(raw);
                 }
+            }
+            // The hub's Backup card opens RR Backup, which only official builds ship.
+            final Intent backup = RemixerSection.intentFor(context, KEY_BACKUP);
+            if (backup != null) {
+                final SearchIndexableRaw raw = new SearchIndexableRaw(context);
+                raw.key = OPEN_PREFIX + KEY_BACKUP;
+                raw.title = context.getString(R.string.remixer_backup);
+                raw.summaryOn = context.getString(R.string.remixer_backup_summary);
+                raw.keywords = context.getString(R.string.remixer_backup_keywords);
+                raw.screenTitle = context.getString(R.string.remixer_app_name);
+                raw.intentAction = ACTION_OPEN;
+                raw.intentTargetPackage = context.getPackageName();
+                raw.intentTargetClass = RemixerSearchTrampoline.class.getName();
+                raws.add(raw);
             }
             return raws;
         }

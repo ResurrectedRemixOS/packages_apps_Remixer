@@ -546,6 +546,8 @@ public class RemixerSection extends SettingsPreferenceFragment {
         switch (key) {
             case "remixer_fonts":
                 return new Intent(context, FontActivity.class);
+            case RemixerSearch.KEY_BACKUP:
+                return RRBackupApp.available(context) ? RRBackupApp.intent() : null;
             case "remixer_haptics":
                 return new Intent(context, HapticRemixActivity.class);
             case "remixer_wallpapers":

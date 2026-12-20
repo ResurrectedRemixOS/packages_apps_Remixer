@@ -115,6 +115,7 @@
     <string name="nav_category_bar">Bar and buttons</string>
     <string name="remixer_backup">Backup</string>
     <string name="remixer_backup_summary">Clean-flash snapshots</string>
+    <string name="remixer_backup_keywords">backup, restore, snapshot, clean flash, google drive, apps, messages, call log, home screen</string>
     <string name="remixer_misc">Miscellaneous</string>
     <string name="remixer_misc_summary">Volume, backup, spoofing, scrolling and USB</string>
     <string name="misc_category_volume">Volume</string>
