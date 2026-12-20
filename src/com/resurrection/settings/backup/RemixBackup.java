@@ -35,6 +35,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
 import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
@@ -236,6 +238,14 @@ public final class RemixBackup {
 
     /** The whole backup as JSON, with only the parts that are switched on. */
     static JSONObject build(Context context) throws Exception {
+        return build(context, false);
+    }
+
+    /**
+     * The whole backup as JSON. With everything set it skips the part switches and takes the
+     * header photo too, as RR Backup snapshots do.
+     */
+    static JSONObject build(Context context, boolean everything) throws Exception {
         ContentResolver resolver = context.getContentResolver();
         XmlKeys xml = xmlKeys(context);
         JSONObject system = new JSONObject();
@@ -244,7 +254,7 @@ public final class RemixBackup {
             while (cursor != null && cursor.moveToNext()) {
                 String key = cursor.getString(0);
                 if (key == null || !allowedSystem(key, xml)) continue;
-                if (!included(context, systemPart(key))) continue;
+                if (!everything && !included(context, systemPart(key))) continue;
                 if (HEADER_FILE.equals(key)) continue; // Only as the photo, below.
                 String value = Settings.System.getStringForUser(resolver, key,
                         UserHandle.USER_CURRENT);
@@ -264,14 +274,14 @@ public final class RemixBackup {
             }
         }
         for (String key : secureKeys) {
-            if (!included(context, securePart(key))) continue;
+            if (!everything && !included(context, securePart(key))) continue;
             String value = Settings.Secure.getStringForUser(resolver, key, UserHandle.USER_CURRENT);
             if (value != null) secure.put(key, value);
         }
         JSONObject root = new JSONObject().put("format", FORMAT).put("version", 2)
                 .put("created", System.currentTimeMillis())
                 .put("system", system).put("secure", secure);
-        if (included(context, PART_LINEAGE)) {
+        if (everything || included(context, PART_LINEAGE)) {
             JSONObject lineageSystem = new JSONObject();
             for (String key : LineageSettings.System.VALIDATORS.keySet()) {
                 String value = LineageSettings.System.getStringForUser(resolver, key,
@@ -286,11 +296,11 @@ public final class RemixBackup {
             }
             root.put("lineage_system", lineageSystem).put("lineage_secure", lineageSecure);
         }
-        if (included(context, PART_BOOT)) {
+        if (everything || included(context, PART_BOOT)) {
             root.put("props", new JSONObject().put(BOOT_PROP, SystemProperties.get(BOOT_PROP, "0")));
         }
-        if (included(context, PART_HEADER) && Settings.System.getIntForUser(resolver, KEY_PHOTO, 0,
-                UserHandle.USER_CURRENT) == 1) {
+        if (everything || (included(context, PART_HEADER) && Settings.System.getIntForUser(
+                resolver, KEY_PHOTO, 0, UserHandle.USER_CURRENT) == 1)) {
             String photo = headerPhoto(resolver);
             if (photo != null) root.put("header_photo", photo);
         }
@@ -309,25 +319,41 @@ public final class RemixBackup {
 
     static void write(Context context, Uri uri, JSONObject root) throws Exception {
         try (OutputStream out = context.getContentResolver().openOutputStream(uri, "wt")) {
-            out.write(root.toString(2).getBytes(StandardCharsets.UTF_8));
+            write(out, root);
         }
+        saved(context);
+    }
+
+    /** Writes the document to the stream; the caller closes it. */
+    static void write(OutputStream out, JSONObject root) throws Exception {
+        Writer writer = new OutputStreamWriter(out, StandardCharsets.UTF_8);
+        writer.write(root.toString(2));
+        writer.flush();
+    }
+
+    /** Marks now as the last backup; the Updater skips its offer right after one. */
+    static void saved(Context context) {
         Settings.System.putLongForUser(context.getContentResolver(), KEY_LAST,
                 System.currentTimeMillis(), UserHandle.USER_CURRENT);
     }
 
     static JSONObject read(Context context, Uri uri) throws Exception {
-        try (InputStream in = context.getContentResolver().openInputStream(uri);
-                BufferedReader reader = new BufferedReader(
-                        new InputStreamReader(in, StandardCharsets.UTF_8))) {
-            StringBuilder text = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null && text.length() < 8_000_000) {
-                text.append(line).append('\n');
-            }
-            JSONObject root = new JSONObject(text.toString());
-            if (!FORMAT.equals(root.optString("format"))) throw new IllegalArgumentException();
-            return root;
+        try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+            return read(in);
         }
+    }
+
+    /** Reads a document from the stream; the caller closes it. */
+    static JSONObject read(InputStream in) throws Exception {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+        StringBuilder text = new StringBuilder();
+        String line;
+        while ((line = reader.readLine()) != null && text.length() < 8_000_000) {
+            text.append(line).append('\n');
+        }
+        JSONObject root = new JSONObject(text.toString());
+        if (!FORMAT.equals(root.optString("format"))) throw new IllegalArgumentException();
+        return root;
     }
 
     static String fileName() {

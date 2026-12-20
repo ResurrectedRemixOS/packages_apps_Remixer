@@ -27,6 +27,7 @@ import com.android.settings.gestures.PowerMenuSettingsUtils;
 import com.android.settingslib.utils.ThreadUtils;
 import com.android.settingslib.widget.LayoutPreference;
 import com.resurrection.settings.aod.AodSettings;
+import com.resurrection.settings.backup.RRBackupApp;
 import com.resurrection.settings.charging.ChargingAnimationActivity;
 import com.resurrection.settings.charging.ChargingEffectsActivity;
 import com.resurrection.settings.haptics.HapticRemixActivity;
@@ -192,6 +193,8 @@ public class RemixerSection extends SettingsPreferenceFragment {
                 PowerMenuSettingsUtils.isLongPressPowerSettingAvailable(context));
         addUnless(keys, "misc_flash_call", context.getPackageManager()
                 .hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH));
+        // RR Backup snapshots carry the customizations; the page stays for links into it.
+        addUnless(keys, "misc_backup", !RRBackupApp.available(context));
         return keys;
     }
 

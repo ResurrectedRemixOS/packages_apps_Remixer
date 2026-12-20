@@ -16,6 +16,7 @@ import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.search.SearchIndexableRaw;
 import com.resurrection.settings.aod.AodSettings;
 import com.resurrection.settings.backup.BackupSettings;
+import com.resurrection.settings.backup.RRBackupApp;
 import com.resurrection.settings.chargereport.ChargeReportSettings;
 import com.resurrection.settings.depth.DepthSettings;
 import com.resurrection.settings.display.EyeComfortSettings;
@@ -78,7 +79,9 @@ public class RemixerSearch {
         if (QuickSwitchSettings.isAvailable()) {
             pages.add(new Page(R.xml.remixer_quick_switch, QuickSwitchSettings.class));
         }
-        pages.add(new Page(R.xml.remixer_backup, BackupSettings.class));
+        if (!RRBackupApp.available(context)) {
+            pages.add(new Page(R.xml.remixer_backup, BackupSettings.class));
+        }
         pages.add(new Page(R.xml.remixer_charge_report, ChargeReportSettings.class));
         pages.add(new Page(R.xml.remixer_depth, DepthSettings.class));
         pages.add(new Page(R.xml.remixer_dual_row, DualRowSettings.class));
