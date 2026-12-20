@@ -27,6 +27,7 @@ import androidx.core.graphics.ColorUtils;
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
 import com.android.settingslib.utils.ThreadUtils;
+import com.resurrection.settings.backup.RRBackupApp;
 import com.resurrection.settings.gaming.GamingSettings;
 
 /**
@@ -53,9 +54,11 @@ public class RemixerHubView extends LinearLayout {
     private static final Section GAMING = new Section("gaming", R.string.remixer_gaming,
             R.string.remixer_gaming_summary, HubPreviewView.GAMING, GamingSettings.HUE_OFFSET,
             GamingSettings.class.getName());
+    /** Opens RR Backup; only official builds ship it. */
+    private static final Section BACKUP = new Section("backup", R.string.remixer_backup,
+            R.string.remixer_backup_summary, HubPreviewView.BACKUP, -128, RRBackupApp.intent());
     private static final Section MISC = new Section("misc", R.string.remixer_misc,
             R.string.remixer_misc_summary, HubPreviewView.MISC, 128);
-    private static final Section[] WIDE = {GAMING, MISC};
 
     private final boolean mNight;
     private final int mSurface;
@@ -171,7 +174,9 @@ public class RemixerHubView extends LinearLayout {
             bindCard(card, SECTIONS[i], accent);
             row.addView(card, lp);
         }
-        for (Section section : WIDE) {
+        Section[] wideCards = RRBackupApp.available(context)
+                ? new Section[] {GAMING, BACKUP, MISC} : new Section[] {GAMING, MISC};
+        for (Section section : wideCards) {
             View wide = inflater.inflate(R.layout.remixer_hub_wide, grid, false);
             LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -232,6 +237,10 @@ public class RemixerHubView extends LinearLayout {
                 section == GAMING ? GamingSettings.summary(context) : section.summary);
         card.setContentDescription(context.getString(section.title));
         card.setOnClickListener(v -> {
+            if (section.intent != null) {
+                start(new Intent(section.intent));
+                return;
+            }
             Bundle args = new Bundle();
             args.putString("section", section.key);
             new SubSettingLauncher(context)
@@ -277,18 +286,30 @@ public class RemixerHubView extends LinearLayout {
         final int kind;
         final float hueOffset;
         final String fragment;
+        /** Set for a card that opens another app instead of a Remixer page. */
+        final Intent intent;
 
         Section(String key, int title, int summary, int kind, float hueOffset) {
             this(key, title, summary, kind, hueOffset, RemixerSection.class.getName());
         }
 
         Section(String key, int title, int summary, int kind, float hueOffset, String fragment) {
+            this(key, title, summary, kind, hueOffset, fragment, null);
+        }
+
+        Section(String key, int title, int summary, int kind, float hueOffset, Intent intent) {
+            this(key, title, summary, kind, hueOffset, null, intent);
+        }
+
+        private Section(String key, int title, int summary, int kind, float hueOffset,
+                String fragment, Intent intent) {
             this.key = key;
             this.title = title;
             this.summary = summary;
             this.kind = kind;
             this.hueOffset = hueOffset;
             this.fragment = fragment;
+            this.intent = intent;
         }
     }
 }

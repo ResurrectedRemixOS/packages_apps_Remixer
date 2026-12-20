@@ -113,6 +113,8 @@
     <string name="nav_category_gestures">Gestures</string>
     <string name="nav_category_multitasking">Multitasking</string>
     <string name="nav_category_bar">Bar and buttons</string>
+    <string name="remixer_backup">Backup</string>
+    <string name="remixer_backup_summary">Clean-flash snapshots</string>
     <string name="remixer_misc">Miscellaneous</string>
     <string name="remixer_misc_summary">Volume, backup, spoofing, scrolling and USB</string>
     <string name="misc_category_volume">Volume</string>
@@ -143,6 +145,8 @@
     <string name="remixer_preview_traffic" translatable="false">\u2193 2.4 MB/s</string>
     <string name="remixer_preview_pif" translatable="false">Play Integrity Fix</string>
     <string name="remixer_preview_trickystore" translatable="false">TrickyStore</string>
+    <string name="remixer_preview_backup_apps" translatable="false">42 apps</string>
+    <string name="remixer_preview_backup_size" translatable="false">14.0 GB</string>
 
     <string name="remixer_fonts">Fonts</string>
     <string name="remixer_fonts_summary">System font</string>

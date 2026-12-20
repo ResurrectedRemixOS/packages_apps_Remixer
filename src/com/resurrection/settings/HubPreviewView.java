@@ -35,6 +35,7 @@ public class HubPreviewView extends View {
     public static final int NAVIGATION = 5;
     public static final int MISC = 6;
     public static final int GAMING = 7;
+    public static final int BACKUP = 8;
 
     /** Pulse bar heights in dp, left to right. */
     private static final long FRAME_MS = 16;
@@ -49,6 +50,7 @@ public class HubPreviewView extends View {
     private static final String WIFI = "M3 9.5a13 13 0 0 1 18 0 M6.5 13a8 8 0 0 1 11 0 "
             + "M10 16.5a3 3 0 0 1 4 0";
     private static final String SHIELD = "M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z M9 12l2 2 4-4";
+    private static final String CHECK = "M5 12.5l5 5 9.5-10";
     private static final String FINGERPRINT = "M7 10a5 5 0 0 1 10 0v2 M9.5 10.5a2.5 2.5 0 0 1 5 0V14"
             + "a6 6 0 0 1-1.2 3.6 M12 10.5v4a7 7 0 0 1-2 4.8 M5 14v-3";
 
@@ -180,6 +182,9 @@ public class HubPreviewView extends View {
                 break;
             case GAMING:
                 drawGaming(canvas, w, h);
+                break;
+            case BACKUP:
+                drawBackup(canvas, w, h);
                 break;
             default:
                 drawMisc(canvas, w, h);
@@ -371,10 +376,34 @@ public class HubPreviewView extends View {
                 top + dp(35), 0x1AFFFFFF, 2);
     }
 
-    /** Draws a pill with optional leading mark (1 shield, 2 dot); returns its right edge. */
+    /** A finished snapshot ring with its app count and size. */
+    private void drawBackup(Canvas canvas, float w, float h) {
+        float cx = dp(32);
+        float cy = h / 2;
+        float r = dp(18);
+        mLine.setStrokeWidth(dp(5));
+        mLine.setColor(0x29FFFFFF);
+        canvas.drawCircle(cx, cy, r, mLine);
+        mLine.setColor(mHi);
+        mRect.set(cx - r, cy - r, cx + r, cy + r);
+        canvas.drawArc(mRect, -90, 360 * 0.76f, false, mLine);
+        icon(canvas, CHECK, cx - dp(12), cy - dp(12), dp(24), 24, 2.4f, Color.WHITE);
+        float top = h / 2 - dp(22.5f);
+        pill(canvas, getContext().getString(R.string.remixer_preview_backup_apps), dp(62),
+                top + dp(10), mSoft, 0, 9.5f);
+        pill(canvas, getContext().getString(R.string.remixer_preview_backup_size), dp(62),
+                top + dp(35), 0x1AFFFFFF, 0, 9.5f);
+    }
+
     private float pill(Canvas canvas, String label, float x, float cy, int color, int lead) {
+        return pill(canvas, label, x, cy, color, lead, lead == 0 ? 10 : 9.5f);
+    }
+
+    /** Draws a pill with optional leading mark (1 shield, 2 dot); returns its right edge. */
+    private float pill(Canvas canvas, String label, float x, float cy, int color, int lead,
+            float sizeDp) {
         mText.setTypeface(Typeface.DEFAULT_BOLD);
-        mText.setTextSize(dp(lead == 0 ? 10 : 9.5f));
+        mText.setTextSize(dp(sizeDp));
         float leadW = lead == 0 ? 0 : dp(lead == 1 ? 11 : 7) + dp(6);
         float width = dp(16) + leadW + mText.measureText(label);
         mRect.set(x, cy - dp(10), x + width, cy + dp(10));
@@ -386,8 +415,8 @@ public class HubPreviewView extends View {
             mFill.setColor(mHi);
             canvas.drawCircle(tx + dp(3.5f), cy, dp(3.5f), mFill);
         }
-        text(canvas, label, tx + leadW, cy, lead == 0 ? 10 : 9.5f, Typeface.DEFAULT_BOLD,
-                Color.WHITE, Paint.Align.LEFT);
+        text(canvas, label, tx + leadW, cy, sizeDp, Typeface.DEFAULT_BOLD, Color.WHITE,
+                Paint.Align.LEFT);
         return x + width;
     }
 
