@@ -23,6 +23,7 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.display.CustomizableLockScreenUtils;
+import com.android.settings.gestures.PowerMenuSettingsUtils;
 import com.android.settingslib.utils.ThreadUtils;
 import com.android.settingslib.widget.LayoutPreference;
 import com.resurrection.settings.aod.AodSettings;
@@ -187,6 +188,8 @@ public class RemixerSection extends SettingsPreferenceFragment {
         addUnless(keys, "remixer_aod", AodSettings.isAvailable(context));
         addUnless(keys, "remixer_now_playing", NowPlayingActivity.isAvailable(context));
         addUnless(keys, "doze_tap_gesture_ambient", tapAmbientAvailable(context));
+        addUnless(keys, "power_button_hold",
+                PowerMenuSettingsUtils.isLongPressPowerSettingAvailable(context));
         addUnless(keys, "misc_flash_call", context.getPackageManager()
                 .hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH));
         return keys;
@@ -216,6 +219,7 @@ public class RemixerSection extends SettingsPreferenceFragment {
         }
         bindTapAmbient();
         bindFlashOnCall();
+        bindPowerHold();
 
         bindVisibility("status_bar_clock_date_display", value -> !"0".equals(value),
                 "status_bar_clock_date_position", "status_bar_clock_date_style",
@@ -279,6 +283,16 @@ public class RemixerSection extends SettingsPreferenceFragment {
             apply.accept((String) value);
             return true;
         });
+    }
+
+    private void bindPowerHold() {
+        final ListPreference hold = findPreference("power_button_hold");
+        if (hold == null) {
+            return;
+        }
+        hold.setOnPreferenceChangeListener((preference, value) -> "assistant".equals(value)
+                ? PowerMenuSettingsUtils.setLongPressPowerForAssistant(getContext())
+                : PowerMenuSettingsUtils.setLongPressPowerForPowerMenu(getContext()));
     }
 
     private void remove(String key) {
@@ -393,6 +407,11 @@ public class RemixerSection extends SettingsPreferenceFragment {
         final Preference volumePage = findPreference("volume_page");
         if (volumePage != null) {
             volumePage.setSummary(VolumePanelActivity.currentName(getContext()));
+        }
+        final ListPreference powerHold = findPreference("power_button_hold");
+        if (powerHold != null) {
+            powerHold.setValue(PowerMenuSettingsUtils.isLongPressPowerForAssistantEnabled(
+                    getContext()) ? "assistant" : "menu");
         }
         final Preference eyeComfort = findPreference("eye_comfort_page");
         if (eyeComfort != null) {
