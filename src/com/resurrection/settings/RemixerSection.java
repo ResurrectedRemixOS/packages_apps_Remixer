@@ -351,6 +351,10 @@ public class RemixerSection extends SettingsPreferenceFragment {
         if (quickLaunch != null) {
             quickLaunch.setSummary(QuickLaunchActivity.summary(getContext()));
         }
+        final Preference sensitiveTiles = findPreference(SensitiveTiles.KEY);
+        if (sensitiveTiles != null) {
+            SensitiveTiles.bind(sensitiveTiles);
+        }
         final Preference shortcuts = findPreference("remixer_lockscreen_shortcuts");
         if (shortcuts != null) {
             final Context context = getContext();

@@ -151,4 +151,32 @@
             android:defaultValue="true" />
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="lock_category_security"
+        android:title="@string/lock_category_security">
+
+        <lineageos.preference.SecureSettingSwitchPreference
+            android:key="rr_lockscreen_qs_disabled"
+            android:title="@string/lockscreen_qs_disabled_title"
+            android:summary="@string/lockscreen_qs_disabled_summary"
+            android:defaultValue="false" />
+
+        <lineageos.preference.SecureSettingSwitchPreference
+            android:key="rr_qs_tiles_require_unlock"
+            android:title="@string/qs_tiles_require_unlock_title"
+            android:summary="@string/qs_tiles_require_unlock_summary"
+            android:defaultValue="true" />
+
+        <Preference
+            android:key="rr_qs_sensitive_tiles"
+            android:title="@string/sensitive_tiles_title"
+            android:dependency="rr_qs_tiles_require_unlock" />
+
+        <lineageos.preference.SecureSettingSwitchPreference
+            android:key="rr_power_menu_require_unlock"
+            android:title="@string/power_menu_require_unlock_title"
+            android:summary="@string/power_menu_require_unlock_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
 </PreferenceScreen>
