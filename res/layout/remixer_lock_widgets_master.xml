@@ -29,8 +29,8 @@
 
         <com.resurrection.settings.lockwidgets.LockWidgetsSwitchView
             android:id="@+id/lw_master_switch"
-            android:layout_width="52dp"
-            android:layout_height="32dp"
+            android:layout_width="50dp"
+            android:layout_height="30dp"
             android:layout_marginStart="12dp"
             android:importantForAccessibility="no" />
     </LinearLayout>

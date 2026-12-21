@@ -17,8 +17,6 @@ import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.InsetDrawable
-import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.RippleDrawable
 import android.graphics.drawable.StateListDrawable
 import android.os.Bundle
@@ -28,10 +26,14 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.animation.PathInterpolator
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.SeekBar
 import android.widget.Switch
@@ -39,6 +41,9 @@ import android.widget.TextView
 import androidx.core.graphics.ColorUtils
 import com.android.internal.R as InternalR
 import com.android.internal.util.catalyxx.GlassSettings
+import com.android.settings.R
+import com.android.systemui.rr.lockwidgets.render.LockWidgetBoard
+import com.android.systemui.rr.lockwidgets.render.LockWidgetIcons
 import com.resurrection.settings.iconcolor.IconColors
 import kotlin.math.roundToInt
 
@@ -52,12 +57,9 @@ internal class LockWidgetsUi(context: Context) {
     val cardBg: Int = context.getColor(InternalR.color.materialColorSurfaceContainer)
     val cardStroke: Int = context.getColor(InternalR.color.materialColorOutlineVariant)
     val trackBg: Int
-    val divider: Int
     val ripple: Int
     val accentRipple: Int
-    val accentTint: Int
     val switchOffTrack: Int
-    val switchOffThumb: Int
     private val hue: Float
     private val sat: Float
 
@@ -71,12 +73,9 @@ internal class LockWidgetsUi(context: Context) {
         val whiteContrast = ColorUtils.calculateContrast(Color.WHITE, accent)
         onAccent = if (darkContrast >= whiteContrast) darkInk else Color.WHITE
         trackBg = ColorUtils.compositeColors(ColorUtils.setAlphaComponent(text, 0x10), cardBg)
-        divider = ColorUtils.setAlphaComponent(text, 0x10)
         ripple = ColorUtils.setAlphaComponent(text, 0x20)
         accentRipple = ColorUtils.setAlphaComponent(accent, 0x24)
-        accentTint = ColorUtils.setAlphaComponent(accent, 0x33)
-        switchOffTrack = ColorUtils.compositeColors(ColorUtils.setAlphaComponent(text, 0x16), cardBg)
-        switchOffThumb = ColorUtils.setAlphaComponent(muted, 0xC8)
+        switchOffTrack = ColorUtils.compositeColors(ColorUtils.setAlphaComponent(text, 0x29), cardBg)
     }
 
     fun dp(value: Float): Int = (value * density).roundToInt()
@@ -159,170 +158,72 @@ internal class LockWidgetsUi(context: Context) {
         }
     }
 
-    fun thumbnailRingBackground(): Drawable {
-        val outer =
-            GradientDrawable().apply {
-                cornerRadius = dpF(19f)
-                setColor(Color.TRANSPARENT)
-                setStroke(dp(2.5f), accent)
-            }
-        val inner =
-            GradientDrawable().apply {
-                cornerRadius = dpF(16.5f)
-                setColor(Color.TRANSPARENT)
-                setStroke(dp(2.5f), cardBg)
-            }
-        val selectedLayer =
-            LayerDrawable(arrayOf(outer, inner)).apply {
-                val inset = dp(2.5f)
-                setLayerInset(1, inset, inset, inset, inset)
-            }
-        val unselectedStroke =
-            GradientDrawable().apply {
-                cornerRadius = dpF(15f)
-                setColor(Color.TRANSPARENT)
-                setStroke(dp(1f), cardStroke)
-            }
-        val unselectedLayer = InsetDrawable(unselectedStroke, dp(4f))
+    fun chip(context: Context, label: CharSequence): TextView =
+        TextView(context).apply {
+            text = label
+            gravity = Gravity.CENTER
+            isSingleLine = true
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            typeface = typeface(650)
+            setTextColor(selectedList(onAccent, this@LockWidgetsUi.text))
+            minimumHeight = dp(44f)
+            setPadding(dp(15f), 0, dp(15f), 0)
+            background =
+                RippleDrawable(
+                    ColorStateList.valueOf(ripple),
+                    GradientDrawable().apply {
+                        cornerRadius = dpF(22f)
+                        color = selectedList(accent, Color.TRANSPARENT)
+                        setStroke(dp(1f), selectedList(accent, cardStroke))
+                    },
+                    shape(Color.WHITE, 22f),
+                )
+            accessibilityDelegate = RADIO
+        }
+
+    fun shape(color: Int, radiusDp: Float): GradientDrawable =
+        GradientDrawable().apply {
+            setColor(color)
+            cornerRadius = dpF(radiusDp)
+        }
+
+    fun rowBackground(): Drawable =
+        RippleDrawable(ColorStateList.valueOf(ripple), shape(cardBg, 20f), null)
+
+    fun roundButtonBackground(): Drawable =
+        RippleDrawable(ColorStateList.valueOf(ripple), shape(cardBg, 22f), null)
+
+    fun accentButtonBackground(): Drawable =
+        RippleDrawable(
+            ColorStateList.valueOf(ColorUtils.setAlphaComponent(onAccent, 0x33)),
+            shape(accent, 26f),
+            null,
+        )
+
+    fun deckBackground(): Drawable {
         val states =
             StateListDrawable().apply {
-                addState(intArrayOf(android.R.attr.state_selected), selectedLayer)
-                addState(intArrayOf(), unselectedLayer)
+                addState(
+                    intArrayOf(android.R.attr.state_selected),
+                    shape(cardBg, 20f).apply { setStroke(dp(2f), accent) },
+                )
+                addState(intArrayOf(), shape(cardBg, 20f))
             }
-        val mask =
-            GradientDrawable().apply {
-                cornerRadius = dpF(19f)
-                setColor(Color.WHITE)
-            }
-        return RippleDrawable(ColorStateList.valueOf(ripple), states, mask)
+        return RippleDrawable(ColorStateList.valueOf(ripple), states, shape(Color.WHITE, 20f))
     }
 
-    fun pickerCircleBackground(): Drawable {
-        val fill = selectedList(accent, trackBg)
-        val outerRing = selectedList(accent, Color.TRANSPARENT)
-        val innerGap = selectedList(cardBg, Color.TRANSPARENT)
-        val outer =
-            GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(Color.TRANSPARENT)
-                setStroke(dp(2f), outerRing)
-            }
-        val mid =
-            GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(Color.TRANSPARENT)
-                setStroke(dp(2f), innerGap)
-            }
-        val core =
-            GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                color = fill
-            }
-        val layers =
-            LayerDrawable(arrayOf(outer, mid, core)).apply {
-                val i1 = dp(2f)
-                val i2 = dp(4f)
-                setLayerInset(1, i1, i1, i1, i1)
-                setLayerInset(2, i2, i2, i2, i2)
-            }
-        val mask =
-            GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(Color.WHITE)
-            }
-        return RippleDrawable(ColorStateList.valueOf(ripple), layers, mask)
-    }
-
-    fun badgeBackground(selected: Boolean): GradientDrawable =
+    fun deckCircleBackground(): GradientDrawable =
         GradientDrawable().apply {
             shape = GradientDrawable.OVAL
-            setColor(if (selected) accent else cardStroke)
+            color = selectedList(accent, ColorUtils.setAlphaComponent(this@LockWidgetsUi.text, 0x17))
         }
 
-    fun slotBackground(): Drawable {
-        val outer =
-            GradientDrawable().apply {
-                cornerRadius = dpF(26f)
-                setColor(Color.TRANSPARENT)
-                setStroke(dp(2f), accent)
-            }
-        val mid =
-            GradientDrawable().apply {
-                cornerRadius = dpF(24f)
-                setColor(Color.TRANSPARENT)
-                setStroke(dp(2f), cardBg)
-            }
-        val core =
-            GradientDrawable().apply {
-                cornerRadius = dpF(22f)
-                setColor(accentTint)
-            }
-        val selectedLayer =
-            LayerDrawable(arrayOf(outer, mid, core)).apply {
-                val i1 = dp(2f)
-                val i2 = dp(4f)
-                setLayerInset(1, i1, i1, i1, i1)
-                setLayerInset(2, i2, i2, i2, i2)
-            }
-        val emptyLayer =
-            InsetDrawable(
-                GradientDrawable().apply {
-                    cornerRadius = dpF(22f)
-                    setColor(Color.TRANSPARENT)
-                    setStroke(dp(1.5f), cardStroke, dpF(5f), dpF(4f))
-                },
-                dp(2f),
+    fun boardBackground(): GradientDrawable =
+        GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(0xFF1A0F30.toInt(), 0xFF4B2045.toInt()),
             )
-        val filledLayer =
-            InsetDrawable(
-                GradientDrawable().apply {
-                    cornerRadius = dpF(22f)
-                    setColor(trackBg)
-                    setStroke(dp(1f), cardStroke)
-                },
-                dp(2f),
-            )
-        val states =
-            StateListDrawable().apply {
-                addState(intArrayOf(android.R.attr.state_selected), selectedLayer)
-                addState(intArrayOf(android.R.attr.state_activated), emptyLayer)
-                addState(intArrayOf(), filledLayer)
-            }
-        val mask =
-            GradientDrawable().apply {
-                cornerRadius = dpF(24f)
-                setColor(Color.WHITE)
-            }
-        return RippleDrawable(ColorStateList.valueOf(ripple), states, mask)
-    }
-
-    fun slotBadgeBackground(): GradientDrawable =
-        GradientDrawable().apply {
-            shape = GradientDrawable.OVAL
-            color = selectedList(accent, cardStroke)
-        }
-
-    fun rowRipple(): Drawable {
-        val mask =
-            GradientDrawable().apply {
-                cornerRadius = dpF(14f)
-                setColor(Color.WHITE)
-            }
-        return RippleDrawable(ColorStateList.valueOf(ripple), null, mask)
-    }
-
-    fun stageChipBackground(): GradientDrawable =
-        GradientDrawable().apply {
-            setColor(0x59000000)
-            cornerRadius = dpF(12f)
-        }
-
-    fun stageDot(): GradientDrawable =
-        GradientDrawable().apply {
-            shape = GradientDrawable.OVAL
-            setColor(accent)
-            setSize(dp(7f), dp(7f))
-        }
+            .apply { cornerRadius = dpF(26f) }
 
     fun textButtonBackground(): Drawable {
         val mask =
@@ -360,6 +261,17 @@ internal class LockWidgetsUi(context: Context) {
                 }
             }
 
+        val BUTTON: View.AccessibilityDelegate =
+            object : View.AccessibilityDelegate() {
+                override fun onInitializeAccessibilityNodeInfo(
+                    host: View,
+                    info: AccessibilityNodeInfo,
+                ) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    info.className = Button::class.java.name
+                }
+            }
+
         fun selectedList(on: Int, off: Int): ColorStateList =
             ColorStateList(
                 arrayOf(intArrayOf(android.R.attr.state_selected), intArrayOf()),
@@ -378,12 +290,7 @@ constructor(
 
     private val density = resources.displayMetrics.density
     private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val strokePaint =
-        Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.STROKE
-        }
     private val thumbPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val rect = RectF()
 
     private var inverted = false
     private var checked = false
@@ -393,16 +300,14 @@ constructor(
     private var accentColor = 0xFFFF003F.toInt()
     private var onAccentColor = 0xFF2B0710.toInt()
     private var offTrackColor = 0xFF3A3033.toInt()
-    private var offOutlineColor = 0xFF5A4A4E.toInt()
-    private var offThumbColor = 0xFF8F7C80.toInt()
+    private var offThumbColor = 0xFFD6C1C4.toInt()
 
     internal fun applyTheme(ui: LockWidgetsUi, invertedMaster: Boolean) {
         inverted = invertedMaster
         accentColor = ui.accent
         onAccentColor = ui.onAccent
         offTrackColor = ui.switchOffTrack
-        offOutlineColor = ui.cardStroke
-        offThumbColor = ui.switchOffThumb
+        offThumbColor = ui.muted
         invalidate()
     }
 
@@ -447,37 +352,136 @@ constructor(
         val t = progress.coerceIn(0f, 1f)
 
         val onTrack = if (inverted) onAccentColor else accentColor
-        val onThumb = if (inverted) accentColor else Color.WHITE
+        val onThumb = if (inverted) accentColor else onAccentColor
 
         trackPaint.color = ColorUtils.blendARGB(offTrackColor, onTrack, t)
-        rect.set(0f, 0f, w, h)
-        canvas.drawRoundRect(rect, r, r, trackPaint)
+        canvas.drawRoundRect(0f, 0f, w, h, r, r, trackPaint)
 
-        if (t < 0.99f) {
-            val strokeW = 2f * density
-            val half = strokeW / 2f
-            strokePaint.strokeWidth = strokeW
-            strokePaint.color =
-                ColorUtils.setAlphaComponent(
-                    offOutlineColor,
-                    ((1f - t) * Color.alpha(offOutlineColor)).roundToInt(),
-                )
-            rect.set(half, half, w - half, h - half)
-            canvas.drawRoundRect(rect, r - half, r - half, strokePaint)
-        }
-
-        val offRadius = 8f * density
-        val onRadius = 12f * density
-        val thumbRadius = offRadius + (onRadius - offRadius) * t
-        val startCx = 16f * density
-        val endCx = w - 16f * density
-        val cx = startCx + (endCx - startCx) * t
+        val edge = 4f * density
+        val radius = r - edge
+        val from = edge + radius
+        val along = from + (w - 2f * from) * t
         thumbPaint.color = ColorUtils.blendARGB(offThumbColor, onThumb, t)
-        canvas.drawCircle(cx, h / 2f, thumbRadius, thumbPaint)
+        canvas.drawCircle(if (isLayoutRtl) w - along else along, r, radius, thumbPaint)
     }
 
     companion object {
         private val INTERPOLATOR = PathInterpolator(0.2f, 0f, 0f, 1f)
+    }
+}
+
+class LockWidgetsSelectionRow
+@JvmOverloads
+constructor(context: Context, attrs: AttributeSet? = null) : ViewGroup(context, attrs) {
+
+    internal var onSize: ((Int) -> Unit)? = null
+    internal var onRemove: (() -> Unit)? = null
+
+    private val name =
+        TextView(context).apply {
+            isSingleLine = true
+            ellipsize = TextUtils.TruncateAt.END
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+        }
+    private val chips = LinearLayout(context)
+    private val remove =
+        ImageView(context).apply {
+            scaleType = ImageView.ScaleType.CENTER
+            contentDescription = context.getString(R.string.lockscreen_widgets_remove)
+            accessibilityDelegate = LockWidgetsUi.BUTTON
+            setOnClickListener { onRemove?.invoke() }
+        }
+    private var ui: LockWidgetsUi? = null
+    private var sizes: IntArray? = null
+    private val gap = (8f * resources.displayMetrics.density).roundToInt()
+    private val line = (44f * resources.displayMetrics.density).roundToInt()
+    private var stacked = false
+
+    init {
+        addView(name)
+        addView(chips)
+        addView(remove)
+    }
+
+    internal fun applyTheme(next: LockWidgetsUi) {
+        ui = next
+        name.typeface = next.typeface(650)
+        name.setTextColor(next.text)
+        remove.background = next.roundButtonBackground()
+        remove.setImageDrawable(
+            LockWidgetIcons.createDrawable("x", next.dp(20f)).apply { setTint(next.text) }
+        )
+    }
+
+    internal fun bind(label: String, allowed: IntArray?, current: Int) {
+        val theme = ui ?: return
+        name.text = label
+        remove.visibility = if (allowed == null) GONE else VISIBLE
+        if (allowed.contentEquals(sizes).not()) {
+            sizes = allowed
+            chips.removeAllViews()
+            for (size in allowed ?: IntArray(0)) {
+                val chip = theme.chip(context, context.getString(sizeName(size)))
+                chip.tag = size
+                chip.setOnClickListener { if (!it.isSelected) onSize?.invoke(size) }
+                chips.addView(
+                    chip,
+                    LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                        )
+                        .apply { if (chips.childCount > 0) marginStart = gap },
+                )
+            }
+        }
+        for (i in 0 until chips.childCount) {
+            val chip = chips.getChildAt(i)
+            chip.isSelected = chip.tag == current
+            chip.isEnabled = isEnabled
+        }
+        remove.isEnabled = isEnabled
+    }
+
+    private fun sizeName(size: Int): Int =
+        when (size) {
+            LockWidgetBoard.CIRCLE -> R.string.lockscreen_widgets_size_circle
+            LockWidgetBoard.WIDE -> R.string.lockscreen_widgets_size_wide
+            LockWidgetBoard.CARD -> R.string.lockscreen_widgets_size_card
+            else -> R.string.lockscreen_widgets_size_pill
+        }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val width = MeasureSpec.getSize(widthMeasureSpec)
+        val any = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+        name.measure(any, any)
+        chips.measure(any, any)
+        val square = MeasureSpec.makeMeasureSpec(line, MeasureSpec.EXACTLY)
+        remove.measure(square, square)
+        val button = if (remove.visibility == GONE) 0 else line + gap
+        val buttons = button + if (chips.childCount == 0) 0 else chips.measuredWidth + gap
+        stacked = chips.childCount > 0 && name.measuredWidth + buttons > width
+        val room = (width - if (stacked) button else buttons).coerceAtLeast(0)
+        name.measure(MeasureSpec.makeMeasureSpec(room, MeasureSpec.AT_MOST), any)
+        if (stacked) {
+            chips.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.AT_MOST), any)
+        }
+        setMeasuredDimension(width, if (stacked) line * 2 + gap else line)
+    }
+
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        val width = r - l
+        fun place(view: View, start: Int, top: Int) {
+            val left = if (isLayoutRtl) width - start - view.measuredWidth else start
+            view.layout(left, top, left + view.measuredWidth, top + view.measuredHeight)
+        }
+        place(name, 0, (line - name.measuredHeight) / 2)
+        if (remove.visibility != GONE) place(remove, width - line, 0)
+        if (stacked) {
+            place(chips, 0, line + gap)
+        } else {
+            val end = if (remove.visibility == GONE) width else width - line - gap
+            place(chips, end - chips.measuredWidth, 0)
+        }
     }
 }
 

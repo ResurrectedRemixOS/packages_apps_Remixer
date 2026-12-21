@@ -24,7 +24,7 @@ import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
 import com.android.settingslib.utils.ThreadUtils
 import com.android.systemui.rr.lockwidgets.render.LockWidgetIcons
-import com.android.systemui.rr.lockwidgets.render.LockWidgetStyleConfig
+import com.android.systemui.rr.lockwidgets.render.LockWidgetSpec
 import com.android.systemui.rr.lockwidgets.render.LockWidgetsGeometry
 import com.android.systemui.rr.lockwidgets.render.LockWidgetsRowView
 import com.android.systemui.rr.lockwidgets.render.TileInteractionListener
@@ -62,7 +62,8 @@ constructor(
     private val rowView: LockWidgetsRowView
 
     private var state: LockWidgetsStore.State? = null
-    private var onSlotSelected: ((Int) -> Unit)? = null
+    internal var onSelect: ((LockWidgetSpec) -> Unit)? = null
+    internal var onPage: ((Int) -> Unit)? = null
 
     init {
         setWillNotDraw(false)
@@ -86,10 +87,19 @@ constructor(
         lockCanvas = LockScreenBackdropView(context)
         rowView =
             LockWidgetsRowView(context).apply {
+                onPageChanged = { onPage?.invoke(it) }
                 setTileInteractionListener(
                     object : TileInteractionListener {
-                        override fun onTileClick(slotIndex: Int, type: String, view: View) {
-                            onSlotSelected?.invoke(slotIndex)
+                        override fun onTileClick(spec: LockWidgetSpec, part: Int, view: View) {
+                            onSelect?.invoke(spec)
+                        }
+
+                        override fun onTileLevel(
+                            spec: LockWidgetSpec,
+                            level: Float,
+                            done: Boolean,
+                        ) {
+                            if (done) onSelect?.invoke(spec)
                         }
                     }
                 )
@@ -137,34 +147,15 @@ constructor(
         addView(screenContainer)
     }
 
-    fun setOnSlotSelected(listener: ((Int) -> Unit)?) {
-        onSlotSelected = listener
-    }
-
-    internal fun bind(nextState: LockWidgetsStore.State, nextSelectedSlot: Int) {
-        state = nextState
-        val specs = LockWidgetsStore.previewSpecs(context, nextState)
-        val hasVisible = nextState.enabled && nextState.activeSlotCount() > 0
-        rowView.visibility = if (hasVisible) VISIBLE else GONE
-        if (hasVisible) {
-            rowView.update(
-                specs,
-                LockWidgetStyleConfig(
-                    layout = nextState.layout,
-                    size = nextState.size,
-                    tint = nextState.tint,
-                    opacity = nextState.opacity,
-                    material = nextState.material,
-                    isAodOutline = false,
-                    surfaceBlurEnabled = false,
-                    blurRadiusPx = 0,
-                    glassLook = null,
-                    previewGlassFallback = true,
-                    selectedSlotIndex = nextSelectedSlot,
-                ),
-            )
+    internal fun bind(next: LockWidgetsStore.State, specs: List<LockWidgetSpec>, page: Int) {
+        state = next
+        val shown = next.enabled && specs.isNotEmpty()
+        rowView.visibility = if (shown) VISIBLE else GONE
+        if (shown) {
+            rowView.update(specs, next.style())
+            if (page < rowView.pageCount && page != rowView.page) rowView.showPage(page, true)
         }
-        lockCanvas.setState(nextState, hasVisible)
+        lockCanvas.setState(next, shown)
         screenContainer.getChildAt(0)?.requestLayout()
     }
 
@@ -307,7 +298,7 @@ constructor(
             drawBackdrop(canvas, w, h, d)
             drawStatusBar(canvas, w, d)
 
-            val smallClock = st?.placedUnderClock == true
+            val smallClock = st?.smallClock == true
             if (smallClock) {
                 drawSmallClock(canvas, d)
                 drawSampleNotification(canvas, w, d)
@@ -415,12 +406,16 @@ constructor(
 
         private fun drawSampleNotification(canvas: Canvas, w: Float, d: Float) {
             val topDp =
-                if (widgetsVisible && widgetsHeightDp > 0f) {
+                if (widgetsVisible && widgetsHeightDp > 0f && state?.placedUnderClock == true) {
                     widgetsTopDp + widgetsHeightDp + 16f
                 } else {
                     SMALL_CLOCK_BLOCK_BOTTOM_DP + 16f
                 }
             if (topDp + 64f > UDFPS_TOP_DP - 16f) return
+            if (widgetsVisible && widgetsTopDp in SMALL_CLOCK_BLOCK_BOTTOM_DP..topDp + 72f &&
+                state?.placedUnderClock == false) {
+                return
+            }
             rect.set(20f * d, topDp * d, w - 20f * d, (topDp + 64f) * d)
             fillPaint.color = 0x521E1619
             canvas.drawRoundRect(rect, 22f * d, 22f * d, fillPaint)

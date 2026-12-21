@@ -13,28 +13,50 @@
         app:allowDividerBelow="false" />
 
     <com.android.settingslib.widget.LayoutPreference
-        android:key="lockscreen_widgets_layout"
-        android:title="@string/lockscreen_widgets_layout_title"
-        android:summary="@string/lockscreen_widgets_layout_summary"
-        android:layout="@layout/remixer_lock_widgets_layout_card"
+        android:key="lockscreen_widgets_boards"
+        android:title="@string/lockscreen_widgets_boards_title"
+        android:summary="@string/lockscreen_widgets_boards_summary"
+        android:layout="@layout/remixer_lock_widgets_section"
         android:selectable="false"
         app:allowDividerAbove="false"
-        app:allowDividerBelow="false" />
+        app:allowDividerBelow="false"
+        app:keywords="@string/lockscreen_widgets_boards_keywords" />
 
     <com.android.settingslib.widget.LayoutPreference
-        android:key="lockscreen_widgets"
-        android:title="@string/lockscreen_widgets_slots_title"
-        android:summary="@string/lockscreen_widgets_slots_summary"
-        android:layout="@layout/remixer_lock_widgets_slots_card"
+        android:key="lockscreen_widgets_board"
+        android:title="@string/lockscreen_widgets_board_title"
+        android:summary="@string/lockscreen_widgets_board_summary"
+        android:layout="@layout/remixer_lock_widgets_section"
         android:selectable="false"
         app:allowDividerAbove="false"
-        app:allowDividerBelow="false" />
+        app:allowDividerBelow="false"
+        app:keywords="@string/lockscreen_widgets_board_keywords" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="lockscreen_widgets_deck"
+        android:title="@string/lockscreen_widgets_deck_title"
+        android:summary="@string/lockscreen_widgets_deck_summary"
+        android:layout="@layout/remixer_lock_widgets_section"
+        android:selectable="false"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false"
+        app:keywords="@string/lockscreen_widgets_deck_keywords" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="lockscreen_widgets_shape"
+        android:title="@string/lockscreen_widgets_shape_title"
+        android:summary="@string/lockscreen_widgets_shape_summary"
+        android:layout="@layout/remixer_lock_widgets_section"
+        android:selectable="false"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false"
+        app:keywords="@string/lockscreen_widgets_shape_keywords" />
 
     <com.android.settingslib.widget.LayoutPreference
         android:key="lockscreen_widgets_position"
         android:title="@string/lockscreen_widgets_position_title"
         android:summary="@string/lockscreen_widgets_position_summary"
-        android:layout="@layout/remixer_lock_widgets_position_card"
+        android:layout="@layout/remixer_lock_widgets_section"
         android:selectable="false"
         app:allowDividerAbove="false"
         app:allowDividerBelow="false" />
@@ -43,7 +65,7 @@
         android:key="lockscreen_widgets_look"
         android:title="@string/lockscreen_widgets_look_title"
         android:summary="@string/lockscreen_widgets_look_summary"
-        android:layout="@layout/remixer_lock_widgets_look_card"
+        android:layout="@layout/remixer_lock_widgets_section"
         android:selectable="false"
         app:allowDividerAbove="false"
         app:allowDividerBelow="false"
@@ -53,7 +75,7 @@
         android:key="lockscreen_widgets_behaviour"
         android:title="@string/lockscreen_widgets_behaviour_title"
         android:summary="@string/lockscreen_widgets_behaviour_summary"
-        android:layout="@layout/remixer_lock_widgets_behaviour_card"
+        android:layout="@layout/remixer_lock_widgets_section"
         android:selectable="false"
         app:allowDividerAbove="false"
         app:allowDividerBelow="false"
