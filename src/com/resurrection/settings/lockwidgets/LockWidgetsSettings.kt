@@ -86,7 +86,10 @@ class LockWidgetsSettings : SettingsPreferenceFragment() {
     private val observer =
         object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) {
-                refresh(animateSwitches = false)
+                val ctx = context ?: return
+                if (LockWidgetsStore.read(ctx) != currentState) {
+                    refresh(animateSwitches = false)
+                }
             }
         }
 
