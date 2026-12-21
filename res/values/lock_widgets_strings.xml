@@ -54,8 +54,8 @@
     <string name="lockscreen_widgets_position_lock_icon">Above the lock icon</string>
     <string name="lockscreen_widgets_position_note_clock_fp">With the large clock the row sits above the fingerprint. It moves under the clock when notifications bring the small clock.</string>
     <string name="lockscreen_widgets_position_note_clock_lock">With the large clock the row sits above the lock icon. It moves under the clock when notifications bring the small clock.</string>
-    <string name="lockscreen_widgets_position_note_fp">The row sits 16 dp above the fingerprint, or 12 dp above the Now Bar when the bar is there.</string>
-    <string name="lockscreen_widgets_position_note_lock">The row sits 16 dp above the lock icon, or 12 dp above the Now Bar when the bar is there.</string>
+    <string name="lockscreen_widgets_position_note_fp">The row sits just above the fingerprint, or above the Now Bar when the bar is there.</string>
+    <string name="lockscreen_widgets_position_note_lock">The row sits just above the lock icon, or above the Now Bar when the bar is there.</string>
 
     <string name="lockscreen_widgets_look_title">Look</string>
     <string name="lockscreen_widgets_look_summary">Active tiles fill with the tint. Inactive tiles are glass.</string>
