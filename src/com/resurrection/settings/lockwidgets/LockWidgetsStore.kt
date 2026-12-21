@@ -41,7 +41,7 @@ internal object LockWidgetsStore {
     const val DEFAULT_TRANSPARENCY = 60
     const val DEFAULT_SIZE = LockWidgetsGeometry.SIZE_M
     const val DEFAULT_HIDE_AOD = 1
-    const val DEFAULT_SECURE = 1
+    const val DEFAULT_SECURE = 0
     const val DEFAULT_HAPTICS = 1
 
     const val MIN_OPACITY = 20
