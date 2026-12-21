@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lockscreen_widgets_title">Lockscreen widgets</string>
+    <string name="lockscreen_widgets_summary">Quick toggles and shortcuts on the lock screen</string>
+    <string name="lockscreen_widgets_reset">Reset</string>
+
+    <string name="lockscreen_widgets_legend_layout">Layout</string>
+    <string name="lockscreen_widgets_legend_slots">Slots</string>
+    <string name="lockscreen_widgets_legend_row_sits">Row sits</string>
+    <string name="lockscreen_widgets_slots_count">%1$d of %2$d</string>
+    <string name="lockscreen_widgets_off">Off</string>
+    <string name="lockscreen_widgets_row_hidden">Hidden</string>
+    <string name="lockscreen_widgets_row_under_clock">Under clock</string>
+    <string name="lockscreen_widgets_row_above_fingerprint">Above fingerprint</string>
+    <string name="lockscreen_widgets_row_above_lock_icon">Above lock icon</string>
+
+    <string name="lockscreen_widgets_layout_title">Layout</string>
+    <string name="lockscreen_widgets_layout_summary">One or two rows. The slot count follows the layout.</string>
+    <string name="lockscreen_widgets_layout_circles">Circles</string>
+    <string name="lockscreen_widgets_layout_pills">Pills</string>
+    <string name="lockscreen_widgets_layout_pills_circles">Pills + circles</string>
+    <string name="lockscreen_widgets_layout_grid">Grid</string>
+
+    <string name="lockscreen_widgets_slots_title">Slots</string>
+    <string name="lockscreen_widgets_slots_summary">Tap a slot here or on the stage, then pick its widget</string>
+    <string name="lockscreen_widgets_slot_prefix">Slot %1$d</string>
+    <string name="lockscreen_widgets_slot_pick_suffix">\u0020· %1$s. Pick a widget.</string>
+    <string name="lockscreen_widgets_slot_empty_lower">empty</string>
+    <string name="lockscreen_widgets_slot_empty">Empty</string>
+    <string name="lockscreen_widgets_slot_a11y">Slot %1$d, %2$s</string>
+    <string name="lockscreen_widgets_group_toggles">Toggles</string>
+    <string name="lockscreen_widgets_group_launchers">Launchers</string>
+    <string name="lockscreen_widgets_media_disabled">Shows when the Now Bar is off</string>
+
+    <string name="lockscreen_widgets_widget_torch">Torch</string>
+    <string name="lockscreen_widgets_widget_wifi">Wi-Fi</string>
+    <string name="lockscreen_widgets_widget_data">Mobile data</string>
+    <string name="lockscreen_widgets_widget_bt">Bluetooth</string>
+    <string name="lockscreen_widgets_widget_ringer">Ringer</string>
+    <string name="lockscreen_widgets_widget_hotspot">Hotspot</string>
+    <string name="lockscreen_widgets_widget_dnd">DND</string>
+    <string name="lockscreen_widgets_widget_media">Media</string>
+    <string name="lockscreen_widgets_widget_calculator">Calculator</string>
+    <string name="lockscreen_widgets_widget_timer">Timer</string>
+    <string name="lockscreen_widgets_widget_weather">Weather</string>
+    <string name="lockscreen_widgets_widget_wallet">Wallet</string>
+    <string name="lockscreen_widgets_widget_qrscanner">QR scanner</string>
+    <string name="lockscreen_widgets_widget_none">None</string>
+
+    <string name="lockscreen_widgets_position_title">Position</string>
+    <string name="lockscreen_widgets_position_summary">Where the row sits on the lock screen</string>
+    <string name="lockscreen_widgets_position_clock">Under the clock</string>
+    <string name="lockscreen_widgets_position_fingerprint">Above the fingerprint</string>
+    <string name="lockscreen_widgets_position_lock_icon">Above the lock icon</string>
+    <string name="lockscreen_widgets_position_note_clock_fp">With the large clock the row sits above the fingerprint. It moves under the clock when notifications bring the small clock.</string>
+    <string name="lockscreen_widgets_position_note_clock_lock">With the large clock the row sits above the lock icon. It moves under the clock when notifications bring the small clock.</string>
+    <string name="lockscreen_widgets_position_note_fp">The row sits 16 dp above the fingerprint, or 12 dp above the Now Bar when the bar is there.</string>
+    <string name="lockscreen_widgets_position_note_lock">The row sits 16 dp above the lock icon, or 12 dp above the Now Bar when the bar is there.</string>
+
+    <string name="lockscreen_widgets_look_title">Look</string>
+    <string name="lockscreen_widgets_look_summary">Active tiles fill with the tint. Inactive tiles are glass.</string>
+    <string name="lockscreen_widgets_look_keywords">Tile tint Monet accent Neutral glass Tile opacity Tile size Material</string>
+    <string name="lockscreen_widgets_tint_title">Tile tint</string>
+    <string name="lockscreen_widgets_tint_monet">Monet accent</string>
+    <string name="lockscreen_widgets_tint_neutral">Neutral glass</string>
+    <string name="lockscreen_widgets_opacity_title">Tile opacity</string>
+    <string name="lockscreen_widgets_opacity_summary">How much tint the glass carries</string>
+    <string name="lockscreen_widgets_opacity_solid_summary">Solid tiles are opaque. The slider applies to Frosted and Liquid.</string>
+    <string name="lockscreen_widgets_opacity_percent">%1$d %%</string>
+    <string name="lockscreen_widgets_opacity_opaque">Opaque</string>
+    <string name="lockscreen_widgets_size_title">Tile size</string>
+    <string name="lockscreen_widgets_size_s">S</string>
+    <string name="lockscreen_widgets_size_m">M</string>
+    <string name="lockscreen_widgets_size_l">L</string>
+    <string name="lockscreen_widgets_material_title">Material · %1$s</string>
+    <string name="lockscreen_widgets_material_summary">Follows Remixer › Theme material. Change it there.</string>
+    <string name="lockscreen_widgets_material_solid">Solid</string>
+    <string name="lockscreen_widgets_material_frosted">Frosted</string>
+    <string name="lockscreen_widgets_material_liquid">Liquid</string>
+
+    <string name="lockscreen_widgets_behaviour_title">Behaviour</string>
+    <string name="lockscreen_widgets_behaviour_summary">Always-on display, security and feedback</string>
+    <string name="lockscreen_widgets_behaviour_keywords">Hide on always-on display Ask to unlock connectivity Haptic feedback</string>
+    <string name="lockscreen_widgets_hide_aod_title">Hide on always-on display</string>
+    <string name="lockscreen_widgets_hide_aod_summary">Off draws outline tiles that move with burn-in protection. They take no touch.</string>
+    <string name="lockscreen_widgets_secure_title">Ask to unlock for connectivity toggles</string>
+    <string name="lockscreen_widgets_secure_summary">Wi-Fi, Mobile data, Bluetooth and Hotspot</string>
+    <string name="lockscreen_widgets_haptics_title">Haptic feedback</string>
+    <string name="lockscreen_widgets_haptics_summary">The system switch on and switch off ticks</string>
+
+    <string name="lockscreen_widgets_footer">Changes apply at once. AOD Min Mode never shows the row.</string>
+</resources>

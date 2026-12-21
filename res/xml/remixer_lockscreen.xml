@@ -118,6 +118,12 @@
             android:key="remixer_lockscreen_shortcuts"
             android:title="@string/lockscreen_quick_affordances_title" />
 
+        <Preference
+            android:key="remixer_lockscreen_widgets"
+            android:title="@string/lockscreen_widgets_title"
+            android:summary="@string/lockscreen_widgets_summary"
+            android:fragment="com.resurrection.settings.lockwidgets.LockWidgetsSettings" />
+
         <lineageos.preference.SystemSettingSwitchPreference
             android:key="rr_lockscreen_shortcut_swipe"
             android:title="@string/lockscreen_shortcut_swipe_title"

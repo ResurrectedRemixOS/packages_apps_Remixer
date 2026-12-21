@@ -27,6 +27,7 @@ import com.resurrection.settings.gestures.PieSettings;
 import com.resurrection.settings.glass.GlassClockFragment;
 import com.resurrection.settings.glass.LiquidGlassSettings;
 import com.resurrection.settings.island.IslandSettings;
+import com.resurrection.settings.lockwidgets.LockWidgetsSettings;
 import com.resurrection.settings.nightstand.NightstandSettings;
 import com.resurrection.settings.nowbar.NowBarSettings;
 import com.resurrection.settings.nowbar.NowBarShowSettings;
@@ -94,6 +95,7 @@ public class RemixerSearch {
         pages.add(new Page(R.xml.remixer_glass_clock, GlassClockFragment.class));
         pages.add(new Page(R.xml.remixer_island, IslandSettings.class));
         pages.add(new Page(R.xml.remixer_liquid_glass, LiquidGlassSettings.class));
+        pages.add(new Page(R.xml.remixer_lock_widgets, LockWidgetsSettings.class));
         pages.add(new Page(R.xml.remixer_nightstand, NightstandSettings.class));
         pages.add(new Page(R.xml.remixer_now_bar, NowBarSettings.class));
         pages.add(new Page(R.xml.remixer_now_bar_show, NowBarShowSettings.class));
