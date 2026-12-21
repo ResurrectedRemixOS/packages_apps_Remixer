@@ -10,94 +10,99 @@
     <FrameLayout
         android:id="@+id/lw_stage_card"
         android:layout_width="match_parent"
-        android:layout_height="286dp">
+        android:layout_height="360dp">
 
         <com.resurrection.settings.lockwidgets.LockWidgetsStageView
             android:id="@+id/lw_stage_phone"
-            android:layout_width="124dp"
-            android:layout_height="270dp"
-            android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="8dp" />
+            android:layout_width="162dp"
+            android:layout_height="344dp"
+            android:layout_gravity="center_vertical|start"
+            android:layout_marginStart="16dp" />
 
         <LinearLayout
-            android:id="@+id/lw_stage_legend"
-            android:layout_width="86dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom|start"
-            android:layout_marginStart="12dp"
-            android:layout_marginBottom="13dp"
-            android:importantForAccessibility="noHideDescendants"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="194dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="16dp"
             android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/lw_legend_layout_label"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:id="@+id/lw_stage_legend"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:letterSpacing="0.1"
-                android:text="@string/lockscreen_widgets_legend_layout"
-                android:textAllCaps="true"
-                android:textColor="#99FFFFFF"
-                android:textSize="9.5sp" />
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/lw_legend_layout_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.1"
+                    android:text="@string/lockscreen_widgets_legend_layout"
+                    android:textAllCaps="true"
+                    android:textColor="#99FFFFFF"
+                    android:textSize="9.5sp" />
+
+                <TextView
+                    android:id="@+id/lw_legend_layout_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/lw_legend_slots_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
+                    android:letterSpacing="0.1"
+                    android:text="@string/lockscreen_widgets_legend_slots"
+                    android:textAllCaps="true"
+                    android:textColor="#99FFFFFF"
+                    android:textSize="9.5sp" />
+
+                <TextView
+                    android:id="@+id/lw_legend_slots_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/lw_legend_pos_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
+                    android:letterSpacing="0.1"
+                    android:text="@string/lockscreen_widgets_legend_row_sits"
+                    android:textAllCaps="true"
+                    android:textColor="#99FFFFFF"
+                    android:textSize="9.5sp" />
+
+                <TextView
+                    android:id="@+id/lw_legend_pos_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/lw_legend_layout_value"
+                android:id="@+id/lw_stage_material_chip"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
+                android:layout_height="24dp"
+                android:layout_marginTop="14dp"
+                android:drawablePadding="6dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="10dp"
+                android:singleLine="true"
                 android:textColor="#FFFFFFFF"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/lw_legend_slots_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="7dp"
-                android:letterSpacing="0.1"
-                android:text="@string/lockscreen_widgets_legend_slots"
-                android:textAllCaps="true"
-                android:textColor="#99FFFFFF"
-                android:textSize="9.5sp" />
-
-            <TextView
-                android:id="@+id/lw_legend_slots_value"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:textColor="#FFFFFFFF"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/lw_legend_pos_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="7dp"
-                android:letterSpacing="0.1"
-                android:text="@string/lockscreen_widgets_legend_row_sits"
-                android:textAllCaps="true"
-                android:textColor="#99FFFFFF"
-                android:textSize="9.5sp" />
-
-            <TextView
-                android:id="@+id/lw_legend_pos_value"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:textColor="#FFFFFFFF"
-                android:textSize="12sp" />
+                android:textSize="11sp" />
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/lw_stage_material_chip"
-            android:layout_width="wrap_content"
-            android:layout_height="24dp"
-            android:layout_gravity="bottom|end"
-            android:layout_marginEnd="10dp"
-            android:layout_marginBottom="13dp"
-            android:drawablePadding="6dp"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="10dp"
-            android:singleLine="true"
-            android:textColor="#FFFFFFFF"
-            android:textSize="11sp" />
     </FrameLayout>
 </FrameLayout>
