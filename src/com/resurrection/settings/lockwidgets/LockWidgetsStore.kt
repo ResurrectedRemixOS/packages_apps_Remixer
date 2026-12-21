@@ -98,6 +98,8 @@ internal object LockWidgetsStore {
     private val ENTRY_BY_ID: Map<String, WidgetEntry> =
         (TOGGLES + LAUNCHERS).associateBy { it.id }
 
+    private var udfps = false
+
     data class State(
         val enabled: Boolean,
         val slots: List<String>,
@@ -167,7 +169,8 @@ internal object LockWidgetsStore {
         val nowBarEnabled = getInt(context, KEY_NOW_BAR, 1) != 0
         val nowBarMusic = getInt(context, KEY_NOW_BAR_MUSIC, 1) != 0
         val nowBarAboveFp = getInt(context, KEY_NOW_BAR_ABOVE_FP, 0) != 0
-        val hasUdfps = QuickLaunchActivity.isSupported(context)
+        if (!udfps) udfps = QuickLaunchActivity.isSupported(context)
+        val hasUdfps = udfps
         return State(
             enabled = enabled,
             slots = slots,
