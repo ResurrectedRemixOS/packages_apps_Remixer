@@ -117,9 +117,10 @@
 
             <ImageView
                 android:id="@+id/lw_stage_remix_icon"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:importantForAccessibility="no" />
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/remixer_ic_shuffle" />
 
             <TextView
                 android:id="@+id/lw_stage_remix_label"

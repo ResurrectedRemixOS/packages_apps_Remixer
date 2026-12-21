@@ -4,6 +4,7 @@
  */
 package com.resurrection.settings.lockwidgets
 
+import android.content.res.ColorStateList
 import android.database.ContentObserver
 import android.graphics.drawable.Drawable
 import android.os.Bundle
@@ -249,9 +250,8 @@ class LockWidgetsSettings : SettingsPreferenceFragment() {
             accessibilityDelegate = LockWidgetsUi.BUTTON
             setOnClickListener { remix() }
         }
-        header
-            .findViewById<ImageView>(R.id.lw_stage_remix_icon)
-            .setImageDrawable(icon("dice", 22f, ui.onAccent))
+        header.findViewById<ImageView>(R.id.lw_stage_remix_icon).imageTintList =
+            ColorStateList.valueOf(ui.onAccent)
         header.findViewById<TextView>(R.id.lw_stage_remix_label).apply {
             typeface = ui.typeface(750)
             setTextColor(ui.onAccent)
