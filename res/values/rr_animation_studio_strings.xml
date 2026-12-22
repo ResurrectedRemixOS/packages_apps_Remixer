@@ -3,6 +3,14 @@
 <resources>
     <string name="rr_anim_title">Animation Studio</string>
     <string name="rr_anim_intro">Make your system motion your own.</string>
+    <string name="rr_anim_enable">Enable Animation Studio</string>
+    <string name="rr_anim_enabled_summary">Custom animations are enabled. Changes save automatically.</string>
+    <string name="rr_anim_disabled_summary">Android animations are active. You can still configure and preview custom effects.</string>
+    <string name="rr_anim_enable_warning_title">Enable custom animations?</string>
+    <string name="rr_anim_enable_warning">Some effects use additional graphics processing and memory. Low-end devices may experience stuttering, slower navigation or increased battery use. Disable Animation Studio if performance suffers. Quick Settings Motion and app-owned gestures are unaffected.</string>
+    <string name="rr_anim_enable_confirm">Enable</string>
+    <string name="rr_anim_auto_save">Changes save automatically.</string>
+    <string name="rr_anim_auto_save_disabled">Changes save automatically. Enable Animation Studio on its main page to use the effects systemwide.</string>
     <string name="rr_anim_hub_summary">Window, toast and power menu animations</string>
     <string name="rr_anim_window">Window animations</string>
     <string name="rr_anim_window_summary">Choose how supported apps and dialogs open and close.</string>
@@ -57,11 +65,9 @@
     <string name="rr_anim_preview_power">Power off</string>
     <string name="rr_anim_preview_restart">Restart</string>
     <string name="rr_anim_preview_screenshot">Screenshot</string>
-    <string name="rr_anim_apply">Apply</string>
-    <string name="rr_anim_applied">Animation settings applied</string>
-    <string name="rr_anim_error">Could not save every animation setting</string>
+    <string name="rr_anim_error">Could not save the animation setting</string>
     <string name="rr_anim_reset">Reset selections</string>
     <string name="rr_anim_reset_all">Reset all animations</string>
-    <string name="rr_anim_reset_message">Restore the original animation styles and speeds?</string>
+    <string name="rr_anim_reset_message">Disable Animation Studio and restore the original animation styles and speeds?</string>
     <string name="rr_anim_current_pair">%1$s in · %2$s out</string>
 </resources>
