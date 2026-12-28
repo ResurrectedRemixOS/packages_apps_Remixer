@@ -68,8 +68,10 @@ public final class ChargingUi {
                 button.setBackgroundTintList(
                         tinted(button.getBackgroundTintList(), enabled, accent));
             }
-            button.setTextColor(
-                    tinted(button.getTextColors(), enabled, outlined ? text : onAccent));
+            ColorStateList ink =
+                    tinted(button.getTextColors(), enabled, outlined ? text : onAccent);
+            button.setTextColor(ink);
+            button.setIconTint(ink);
         } else if (view instanceof ViewGroup && !(view instanceof MaterialButtonToggleGroup)) {
             ViewGroup group = (ViewGroup) view;
             for (int i = 0; i < group.getChildCount(); i++) {
