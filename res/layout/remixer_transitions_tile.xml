@@ -24,6 +24,7 @@
         android:includeFontPadding="false"
         android:lineHeight="15sp"
         android:singleLine="true"
+        android:textColor="@*android:color/materialColorOnSurface"
         android:textFontWeight="600"
         android:textSize="12.5sp" />
 </FrameLayout>

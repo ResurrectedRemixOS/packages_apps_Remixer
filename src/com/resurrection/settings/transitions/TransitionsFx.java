@@ -18,6 +18,8 @@ import com.android.internal.policy.RrAnimationStyle;
 import com.android.internal.policy.RrFracture;
 import com.android.settingslib.utils.ThreadUtils;
 
+import com.resurrection.settings.lockwidgets.LockWidgetsUi;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -68,13 +70,20 @@ public final class TransitionsFx {
 
     private final Paint mMask = new Paint();
     private final Paint mLayer = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final LockWidgetsUi mUi;
     private final TransitionsArt mArt;
     private final int mAccent;
     private Runnable mReady;
 
     public TransitionsFx(Context context) {
-        mArt = new TransitionsArt(context);
         mAccent = RrAnimationStyle.accent(context);
+        mUi = new LockWidgetsUi(context, mAccent, context.getColor(
+                com.android.internal.R.color.materialColorSurfaceContainerHigh));
+        mArt = new TransitionsArt(context, mUi);
+    }
+
+    LockWidgetsUi ui() {
+        return mUi;
     }
 
     TransitionsArt art() {

@@ -3,6 +3,8 @@
     <string name="transitions_title">Transitions</string>
     <string name="transitions_summary">Open and close effects</string>
     <string name="transitions_master">Use custom effects</string>
+    <string name="transitions_surfaces">Plays on</string>
+    <string name="transitions_surfaces_summary">Each one keeps its own effects and speed</string>
     <string name="transitions_tab_windows">Windows</string>
     <string name="transitions_tab_toasts">Toasts</string>
     <string name="transitions_tab_power">Power menu</string>
@@ -49,10 +51,12 @@
     <string name="transitions_style_ink_bleed_summary">Surfaces gather into a drop of your system accent and spread back out.</string>
     <string name="transitions_style_time_echo_summary">Three translucent copies trail into a point of light in your system accent.</string>
     <string name="transitions_speed">Speed</string>
+    <string name="transitions_speed_summary">For both Appear and Disappear</string>
     <string name="transitions_speed_value"><xliff:g id="speed" example="1.0">%1$s</xliff:g>×</string>
     <string name="transitions_slower">Slower</string>
     <string name="transitions_faster">Faster</string>
-    <string name="transitions_action">Action button feedback</string>
+    <string name="transitions_action">Action buttons</string>
+    <string name="transitions_action_summary">What a power menu button does while pressed</string>
     <string name="transitions_action_scale">Scale</string>
     <string name="transitions_action_default_value">Stock press</string>
     <string name="transitions_action_scale_value">Shrinks while pressed</string>
@@ -60,5 +64,5 @@
     <string name="transitions_saver_title">Paused by Battery Saver</string>
     <string name="transitions_saver_summary">Your picks stay saved.</string>
     <string name="transitions_windows_note">The back gesture preview is off while a Disappear effect is on. Pop-ups and dialogs inside apps keep their stock animation.</string>
-    <string name="transitions_toasts_note">Toasts are short, so an effect plays inside the toast itself. The preview shows the bottom of the screen up close.</string>
+    <string name="transitions_toasts_note">Toasts are short, so an effect plays inside the toast itself.</string>
 </resources>

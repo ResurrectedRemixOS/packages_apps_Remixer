@@ -54,9 +54,9 @@ final class TransitionsScene {
         mKickDirection = 0;
     }
 
-    void kick(long now) {
+    void kick(long now, int from) {
         mKickAt = now;
-        mKickDirection = direction;
+        mKickDirection = from;
         if (reduce) {
             mOnce = now + (long) (REST + in() + HOLD + out() + REST);
         }

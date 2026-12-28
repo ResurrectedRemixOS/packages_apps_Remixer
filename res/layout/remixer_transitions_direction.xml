@@ -1,39 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="0dp"
-    android:layout_height="44dp"
-    android:layout_weight="1"
-    android:accessibilityTraversalBefore="@id/transitions_deck_title"
+    android:layout_width="match_parent"
+    android:layout_height="58dp"
+    android:layout_marginBottom="8dp"
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
     android:orientation="vertical"
-    android:paddingHorizontal="16dp">
+    android:paddingHorizontal="14dp">
     <TextView
         android:id="@+id/transitions_direction_label"
-        android:layout_width="match_parent"
-        android:layout_height="14sp"
-        android:ellipsize="end"
-        android:gravity="center_vertical"
-        android:includeFontPadding="false"
-        android:letterSpacing="0.027"
-        android:singleLine="true"
-        android:textAlignment="viewStart"
-        android:textFontWeight="600"
-        android:textSize="11sp" />
+        style="@style/TransitionsStageLabel" />
     <TextView
         android:id="@+id/transitions_direction_name"
-        android:layout_width="match_parent"
-        android:layout_height="18sp"
-        android:autoSizeMaxTextSize="14sp"
-        android:autoSizeMinTextSize="10sp"
-        android:autoSizeStepGranularity="0.5sp"
-        android:autoSizeTextType="uniform"
-        android:ellipsize="end"
-        android:gravity="center_vertical"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:textAlignment="viewStart"
-        android:textStyle="bold" />
+        style="@style/TransitionsStageValue" />
 </LinearLayout>

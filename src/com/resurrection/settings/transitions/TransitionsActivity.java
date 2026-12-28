@@ -12,10 +12,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.icu.text.NumberFormat;
@@ -24,17 +23,13 @@ import android.os.PowerManager;
 import android.os.SystemClock;
 import android.os.UserHandle;
 import android.provider.Settings;
-import android.text.TextUtils;
-import android.util.TypedValue;
 import android.view.Choreographer;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.ViewGroup;
 import android.widget.GridLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.core.graphics.ColorUtils;
@@ -43,22 +38,28 @@ import androidx.core.widget.NestedScrollView;
 import com.android.internal.policy.RrAnimationStyle;
 import com.android.settings.R;
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
+import com.android.settingslib.utils.ThreadUtils;
 
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.color.MaterialColors;
 import com.google.android.material.slider.Slider;
 
-import com.resurrection.settings.charging.ChargingUi;
+import com.resurrection.settings.glass.GlassPreviewView;
+import com.resurrection.settings.lockwidgets.LockWidgetsSwitchView;
+import com.resurrection.settings.lockwidgets.LockWidgetsUi;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.IntConsumer;
 
 public class TransitionsActivity extends CollapsingToolbarBaseActivity {
     private static final int COLUMNS = 3;
     private static final int APPEAR = 0;
+    private static final int DISAPPEAR = 1;
     private static final int SPEED_STEP = 5;
+    private static final int PINNED_STAGE_MIN_HEIGHT_DP = 700;
+    private static final int STAGE_SIDE_DP = 198;
+    private static final float OFF_ALPHA = 0.42f;
     private static final String[] IN = {RrAnimationStyle.WINDOW, RrAnimationStyle.TOAST_IN,
             RrAnimationStyle.POWER_IN};
     private static final String[] OUT = {RrAnimationStyle.WINDOW_EXIT, RrAnimationStyle.TOAST_OUT,
@@ -103,6 +104,11 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
             R.string.transitions_style_domino_summary,
             R.string.transitions_style_ink_bleed_summary,
             R.string.transitions_style_time_echo_summary};
+    private static final int[] SIDES = {R.id.transitions_appear, R.id.transitions_disappear};
+    private static final int[] SIDE_LABELS = {R.string.transitions_appear,
+            R.string.transitions_disappear};
+    private static final int[] DECK_TITLES = {R.string.transitions_appear_effect,
+            R.string.transitions_disappear_effect};
     private static final int[] TABS = {R.string.transitions_tab_windows,
             R.string.transitions_tab_toasts, R.string.transitions_tab_power};
     private static final int[] PREVIEWS = {R.string.transitions_preview_windows,
@@ -122,6 +128,10 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         int[] out = new int[IN.length];
         int[] speed = new int[IN.length];
         int action;
+
+        int[] side(int direction) {
+            return direction == APPEAR ? in : out;
+        }
 
         State copy() {
             State state = new State();
@@ -172,49 +182,42 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
             update();
         }
     };
-    private final View[] mDirections = new View[2];
-    private final TextView[] mDirectionNames = new TextView[2];
-    private ChargingUi mUi;
+    private final View[] mSides = new View[SIDES.length];
+    private final TextView[] mSideNames = new TextView[SIDES.length];
+    private LockWidgetsUi mUi;
     private TransitionsFx mFx;
     private TransitionsFx.Page mMini;
     private TransitionsFx.Page mMiniHome;
     private PowerManager mPower;
     private NestedScrollView mScroll;
-    private View mSlot;
-    private View mPin;
-    private View mPinBlock;
     private View mStage;
+    private View mStageSides;
+    private View mPlayback;
     private View mMaster;
-    private View mTabs;
     private View mRows;
     private View mReplay;
     private View mAction;
     private View mSaver;
-    private View mNoteRow;
     private TransitionsStageView mPreview;
-    private TransitionsSwitchView mSwitch;
+    private LockWidgetsSwitchView mSwitch;
     private GridLayout mDeck;
     private Slider mSpeed;
-    private MaterialButton mApply;
     private TextView mSlow;
     private TextView mPaused;
+    private TextView mStageSpeed;
     private TextView mDeckTitle;
     private TextView mBoth;
     private TextView mSummary;
+    private TextView mSpeedName;
     private TextView mSpeedValue;
     private TextView mActionValue;
+    private TextView mApply;
     private TextView mNote;
     private TextView[] mTabOptions;
     private TextView[] mActionOptions;
-    private int mAccent;
-    private int mInk;
-    private int mSurface;
-    private int mMuted;
-    private int mRipple;
     private int mTab;
     private int mDirection;
     private int mDeckTab = -1;
-    private boolean mKick;
     private boolean mResumed;
     private boolean mPosted;
     private State mState;
@@ -227,10 +230,8 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         mScroll = findViewById(R.id.transitions_scroll);
         mScroll.setNestedScrollingEnabled(false);
         setTitle(R.string.transitions_title);
-        mUi = new ChargingUi(this);
-        mAccent = RrAnimationStyle.accent(this);
-        mInk = TransitionsArt.ink(mAccent);
         mFx = new TransitionsFx(this);
+        mUi = mFx.ui();
         mPower = getSystemService(PowerManager.class);
         mNumbers.setMinimumFractionDigits(1);
         mNumbers.setMaximumFractionDigits(2);
@@ -239,144 +240,114 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         if (savedInstanceState != null) {
             restore(savedInstanceState);
         }
+        bindStage();
+        bindRows();
+        mScene.reset(SystemClock.uptimeMillis());
+        mFx.acquire(this::redraw);
+        loadWallpaper();
+    }
 
+    private void bindStage() {
+        final Configuration config = getResources().getConfiguration();
         mStage = findViewById(R.id.transitions_stage);
-        mStage.setBackground(mUi.stage());
-        mStage.setClipToOutline(true);
-        mSurface = MaterialColors.getColor(mStage,
-                com.google.android.material.R.attr.colorSurfaceContainerHigh);
-        mMuted = MaterialColors.getColor(mStage,
-                com.google.android.material.R.attr.colorOnSurfaceVariant);
-        mRipple = MaterialColors.getColor(mStage, androidx.appcompat.R.attr.colorControlHighlight);
-        final int text = MaterialColors.getColor(mStage,
-                com.google.android.material.R.attr.colorOnSurface);
-        final int outline = MaterialColors.getColor(mStage,
-                com.google.android.material.R.attr.colorOutline);
-        final int track = MaterialColors.getColor(mStage,
-                com.google.android.material.R.attr.colorSurfaceContainerHighest);
-        final int page = MaterialColors.getColor(this, android.R.attr.colorBackground,
-                Color.BLACK);
-        final ColorStateList accent = ColorStateList.valueOf(mAccent);
-        final ColorStateList ripple = ColorStateList.valueOf(mRipple);
+        mStage.setBackground(mUi.stageBackground());
+        if (config.screenHeightDp < PINNED_STAGE_MIN_HEIGHT_DP) {
+            ((ViewGroup) mStage.getParent()).removeView(mStage);
+            this.<ViewGroup>findViewById(R.id.transitions_content).addView(mStage, 0);
+        }
+        final int phoneWidth = Math.max(90, config.screenWidthDp - STAGE_SIDE_DP);
+        if (phoneWidth < 162) {
+            final ViewGroup.LayoutParams phone =
+                    mStage.findViewById(R.id.transitions_phone).getLayoutParams();
+            phone.width = mUi.dp(phoneWidth);
+            phone.height = mUi.dp(phoneWidth * 344f / 162f);
+        }
+        mPreview = mStage.findViewById(R.id.transitions_preview);
+        mPreview.bind(mFx, mScene);
+        mPaused = mStage.findViewById(R.id.transitions_paused);
 
-        mSlot = findViewById(R.id.transitions_slot);
-        mPin = findViewById(R.id.transitions_pin);
-        mPinBlock = findViewById(R.id.transitions_pin_block);
-        mPinBlock.setBackgroundColor(page);
-        findViewById(R.id.transitions_pin_fade).setBackground(new GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[] {page, ColorUtils.setAlphaComponent(page, 0)}));
-        mScroll.setOnScrollChangeListener(
-                (NestedScrollView.OnScrollChangeListener) (v, x, y, oldX, oldY) -> pin());
-        findViewById(R.id.transitions_content).addOnLayoutChangeListener(
-                (v, l, t, r, b, oldL, oldT, oldR, oldB) -> pin());
+        mStageSides = mStage.findViewById(R.id.transitions_sides);
+        for (int i = 0; i < SIDES.length; i++) {
+            final int direction = i;
+            final View side = mStage.findViewById(SIDES[i]);
+            side.setBackground(mUi.deckBackground(0x57000000, 0x12FFFFFF, Color.WHITE));
+            side.setAccessibilityDelegate(LockWidgetsUi.RADIO);
+            side.setOnClickListener(v -> {
+                mDirection = direction;
+                play(direction);
+            });
+            side.<TextView>findViewById(R.id.transitions_direction_label).setText(SIDE_LABELS[i]);
+            mSides[i] = side;
+            mSideNames[i] = side.findViewById(R.id.transitions_direction_name);
+        }
+        mStageSpeed = mStage.findViewById(R.id.transitions_stage_speed);
 
+        mPlayback = mStage.findViewById(R.id.transitions_playback);
+        mReplay = mStage.findViewById(R.id.transitions_replay);
+        mReplay.setBackground(mUi.roundButtonBackground(0xFF171717, Color.WHITE));
+        mReplay.setAccessibilityDelegate(LockWidgetsUi.BUTTON);
+        mReplay.setOnClickListener(v -> play(mDirection));
+        mSlow = mStage.findViewById(R.id.transitions_slow);
+        mSlow.setBackground(mUi.chipBackground(Color.WHITE, 0x4DFFFFFF));
+        mSlow.setTextColor(LockWidgetsUi.selectedList(mUi.getOnAccent(), Color.WHITE));
+        mSlow.setAccessibilityDelegate(LockWidgetsUi.SWITCH);
+        mSlow.setOnClickListener(v -> {
+            mScene.slow = !mScene.slow;
+            play(mDirection);
+        });
+
+        final View remix = mStage.findViewById(R.id.transitions_remix);
+        remix.setBackground(mUi.accentButtonBackground());
+        remix.setAccessibilityDelegate(LockWidgetsUi.BUTTON);
+        remix.setOnClickListener(v -> remix());
+        remix.<ImageView>findViewById(R.id.transitions_remix_icon).setImageTintList(
+                ColorStateList.valueOf(mUi.getOnAccent()));
+        remix.<TextView>findViewById(R.id.transitions_remix_label).setTextColor(
+                mUi.getOnAccent());
+    }
+
+    private void bindRows() {
+        final ColorStateList accent = ColorStateList.valueOf(mUi.getAccent());
         mMaster = findViewById(R.id.transitions_master);
-        mMaster.setBackground(pill(mAccent, mSurface, 32));
-        ((TextView) findViewById(R.id.transitions_master_label)).setTextColor(
-                selected(mInk, text));
+        mMaster.setBackground(mUi.masterPillBackground());
+        mMaster.setAccessibilityDelegate(LockWidgetsUi.SWITCH);
         mMaster.setOnClickListener(v -> {
             mState.on = !mState.on;
             update();
         });
-        mMaster.setAccessibilityDelegate(new View.AccessibilityDelegate() {
-            @Override
-            public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
-                super.onInitializeAccessibilityNodeInfo(host, info);
-                info.setClassName(Switch.class.getName());
-                info.setCheckable(true);
-                info.setChecked(mState.on);
-            }
-        });
+        this.<TextView>findViewById(R.id.transitions_master_label).setTextColor(
+                LockWidgetsUi.selectedList(mUi.getOnAccent(), mUi.getText()));
         mSwitch = findViewById(R.id.transitions_master_switch);
-        mSwitch.setColors(mInk, track, mAccent, outline);
-
-        mTabs = findViewById(R.id.transitions_tabs);
-        mTabOptions = segment(R.id.transitions_tabs, TABS, 22, 44, 18, 14, i -> {
-            mTab = i;
-            mKick = true;
-        });
-
-        mPreview = findViewById(R.id.transitions_preview);
-        mPreview.bind(mFx, mScene);
-        LinearLayout directions = findViewById(R.id.transitions_directions);
-        directions.setBackground(mUi.shape(0x5C000000, 0x29FFFFFF, 25, 1));
-        LayoutInflater inflater = LayoutInflater.from(directions.getContext());
-        final ColorStateList onStage = selected(mInk, Color.WHITE);
-        for (int i = 0; i < mDirections.length; i++) {
-            View option = inflater.inflate(R.layout.remixer_transitions_direction, directions,
-                    false);
-            if (i > 0) {
-                ((LinearLayout.LayoutParams) option.getLayoutParams()).setMarginStart(dp(4));
-            }
-            option.setBackground(pill(mAccent, Color.TRANSPARENT, 22));
-            TextView label = option.findViewById(R.id.transitions_direction_label);
-            label.setText(i == APPEAR ? R.string.transitions_appear
-                    : R.string.transitions_disappear);
-            label.setTextColor(onStage);
-            mDirectionNames[i] = option.findViewById(R.id.transitions_direction_name);
-            mDirectionNames[i].setTextColor(onStage);
-            final int direction = i;
-            option.setOnClickListener(v -> {
-                mDirection = direction;
-                mKick = true;
-                update();
-            });
-            directions.addView(option);
-            mDirections[i] = option;
-        }
-        mReplay = findViewById(R.id.transitions_replay);
-        mReplay.setBackground(new RippleDrawable(ripple,
-                mUi.shape(0x4D000000, 0x40FFFFFF, 22, 1), null));
-        mReplay.setOnClickListener(v -> {
-            mKick = true;
-            update();
-        });
-        mSlow = findViewById(R.id.transitions_slow);
-        StateListDrawable slow = new StateListDrawable();
-        slow.addState(new int[] {android.R.attr.state_selected},
-                mUi.shape(ColorUtils.setAlphaComponent(mUi.glow, 0x99), mAccent, 18, 1));
-        slow.addState(new int[0], mUi.shape(0x4D000000, 0x40FFFFFF, 18, 1));
-        mSlow.setBackground(new RippleDrawable(ripple, slow, mUi.shape(Color.BLACK, 0, 18, 0)));
-        mSlow.setOnClickListener(v -> {
-            mScene.slow = !mScene.slow;
-            mKick = true;
-            update();
-        });
-        mPaused = findViewById(R.id.transitions_paused);
-        mPaused.setBackground(mUi.shape(0x80000000, 0x40FFFFFF, 18, 1));
-        Drawable pause = getDrawable(R.drawable.transitions_ic_pause);
-        pause.setBounds(0, 0, dp(18), dp(18));
-        mPaused.setCompoundDrawablesRelative(pause, null, null, null);
+        mSwitch.applyTheme(mUi, true);
 
         mRows = findViewById(R.id.transitions_rows);
+        mTabOptions = options(R.id.transitions_tabs, TABS, false, i -> {
+            mTab = i;
+            play(mDirection);
+        });
+
         mDeckTitle = findViewById(R.id.transitions_deck_title);
-        mDeckTitle.setTextColor(readable(mAccent, page));
         mBoth = findViewById(R.id.transitions_both);
-        mBoth.setBackground(new RippleDrawable(ripple, mUi.shape(mSurface, 0, 18, 0), null));
-        mBoth.setTextColor(new ColorStateList(
-                new int[][] {{android.R.attr.state_enabled}, {}},
-                new int[] {readable(mAccent, mSurface), outline}));
+        mBoth.setBackground(mUi.chipBackground());
+        mBoth.setAccessibilityDelegate(LockWidgetsUi.BUTTON);
         mBoth.setOnClickListener(v -> {
-            final int style = mDirection == APPEAR ? mState.in[mTab] : mState.out[mTab];
-            mState.in[mTab] = style;
-            mState.out[mTab] = style;
+            mState.side(1 - mDirection)[mTab] = mState.side(mDirection)[mTab];
             update();
         });
         mSummary = findViewById(R.id.transitions_effect_summary);
         mDeck = findViewById(R.id.transitions_deck);
-        final float density = mUi.density;
-        final int miniW = Math.round(62 * density);
-        final int miniH = Math.round(96 * density);
-        final TransitionsArt art = mFx.art();
-        mMini = mFx.page(miniW, miniH, (c, w, h) -> art.mini(c, w, h, 9 * density));
-        mMiniHome = mFx.page(miniW, miniH, (c, w, h) -> art.miniHome(c, w, h, 9 * density));
+        mMini = mFx.page(mUi.dp(62), mUi.dp(96),
+                (c, w, h) -> mFx.art().mini(c, w, h, mUi.dpF(9)));
+        mMiniHome = miniHome();
 
+        findViewById(R.id.transitions_speed_card).setBackground(mUi.cardBackground());
+        mSpeedName = findViewById(R.id.transitions_speed_name);
         mSpeedValue = findViewById(R.id.transitions_speed_value);
         mSpeed = findViewById(R.id.transitions_speed);
         mSpeed.setTrackActiveTintList(accent);
         mSpeed.setThumbTintList(accent);
-        mSpeed.setTrackInactiveTintList(ColorStateList.valueOf(track));
+        mSpeed.setTrackInactiveTintList(ColorStateList.valueOf(
+                ColorUtils.setAlphaComponent(mUi.getText(), 0x1A)));
         mSpeed.addOnChangeListener((slider, value, fromUser) -> {
             if (fromUser) {
                 mState.speed[mTab] = Math.round(value);
@@ -385,21 +356,53 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         });
 
         mAction = findViewById(R.id.transitions_action);
+        findViewById(R.id.transitions_action_card).setBackground(mUi.cardBackground());
+        findViewById(R.id.transitions_action_group).setBackground(mUi.trackBackground(23));
+        mActionOptions = options(R.id.transitions_action_group, ACTION_LABELS, true, i -> {
+            mState.action = ACTIONS[i];
+            update();
+        });
         mActionValue = findViewById(R.id.transitions_action_value);
-        mActionOptions = segment(R.id.transitions_action_group, ACTION_LABELS, 18, 40, 14, 13,
-                i -> mState.action = ACTIONS[i]);
 
         mSaver = findViewById(R.id.transitions_saver);
-        mSaver.setBackground(mUi.shape(mSurface, 0, 20, 0));
-        ((ImageView) findViewById(R.id.transitions_saver_icon)).setImageTintList(accent);
-        mNoteRow = findViewById(R.id.transitions_note_row);
+        mSaver.setBackground(mUi.shape(mUi.getCardBg(), 20));
+        this.<ImageView>findViewById(R.id.transitions_saver_icon).setImageTintList(accent);
         mNote = findViewById(R.id.transitions_note);
 
+        final int[] enabled = {android.R.attr.state_enabled};
+        final StateListDrawable apply = new StateListDrawable();
+        apply.addState(enabled, mUi.shape(mUi.getAccent(), 28));
+        apply.addState(new int[0], mUi.shape(mUi.getCardBg(), 28));
         mApply = findViewById(R.id.transitions_apply);
+        mApply.setBackground(new RippleDrawable(ColorStateList.valueOf(
+                ColorUtils.setAlphaComponent(mUi.getOnAccent(), 0x33)), apply, null));
+        mApply.setTextColor(new ColorStateList(new int[][] {enabled, {}},
+                new int[] {mUi.getOnAccent(), mUi.getMuted()}));
+        mApply.setAccessibilityDelegate(LockWidgetsUi.BUTTON);
         mApply.setOnClickListener(v -> apply());
+    }
 
-        mScene.reset(SystemClock.uptimeMillis());
-        mFx.acquire(this::redraw);
+    private void loadWallpaper() {
+        final Context app = getApplicationContext();
+        ThreadUtils.postOnBackgroundThread(() -> {
+            final Bitmap wallpaper = GlassPreviewView.wallpaper(app);
+            ThreadUtils.postOnMainThread(() -> {
+                if (wallpaper == null || isDestroyed()) {
+                    return;
+                }
+                mFx.art().setWallpaper(wallpaper);
+                mPreview.resetHome();
+                mMiniHome = miniHome();
+                for (Tile tile : mTiles) {
+                    tile.preview.setHome(mMiniHome);
+                }
+            });
+        });
+    }
+
+    private TransitionsFx.Page miniHome() {
+        return mFx.page(mUi.dp(62), mUi.dp(96),
+                (c, w, h) -> mFx.art().miniHome(c, w, h, mUi.dpF(9)));
     }
 
     @Override
@@ -452,70 +455,24 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         mScene.slow = state.getBoolean("slow");
     }
 
-    private int dp(float value) {
-        return Math.round(value * mUi.density);
-    }
-
-    private void pin() {
-        mPin.setTranslationY(Math.max(0, mSlot.getTop() - mScroll.getScrollY()));
-    }
-
-    private static int readable(int color, int background) {
-        int end = ColorUtils.calculateLuminance(background) < 0.4 ? Color.WHITE : Color.BLACK;
-        int result = color;
-        for (float mix = 0.1f; mix < 1
-                && ColorUtils.calculateContrast(result, background) < 3.5; mix += 0.1f) {
-            result = ColorUtils.blendARGB(color, end, mix);
-        }
-        return result;
-    }
-
-    private Drawable pill(int on, int off, float radius) {
-        StateListDrawable states = new StateListDrawable();
-        states.addState(new int[] {android.R.attr.state_selected}, mUi.shape(on, 0, radius, 0));
-        states.addState(new int[0], mUi.shape(off, 0, radius, 0));
-        return new RippleDrawable(ColorStateList.valueOf(mRipple), states,
-                mUi.shape(Color.BLACK, 0, radius, 0));
-    }
-
-    private static ColorStateList selected(int on, int off) {
-        return new ColorStateList(new int[][] {{android.R.attr.state_selected}, {}},
-                new int[] {on, off});
-    }
-
-    private TextView[] segment(int id, int[] labels, float radius, int height, float optionRadius,
-            int textSize, IntConsumer pick) {
-        LinearLayout row = findViewById(id);
-        int gap = dp(4);
-        row.setPadding(gap, gap, gap, gap);
-        row.setBackground(mUi.shape(mSurface, 0, radius, 0));
-        Typeface face = Typeface.create(Typeface.DEFAULT, 600, false);
-        ColorStateList ink = selected(mInk, mMuted);
-        TextView[] options = new TextView[labels.length];
+    private TextView[] options(int id, int[] labels, boolean segments, IntConsumer pick) {
+        final ViewGroup row = findViewById(id);
+        final TextView[] options = new TextView[labels.length];
         for (int i = 0; i < labels.length; i++) {
-            TextView option = new TextView(row.getContext());
-            option.setText(labels[i]);
-            option.setGravity(Gravity.CENTER);
-            option.setSingleLine(true);
-            option.setEllipsize(TextUtils.TruncateAt.END);
-            option.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSize);
-            option.setTypeface(face);
-            option.setTextColor(ink);
-            option.setPadding(gap, 0, gap, 0);
-            option.setBackground(pill(mAccent, Color.TRANSPARENT, optionRadius));
-            option.setClickable(true);
-            option.setFocusable(true);
-            int index = i;
-            option.setOnClickListener(v -> {
-                pick.accept(index);
-                update();
-            });
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(height), 1f);
-            if (i > 0) {
-                params.setMarginStart(gap);
+            final int index = i;
+            final CharSequence label = getText(labels[i]);
+            final LinearLayout.LayoutParams params;
+            if (segments) {
+                options[i] = mUi.segmentPill(this, label);
+                params = new LinearLayout.LayoutParams(0, mUi.dp(38), 1f);
+                params.setMarginStart(i > 0 ? mUi.dp(4) : 0);
+            } else {
+                options[i] = mUi.chip(this, label);
+                params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT);
             }
-            row.addView(option, params);
-            options[i] = option;
+            options[i].setOnClickListener(v -> pick.accept(index));
+            row.addView(options[i], params);
         }
         return options;
     }
@@ -530,45 +487,47 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
     private void deck() {
         mDeck.removeAllViews();
         mTiles.clear();
-        LayoutInflater inflater = LayoutInflater.from(mDeck.getContext());
-        ColorStateList ink = selected(Color.WHITE, mMuted);
-        int picked = mFx.art().tone(0.5f, 0.15f);
-        int gap = dp(5);
-        int[] order = ORDER[mTab];
+        final LayoutInflater inflater = LayoutInflater.from(this);
+        final int gap = mUi.dp(5);
+        final int[] order = ORDER[mTab];
         for (int i = 0; i < order.length; i++) {
             final int style = order[i];
-            View view = inflater.inflate(R.layout.remixer_transitions_tile, mDeck, false);
-            GridLayout.LayoutParams params = new GridLayout.LayoutParams(
+            final View view = inflater.inflate(R.layout.remixer_transitions_tile, mDeck, false);
+            final GridLayout.LayoutParams params = new GridLayout.LayoutParams(
                     GridLayout.spec(i / COLUMNS), GridLayout.spec(i % COLUMNS, 1f));
             params.width = 0;
-            params.height = dp(140);
+            params.height = mUi.dp(140);
             params.setMargins(gap, gap, gap, gap);
-            view.setLayoutParams(params);
-            StateListDrawable states = new StateListDrawable();
-            states.addState(new int[] {android.R.attr.state_selected},
-                    mUi.shape(picked, mAccent, 20, 2));
-            states.addState(new int[0], mUi.shape(mSurface, 0, 20, 0));
-            view.setBackground(new RippleDrawable(ColorStateList.valueOf(mRipple), states,
-                    mUi.shape(Color.BLACK, 0, 20, 0)));
-            TextView name = view.findViewById(R.id.transitions_tile_name);
-            name.setText(NAMES[style]);
-            name.setTextColor(ink);
-            Tile tile = new Tile(view, style);
-            tile.preview.getLayoutParams().width = mMini.bitmap.getWidth();
-            tile.preview.getLayoutParams().height = mMini.bitmap.getHeight();
-            tile.preview.bind(mFx, mScene, mMini, mMiniHome, style, i);
+            view.setBackground(mUi.deckBackground());
+            view.setAccessibilityDelegate(LockWidgetsUi.RADIO);
             view.setOnClickListener(v -> {
-                if (mDirection == APPEAR) {
-                    mState.in[mTab] = style;
-                } else {
-                    mState.out[mTab] = style;
-                }
-                mKick = true;
-                update();
+                mState.side(mDirection)[mTab] = style;
+                play(mDirection);
             });
-            mDeck.addView(view);
+            view.<TextView>findViewById(R.id.transitions_tile_name).setText(NAMES[style]);
+            final Tile tile = new Tile(view, style);
+            tile.preview.bind(mFx, mScene, mMini, mMiniHome, style, i);
+            mDeck.addView(view, params);
             mTiles.add(tile);
         }
+    }
+
+    private void play(int from) {
+        update();
+        mScene.kick(SystemClock.uptimeMillis(), from);
+    }
+
+    private void remix() {
+        for (int side : new int[] {APPEAR, DISAPPEAR}) {
+            final int current = mState.side(side)[mTab];
+            int next;
+            do {
+                next = ORDER[mTab][ThreadLocalRandom.current().nextInt(1, ORDER[mTab].length)];
+            } while (next == current || (side == DISAPPEAR && next == mState.in[mTab]));
+            mState.side(side)[mTab] = next;
+        }
+        mState.on = true;
+        play(APPEAR);
     }
 
     private void update() {
@@ -576,21 +535,25 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         final boolean saver = mPower.isPowerSaveMode();
         final int in = mState.in[mTab];
         final int out = mState.out[mTab];
-        final int current = mDirection == APPEAR ? in : out;
+        final int current = mState.side(mDirection)[mTab];
         final int speed = mState.speed[mTab];
-        final float alpha = on ? 1f : 0.45f;
+        final String times = getString(R.string.transitions_speed_value,
+                mNumbers.format(speed / 100.0));
+        final float alpha = on ? 1f : OFF_ALPHA;
 
-        mMaster.setSelected(on);
-        mSwitch.setChecked(on, true);
-        mStage.setAlpha(alpha);
-        mTabs.setAlpha(alpha);
-        mRows.setAlpha(alpha);
-        select(mTabOptions, mTab, on);
-        for (int i = 0; i < mDirections.length; i++) {
-            mDirections[i].setSelected(i == mDirection);
-            mDirections[i].setEnabled(on);
-            mDirectionNames[i].setText(NAMES[i == APPEAR ? in : out]);
+        if (mMaster.isSelected() != on) {
+            mMaster.setSelected(on);
+            mSwitch.setChecked(on, true);
         }
+        mStageSides.setAlpha(alpha);
+        mPlayback.setAlpha(alpha);
+        mRows.setAlpha(alpha);
+        for (int i = 0; i < mSides.length; i++) {
+            mSides[i].setSelected(i == mDirection);
+            mSides[i].setEnabled(on);
+            mSideNames[i].setText(NAMES[mState.side(i)[mTab]]);
+        }
+        mStageSpeed.setText(times);
         mReplay.setEnabled(on);
         mSlow.setSelected(mScene.slow);
         mSlow.setEnabled(on);
@@ -598,6 +561,7 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         mPreview.setContentDescription(getString(PREVIEWS[mTab], getString(NAMES[in]),
                 getString(NAMES[out])));
 
+        select(mTabOptions, mTab, on);
         if (mDeckTab != mTab) {
             mDeckTab = mTab;
             deck();
@@ -606,16 +570,16 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
             tile.view.setSelected(tile.style == current);
             tile.view.setEnabled(on);
         }
-        mDeckTitle.setText(mDirection == APPEAR ? R.string.transitions_appear_effect
-                : R.string.transitions_disappear_effect);
+        mDeckTitle.setText(DECK_TITLES[mDirection]);
         mSummary.setText(SUMMARIES[current]);
         mBoth.setEnabled(on && in != out);
+        mBoth.setAlpha(on && in == out ? OFF_ALPHA : 1f);
+        mSpeedName.setText(TABS[mTab]);
+        mSpeedValue.setText(times);
         mSpeed.setEnabled(on);
         if (mSpeed.getValue() != speed) {
             mSpeed.setValue(speed);
         }
-        mSpeedValue.setText(getString(R.string.transitions_speed_value,
-                mNumbers.format(speed / 100.0)));
         int action = 0;
         for (int i = 0; i < ACTIONS.length; i++) {
             if (ACTIONS[i] == mState.action) {
@@ -626,15 +590,13 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         select(mActionOptions, action, on);
         mActionValue.setText(ACTION_VALUES[action]);
         mSaver.setVisibility(saver ? View.VISIBLE : View.GONE);
-        mNoteRow.setVisibility(mTab < NOTES.length ? View.VISIBLE : View.GONE);
+        mNote.setVisibility(mTab < NOTES.length ? View.VISIBLE : View.GONE);
         if (mTab < NOTES.length) {
             mNote.setText(NOTES[mTab]);
         }
-        boolean pending = !mState.equals(mApplied);
+        final boolean pending = !mState.equals(mApplied);
         mApply.setEnabled(pending);
         mApply.setText(pending ? R.string.charging_apply : R.string.charging_applied);
-        mApply.setBackgroundTintList(ColorStateList.valueOf(pending ? mAccent : mSurface));
-        mApply.setTextColor(pending ? mInk : mMuted);
 
         mScene.on = on;
         mScene.saver = saver;
@@ -643,11 +605,6 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         mScene.styleIn = in;
         mScene.styleOut = out;
         mScene.speed = speed;
-        mPreview.setSlice(mTab == TransitionsFx.TOASTS, true);
-        if (mKick) {
-            mKick = false;
-            mScene.kick(SystemClock.uptimeMillis());
-        }
         redraw();
     }
 
@@ -670,10 +627,12 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
     private void frame(long frameTimeNanos) {
         mPosted = false;
         final long now = SystemClock.uptimeMillis();
-        mPreview.tick(now);
-        final float first = mScroll.getScrollY() + mPin.getTranslationY() + mPinBlock.getHeight();
-        final int last = mScroll.getScrollY() + mScroll.getHeight();
+        final int first = mScroll.getScrollY();
+        final int last = first + mScroll.getHeight();
         final int origin = mRows.getTop() + mDeck.getTop();
+        if (mStage.getParent() != mRows.getParent() || mStage.getBottom() > first) {
+            mPreview.tick(now);
+        }
         for (Tile tile : mTiles) {
             final int top = origin + tile.view.getTop();
             if (top + tile.view.getHeight() > first && top < last) {

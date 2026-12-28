@@ -54,6 +54,11 @@ public class TransitionsTileView extends View {
         mIndex = index;
     }
 
+    void setHome(TransitionsFx.Page home) {
+        mHome = home;
+        invalidate();
+    }
+
     void tick(long now) {
         final int segment = segment(now);
         if (segment == mDrawn && segment != EFFECT && segment != RESET) {
