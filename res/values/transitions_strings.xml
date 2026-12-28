@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="transitions_title">Transitions</string>
+    <string name="transitions_summary">Open and close effects</string>
+    <string name="transitions_master">Use custom effects</string>
+    <string name="transitions_tab_windows">Windows</string>
+    <string name="transitions_tab_toasts">Toasts</string>
+    <string name="transitions_tab_power">Power menu</string>
+    <string name="transitions_appear">Appear</string>
+    <string name="transitions_disappear">Disappear</string>
+    <string name="transitions_replay">Play again</string>
+    <string name="transitions_slow">Slow-mo</string>
+    <string name="transitions_paused">Paused</string>
+    <string name="transitions_preview_windows">Preview of windows: <xliff:g id="appear" example="Fracture">%1$s</xliff:g> in, <xliff:g id="disappear" example="Ink Bleed">%2$s</xliff:g> out</string>
+    <string name="transitions_preview_toasts">Preview of toasts: <xliff:g id="appear" example="Fade">%1$s</xliff:g> in, <xliff:g id="disappear" example="Fade">%2$s</xliff:g> out</string>
+    <string name="transitions_preview_power">Preview of the power menu: <xliff:g id="appear" example="Zoom">%1$s</xliff:g> in, <xliff:g id="disappear" example="Fade">%2$s</xliff:g> out</string>
+    <string name="transitions_preview_toast">Operation completed</string>
+    <string name="transitions_appear_effect">Appear effect</string>
+    <string name="transitions_disappear_effect">Disappear effect</string>
+    <string name="transitions_both">Use for both</string>
+    <string name="transitions_style_default">Default</string>
+    <string name="transitions_style_rotation">Rotation</string>
+    <string name="transitions_style_flip">Flip</string>
+    <string name="transitions_style_zoom">Zoom</string>
+    <string name="transitions_style_slide">Slide</string>
+    <string name="transitions_style_fade">Fade</string>
+    <string name="transitions_style_bounce">Bounce</string>
+    <string name="transitions_style_pixel_dissolve">Pixel Dissolve</string>
+    <string name="transitions_style_fracture">Fracture</string>
+    <string name="transitions_style_liquid_peel">Liquid Peel</string>
+    <string name="transitions_style_gravity_well">Gravity Well</string>
+    <string name="transitions_style_prism_shift">Prism Shift</string>
+    <string name="transitions_style_domino">Domino</string>
+    <string name="transitions_style_ink_bleed">Ink Bleed</string>
+    <string name="transitions_style_time_echo">Time Echo</string>
+    <string name="transitions_style_default_summary">Keep the original Android or RR animation.</string>
+    <string name="transitions_style_rotation_summary">Rotate and fade around the center.</string>
+    <string name="transitions_style_flip_summary">Fold inward horizontally, then expand.</string>
+    <string name="transitions_style_zoom_summary">Scale smoothly from the center.</string>
+    <string name="transitions_style_slide_summary">Slide vertically while fading.</string>
+    <string name="transitions_style_fade_summary">Fade in or out without movement.</string>
+    <string name="transitions_style_bounce_summary">Scale with a gentle overshoot on entry.</string>
+    <string name="transitions_style_pixel_dissolve_summary">Surfaces dissolve into small squares and reassemble in reverse.</string>
+    <string name="transitions_style_fracture_summary">Surfaces break into glass shards and reassemble in reverse.</string>
+    <string name="transitions_style_liquid_peel_summary">Surfaces curl away from the lower right and roll back into place.</string>
+    <string name="transitions_style_gravity_well_summary">Surfaces spiral into a glowing point in your system accent and unfold in reverse.</string>
+    <string name="transitions_style_prism_shift_summary">Surfaces split into color bands and fold into a diagonal beam in your system accent.</string>
+    <string name="transitions_style_domino_summary">Tiles tip back in a diagonal wave, revealing edges in your system accent.</string>
+    <string name="transitions_style_ink_bleed_summary">Surfaces gather into a drop of your system accent and spread back out.</string>
+    <string name="transitions_style_time_echo_summary">Three translucent copies trail into a point of light in your system accent.</string>
+    <string name="transitions_speed">Speed</string>
+    <string name="transitions_speed_value"><xliff:g id="speed" example="1.0">%1$s</xliff:g>×</string>
+    <string name="transitions_slower">Slower</string>
+    <string name="transitions_faster">Faster</string>
+    <string name="transitions_action">Action button feedback</string>
+    <string name="transitions_action_scale">Scale</string>
+    <string name="transitions_action_default_value">Stock press</string>
+    <string name="transitions_action_scale_value">Shrinks while pressed</string>
+    <string name="transitions_action_fade_value">Dims while pressed</string>
+    <string name="transitions_saver_title">Paused by Battery Saver</string>
+    <string name="transitions_saver_summary">Your picks stay saved.</string>
+    <string name="transitions_windows_note">The back gesture preview is off while a Disappear effect is on. Pop-ups and dialogs inside apps keep their stock animation.</string>
+    <string name="transitions_toasts_note">Toasts are short, so an effect plays inside the toast itself. The preview shows the bottom of the screen up close.</string>
+</resources>
