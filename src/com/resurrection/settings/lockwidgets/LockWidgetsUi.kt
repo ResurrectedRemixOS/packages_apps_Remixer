@@ -47,14 +47,16 @@ import com.android.systemui.rr.lockwidgets.render.LockWidgetIcons
 import com.resurrection.settings.iconcolor.IconColors
 import kotlin.math.roundToInt
 
-internal class LockWidgetsUi(context: Context) {
+class LockWidgetsUi(
+    context: Context,
+    val accent: Int = IconColors.accent(context),
+    val cardBg: Int = context.getColor(InternalR.color.materialColorSurfaceContainer),
+) {
 
     val density: Float = context.resources.displayMetrics.density
-    val accent: Int = IconColors.accent(context)
     val onAccent: Int
     val text: Int = context.getColor(InternalR.color.materialColorOnSurface)
     val muted: Int = context.getColor(InternalR.color.materialColorOnSurfaceVariant)
-    val cardBg: Int = context.getColor(InternalR.color.materialColorSurfaceContainer)
     val cardStroke: Int = context.getColor(InternalR.color.materialColorOutlineVariant)
     val trackBg: Int
     val ripple: Int
@@ -168,18 +170,21 @@ internal class LockWidgetsUi(context: Context) {
             setTextColor(selectedList(onAccent, this@LockWidgetsUi.text))
             minimumHeight = dp(44f)
             setPadding(dp(15f), 0, dp(15f), 0)
-            background =
-                RippleDrawable(
-                    ColorStateList.valueOf(ripple),
-                    GradientDrawable().apply {
-                        cornerRadius = dpF(22f)
-                        color = selectedList(accent, Color.TRANSPARENT)
-                        setStroke(dp(1f), selectedList(accent, cardStroke))
-                    },
-                    shape(Color.WHITE, 22f),
-                )
+            background = chipBackground()
             accessibilityDelegate = RADIO
         }
+
+    @JvmOverloads
+    fun chipBackground(ink: Int = text, line: Int = cardStroke): Drawable =
+        RippleDrawable(
+            ColorStateList.valueOf(ColorUtils.setAlphaComponent(ink, 0x20)),
+            GradientDrawable().apply {
+                cornerRadius = dpF(22f)
+                color = selectedList(accent, Color.TRANSPARENT)
+                setStroke(dp(1f), selectedList(accent, line))
+            },
+            shape(Color.WHITE, 22f),
+        )
 
     fun shape(color: Int, radiusDp: Float): GradientDrawable =
         GradientDrawable().apply {
@@ -190,8 +195,12 @@ internal class LockWidgetsUi(context: Context) {
     fun rowBackground(): Drawable =
         RippleDrawable(ColorStateList.valueOf(ripple), shape(cardBg, 20f), null)
 
-    fun roundButtonBackground(): Drawable =
-        RippleDrawable(ColorStateList.valueOf(ripple), shape(cardBg, 22f), null)
+    fun roundButtonBackground(fill: Int = cardBg, ink: Int = text): Drawable =
+        RippleDrawable(
+            ColorStateList.valueOf(ColorUtils.setAlphaComponent(ink, 0x20)),
+            shape(fill, 22f),
+            null,
+        )
 
     fun accentButtonBackground(): Drawable =
         RippleDrawable(
@@ -200,16 +209,21 @@ internal class LockWidgetsUi(context: Context) {
             null,
         )
 
-    fun deckBackground(): Drawable {
+    @JvmOverloads
+    fun deckBackground(on: Int = cardBg, off: Int = cardBg, ink: Int = text): Drawable {
         val states =
             StateListDrawable().apply {
                 addState(
                     intArrayOf(android.R.attr.state_selected),
-                    shape(cardBg, 20f).apply { setStroke(dp(2f), accent) },
+                    shape(on, 20f).apply { setStroke(dp(2f), accent) },
                 )
-                addState(intArrayOf(), shape(cardBg, 20f))
+                addState(intArrayOf(), shape(off, 20f))
             }
-        return RippleDrawable(ColorStateList.valueOf(ripple), states, shape(Color.WHITE, 20f))
+        return RippleDrawable(
+            ColorStateList.valueOf(ColorUtils.setAlphaComponent(ink, 0x20)),
+            states,
+            shape(Color.WHITE, 20f),
+        )
     }
 
     fun deckCircleBackground(): GradientDrawable =
@@ -235,6 +249,7 @@ internal class LockWidgetsUi(context: Context) {
     }
 
     companion object {
+        @JvmField
         val RADIO: View.AccessibilityDelegate =
             object : View.AccessibilityDelegate() {
                 override fun onInitializeAccessibilityNodeInfo(
@@ -248,6 +263,7 @@ internal class LockWidgetsUi(context: Context) {
                 }
             }
 
+        @JvmField
         val SWITCH: View.AccessibilityDelegate =
             object : View.AccessibilityDelegate() {
                 override fun onInitializeAccessibilityNodeInfo(
@@ -261,6 +277,7 @@ internal class LockWidgetsUi(context: Context) {
                 }
             }
 
+        @JvmField
         val BUTTON: View.AccessibilityDelegate =
             object : View.AccessibilityDelegate() {
                 override fun onInitializeAccessibilityNodeInfo(
@@ -272,6 +289,7 @@ internal class LockWidgetsUi(context: Context) {
                 }
             }
 
+        @JvmStatic
         fun selectedList(on: Int, off: Int): ColorStateList =
             ColorStateList(
                 arrayOf(intArrayOf(android.R.attr.state_selected), intArrayOf()),
@@ -302,7 +320,7 @@ constructor(
     private var offTrackColor = 0xFF3A3033.toInt()
     private var offThumbColor = 0xFFD6C1C4.toInt()
 
-    internal fun applyTheme(ui: LockWidgetsUi, invertedMaster: Boolean) {
+    fun applyTheme(ui: LockWidgetsUi, invertedMaster: Boolean) {
         inverted = invertedMaster
         accentColor = ui.accent
         onAccentColor = ui.onAccent
