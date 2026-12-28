@@ -125,7 +125,8 @@ class NowPlayingActivity : CollapsingToolbarBaseActivity() {
             card.addView(holder, LinearLayout.LayoutParams(dp(40f), dp(40f)))
             card.addView(label(getString(NAMES[entry]), 13f, text, true),
                 LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(6f) })
-            card.addView(label(getString(TAGS[entry]), 11f, muted, false))
+            card.addView(label(getString(TAGS[entry]), 11f, muted, false),
+                LinearLayout.LayoutParams(-2, -2))
             card.setOnClickListener {
                 style = entry
                 update()
