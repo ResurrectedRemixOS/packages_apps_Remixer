@@ -29,6 +29,7 @@ import com.android.settings.core.SubSettingLauncher;
 import com.android.settingslib.utils.ThreadUtils;
 import com.resurrection.settings.backup.RRBackupApp;
 import com.resurrection.settings.gaming.GamingSettings;
+import com.resurrection.settings.animations.AnimationStudioActivity;
 
 /**
  * Remixer hub body: a row of quick shortcuts, then every section as a card with a live preview.
@@ -174,6 +175,16 @@ public class RemixerHubView extends LinearLayout {
             bindCard(card, SECTIONS[i], accent);
             row.addView(card, lp);
         }
+        View animationCard = inflater.inflate(R.layout.remixer_hub_wide, grid, false);
+        LayoutParams animationParams = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        animationParams.topMargin = dp(10);
+        Section animations = new Section("animations", R.string.rr_anim_title,
+                R.string.rr_anim_hub_summary, HubPreviewView.ANIMATIONS, 8);
+        bindCard(animationCard, animations, accent);
+        animationCard.setOnClickListener(v -> start(new Intent(context, AnimationStudioActivity.class)));
+        grid.addView(animationCard, animationParams);
+
         Section[] wideCards = RRBackupApp.available(context)
                 ? new Section[] {GAMING, BACKUP, MISC} : new Section[] {GAMING, MISC};
         for (Section section : wideCards) {
