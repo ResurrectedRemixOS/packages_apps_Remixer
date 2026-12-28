@@ -21,6 +21,7 @@ import android.text.format.DateFormat;
 
 import androidx.core.graphics.ColorUtils;
 
+import com.android.internal.policy.RrAnimationStyle;
 import com.android.settings.R;
 
 import java.util.Locale;
@@ -49,6 +50,8 @@ final class TransitionsArt {
     private final float mHue;
     private final float mSat;
     private final String mTime;
+    private final int mAccent;
+    private final int mInk;
     private final String mDate;
     private final String mSettings;
     private final String mToast;
@@ -58,6 +61,8 @@ final class TransitionsArt {
         float[] hsl = new float[3];
         ColorUtils.colorToHSL(context.getColor(android.R.color.system_accent1_500), hsl);
         mHue = hsl[0];
+        mAccent = RrAnimationStyle.accent(context);
+        mInk = ink(mAccent);
         mSat = hsl[1] < 0.12f ? 0 : 1;
         mLine.setStyle(Paint.Style.STROKE);
         mLine.setStrokeCap(Paint.Cap.ROUND);
@@ -74,6 +79,10 @@ final class TransitionsArt {
                 context.getString(com.android.internal.R.string.global_action_power_off),
                 context.getString(com.android.internal.R.string.global_action_restart),
                 context.getString(com.android.internal.R.string.global_action_screenshot)};
+    }
+
+    static int ink(int fill) {
+        return ColorUtils.calculateContrast(Color.WHITE, fill) >= 3 ? Color.WHITE : INK;
     }
 
     int tone(float saturation, float lightness) {
@@ -142,7 +151,7 @@ final class TransitionsArt {
         mLine.setColor(0x29FFFFFF);
         mLine.setStrokeWidth(Math.max(1f, h / 46f));
         c.drawRoundRect(1, 1, w - 1, h - 1, h / 2, h / 2, mLine);
-        dot(c, h * 0.5f, h * 0.5f, h * 0.28f, tone(0.95f, 0.74f));
+        dot(c, h * 0.5f, h * 0.5f, h * 0.28f, mAccent);
         mText.setTextAlign(Paint.Align.LEFT);
         mText.setTextSize(h * 0.34f);
         mText.setTypeface(Typeface.create(Typeface.DEFAULT, 500, false));
@@ -154,8 +163,8 @@ final class TransitionsArt {
     void power(Canvas c, float w, float h) {
         float s = w / 122f;
         round(c, 0, 0, w, h, 22 * s, CARD);
-        int[] fills = {0xFF8C1D18, tone(0.95f, 0.74f), CHIP, CHIP};
-        int[] inks = {Color.WHITE, INK, TEXT, TEXT};
+        int[] fills = {0xFF8C1D18, mAccent, CHIP, CHIP};
+        int[] inks = {Color.WHITE, mInk, TEXT, TEXT};
         mText.setTextAlign(Paint.Align.CENTER);
         mLine.setStrokeWidth(1.9f * s);
         for (int i = 0; i < 4; i++) {
@@ -258,8 +267,8 @@ final class TransitionsArt {
 
     private void hero(Canvas c, float x, float y, float w, float h, float radius) {
         mFill.setColor(Color.WHITE);
-        mFill.setShader(new LinearGradient(x, y, x + w, y + h, tone(0.95f, 0.66f),
-                tone(0.85f, 0.3f), Shader.TileMode.CLAMP));
+        mFill.setShader(new LinearGradient(x, y, x + w, y + h, tone(0.95f, 0.5f),
+                tone(0.85f, 0.24f), Shader.TileMode.CLAMP));
         c.drawRoundRect(x, y, x + w, y + h, radius, radius, mFill);
         mFill.setShader(null);
     }

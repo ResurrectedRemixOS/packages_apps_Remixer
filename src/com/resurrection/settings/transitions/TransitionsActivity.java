@@ -56,7 +56,6 @@ import java.util.Objects;
 import java.util.function.IntConsumer;
 
 public class TransitionsActivity extends CollapsingToolbarBaseActivity {
-    private static final int INK = 0xFF2B0710;
     private static final int COLUMNS = 3;
     private static final int APPEAR = 0;
     private static final int SPEED_STEP = 5;
@@ -207,6 +206,8 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
     private TextView mNote;
     private TextView[] mTabOptions;
     private TextView[] mActionOptions;
+    private int mAccent;
+    private int mInk;
     private int mSurface;
     private int mMuted;
     private int mRipple;
@@ -227,6 +228,8 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         mScroll.setNestedScrollingEnabled(false);
         setTitle(R.string.transitions_title);
         mUi = new ChargingUi(this);
+        mAccent = RrAnimationStyle.accent(this);
+        mInk = TransitionsArt.ink(mAccent);
         mFx = new TransitionsFx(this);
         mPower = getSystemService(PowerManager.class);
         mNumbers.setMinimumFractionDigits(1);
@@ -253,7 +256,7 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
                 com.google.android.material.R.attr.colorSurfaceContainerHighest);
         final int page = MaterialColors.getColor(this, android.R.attr.colorBackground,
                 Color.BLACK);
-        final ColorStateList accent = ColorStateList.valueOf(mUi.accent);
+        final ColorStateList accent = ColorStateList.valueOf(mAccent);
         final ColorStateList ripple = ColorStateList.valueOf(mRipple);
 
         mSlot = findViewById(R.id.transitions_slot);
@@ -269,9 +272,9 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
                 (v, l, t, r, b, oldL, oldT, oldR, oldB) -> pin());
 
         mMaster = findViewById(R.id.transitions_master);
-        mMaster.setBackground(pill(mUi.accent, mSurface, 32));
+        mMaster.setBackground(pill(mAccent, mSurface, 32));
         ((TextView) findViewById(R.id.transitions_master_label)).setTextColor(
-                selected(INK, text));
+                selected(mInk, text));
         mMaster.setOnClickListener(v -> {
             mState.on = !mState.on;
             update();
@@ -286,7 +289,7 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
             }
         });
         mSwitch = findViewById(R.id.transitions_master_switch);
-        mSwitch.setColors(INK, track, mUi.accent, outline);
+        mSwitch.setColors(mInk, track, mAccent, outline);
 
         mTabs = findViewById(R.id.transitions_tabs);
         mTabOptions = segment(R.id.transitions_tabs, TABS, 22, 44, 18, 14, i -> {
@@ -299,14 +302,14 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         LinearLayout directions = findViewById(R.id.transitions_directions);
         directions.setBackground(mUi.shape(0x5C000000, 0x29FFFFFF, 25, 1));
         LayoutInflater inflater = LayoutInflater.from(directions.getContext());
-        final ColorStateList onStage = selected(INK, Color.WHITE);
+        final ColorStateList onStage = selected(mInk, Color.WHITE);
         for (int i = 0; i < mDirections.length; i++) {
             View option = inflater.inflate(R.layout.remixer_transitions_direction, directions,
                     false);
             if (i > 0) {
                 ((LinearLayout.LayoutParams) option.getLayoutParams()).setMarginStart(dp(4));
             }
-            option.setBackground(pill(mUi.accent, Color.TRANSPARENT, 22));
+            option.setBackground(pill(mAccent, Color.TRANSPARENT, 22));
             TextView label = option.findViewById(R.id.transitions_direction_label);
             label.setText(i == APPEAR ? R.string.transitions_appear
                     : R.string.transitions_disappear);
@@ -332,7 +335,7 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         mSlow = findViewById(R.id.transitions_slow);
         StateListDrawable slow = new StateListDrawable();
         slow.addState(new int[] {android.R.attr.state_selected},
-                mUi.shape(ColorUtils.setAlphaComponent(mUi.glow, 0x99), mUi.accent, 18, 1));
+                mUi.shape(ColorUtils.setAlphaComponent(mUi.glow, 0x99), mAccent, 18, 1));
         slow.addState(new int[0], mUi.shape(0x4D000000, 0x40FFFFFF, 18, 1));
         mSlow.setBackground(new RippleDrawable(ripple, slow, mUi.shape(Color.BLACK, 0, 18, 0)));
         mSlow.setOnClickListener(v -> {
@@ -348,12 +351,12 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
 
         mRows = findViewById(R.id.transitions_rows);
         mDeckTitle = findViewById(R.id.transitions_deck_title);
-        mDeckTitle.setTextColor(mUi.accent);
+        mDeckTitle.setTextColor(readable(mAccent, page));
         mBoth = findViewById(R.id.transitions_both);
         mBoth.setBackground(new RippleDrawable(ripple, mUi.shape(mSurface, 0, 18, 0), null));
         mBoth.setTextColor(new ColorStateList(
                 new int[][] {{android.R.attr.state_enabled}, {}},
-                new int[] {mUi.accent, outline}));
+                new int[] {readable(mAccent, mSurface), outline}));
         mBoth.setOnClickListener(v -> {
             final int style = mDirection == APPEAR ? mState.in[mTab] : mState.out[mTab];
             mState.in[mTab] = style;
@@ -457,6 +460,16 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         mPin.setTranslationY(Math.max(0, mSlot.getTop() - mScroll.getScrollY()));
     }
 
+    private static int readable(int color, int background) {
+        int end = ColorUtils.calculateLuminance(background) < 0.4 ? Color.WHITE : Color.BLACK;
+        int result = color;
+        for (float mix = 0.1f; mix < 1
+                && ColorUtils.calculateContrast(result, background) < 3.5; mix += 0.1f) {
+            result = ColorUtils.blendARGB(color, end, mix);
+        }
+        return result;
+    }
+
     private Drawable pill(int on, int off, float radius) {
         StateListDrawable states = new StateListDrawable();
         states.addState(new int[] {android.R.attr.state_selected}, mUi.shape(on, 0, radius, 0));
@@ -477,7 +490,7 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         row.setPadding(gap, gap, gap, gap);
         row.setBackground(mUi.shape(mSurface, 0, radius, 0));
         Typeface face = Typeface.create(Typeface.DEFAULT, 600, false);
-        ColorStateList ink = selected(INK, mMuted);
+        ColorStateList ink = selected(mInk, mMuted);
         TextView[] options = new TextView[labels.length];
         for (int i = 0; i < labels.length; i++) {
             TextView option = new TextView(row.getContext());
@@ -489,7 +502,7 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
             option.setTypeface(face);
             option.setTextColor(ink);
             option.setPadding(gap, 0, gap, 0);
-            option.setBackground(pill(mUi.accent, Color.TRANSPARENT, optionRadius));
+            option.setBackground(pill(mAccent, Color.TRANSPARENT, optionRadius));
             option.setClickable(true);
             option.setFocusable(true);
             int index = i;
@@ -533,7 +546,7 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
             view.setLayoutParams(params);
             StateListDrawable states = new StateListDrawable();
             states.addState(new int[] {android.R.attr.state_selected},
-                    mUi.shape(picked, mUi.accent, 20, 2));
+                    mUi.shape(picked, mAccent, 20, 2));
             states.addState(new int[0], mUi.shape(mSurface, 0, 20, 0));
             view.setBackground(new RippleDrawable(ColorStateList.valueOf(mRipple), states,
                     mUi.shape(Color.BLACK, 0, 20, 0)));
@@ -620,8 +633,8 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         boolean pending = !mState.equals(mApplied);
         mApply.setEnabled(pending);
         mApply.setText(pending ? R.string.charging_apply : R.string.charging_applied);
-        mApply.setBackgroundTintList(ColorStateList.valueOf(pending ? mUi.accent : mSurface));
-        mApply.setTextColor(pending ? INK : mMuted);
+        mApply.setBackgroundTintList(ColorStateList.valueOf(pending ? mAccent : mSurface));
+        mApply.setTextColor(pending ? mInk : mMuted);
 
         mScene.on = on;
         mScene.saver = saver;
