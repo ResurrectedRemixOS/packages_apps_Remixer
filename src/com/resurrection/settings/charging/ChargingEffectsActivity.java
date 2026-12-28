@@ -93,6 +93,7 @@ public class ChargingEffectsActivity extends CollapsingToolbarBaseActivity {
         findViewById(R.id.charging_effects_scroll).setNestedScrollingEnabled(false);
         setTitle(R.string.charging_effects_title);
         mUi = new ChargingUi(this);
+        mUi.tint(findViewById(android.R.id.content));
         mThemed = new ContextThemeWrapper(this,
                 com.google.android.material.R.style.Theme_Material3_DynamicColors_DayNight);
         ContentResolver cr = getContentResolver();
@@ -170,6 +171,7 @@ public class ChargingEffectsActivity extends CollapsingToolbarBaseActivity {
         toggle.setShowText(false);
         toggle.setContentDescription(getString(R.string.charging_effects_switch));
         toggle.setChecked(value(KEY_ENABLED) != 0);
+        mUi.tint(toggle);
         toggle.setOnCheckedChangeListener((button, checked) -> set(KEY_ENABLED, checked ? 1 : 0));
         MenuItem item = menu.add(R.string.charging_effects_switch);
         item.setActionView(toggle);
@@ -304,8 +306,7 @@ public class ChargingEffectsActivity extends CollapsingToolbarBaseActivity {
         slider.setValueTo(max);
         slider.setStepSize(step);
         slider.setValue(Math.max(min, Math.min(max, value(key) - (value(key) - min) % step)));
-        slider.setTrackActiveTintList(ColorStateList.valueOf(mUi.accent));
-        slider.setThumbTintList(ColorStateList.valueOf(mUi.accent));
+        mUi.tint(slider);
         slider.addOnChangeListener((s, v, fromUser) -> {
             if (fromUser) {
                 mValues[index(key)] = Math.round(v);

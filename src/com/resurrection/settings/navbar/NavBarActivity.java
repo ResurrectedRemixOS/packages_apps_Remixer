@@ -65,14 +65,11 @@ public class NavBarActivity extends CollapsingToolbarBaseActivity {
     private static final int PIXEL_LAUNCHER = 1;
     private static final int GESTURAL = 2;
     private static final int COLUMNS = 3;
-    private static final int INK = 0xFF2B0710;
     private static final int[] HEIGHT_DP = {40, 48, 56};
     private static final int[] GRIDS = {R.id.navbar_style_rr, R.id.navbar_style_crdroid,
             R.id.navbar_style_more};
     private static final int[] GRID_TITLES = {R.id.navbar_style_rr_title,
             R.id.navbar_style_crdroid_title, R.id.navbar_style_more_title};
-    private static final int[] TITLES = {R.id.navbar_style_icons_title,
-            R.id.navbar_style_buttons_title, R.id.navbar_style_actions_title};
     private static final int[] LAYOUT_LABELS = {R.string.navbar_style_layout_normal,
             R.string.navbar_style_layout_compact, R.string.navbar_style_layout_left,
             R.string.navbar_style_layout_right};
@@ -182,11 +179,8 @@ public class NavBarActivity extends CollapsingToolbarBaseActivity {
                 com.google.android.material.R.attr.colorOnSurfaceVariant);
         mOutline = MaterialColors.getColor(stage, com.google.android.material.R.attr.colorOutline);
         mRipple = MaterialColors.getColor(stage, androidx.appcompat.R.attr.colorControlHighlight);
-        for (int id : TITLES) {
-            ((TextView) findViewById(id)).setTextColor(mUi.accent);
-        }
         mStage = findViewById(R.id.navbar_style_demo);
-        mStage.setHighlight(mUi.accent);
+        mStage.setHighlight(mUi.accent, mUi.onAccent);
         Resources stock = resources(null);
         mStage.setArrows(NavBarStyles.icon(stock, null, NavBarStyles.ARROW_START),
                 NavBarStyles.icon(stock, null, NavBarStyles.ARROW_END));
@@ -341,7 +335,7 @@ public class NavBarActivity extends CollapsingToolbarBaseActivity {
         for (int i = 0; i < options.length; i++) {
             boolean on = i == value;
             options[i].setSelected(on);
-            options[i].setTextColor(on ? INK : mMuted);
+            options[i].setTextColor(on ? mUi.onAccent : mMuted);
             options[i].setBackground(new RippleDrawable(ColorStateList.valueOf(mRipple),
                     on ? mUi.shape(mUi.accent, 0, 14, 0) : null,
                     mUi.shape(0xFF000000, 0, 14, 0)));
@@ -405,7 +399,7 @@ public class NavBarActivity extends CollapsingToolbarBaseActivity {
                     null));
             tile.view.setSelected(on);
             tile.tag.setText(numbered(tile.style.number, tile.style.shortLabel,
-                    on ? mUi.accent : mOutline, true));
+                    on ? mUi.text : mOutline, true));
         }
         select(mLayoutOptions, mState.layout);
         select(mHeightOptions, mState.height);
@@ -418,7 +412,7 @@ public class NavBarActivity extends CollapsingToolbarBaseActivity {
         mApply.setEnabled(pending);
         mApply.setText(pending ? R.string.charging_apply : R.string.charging_applied);
         mApply.setBackgroundTintList(ColorStateList.valueOf(pending ? mUi.accent : mSurface));
-        mApply.setTextColor(pending ? INK : mMuted);
+        mApply.setTextColor(pending ? mUi.onAccent : mMuted);
     }
 
     private static int clamp(int value, int max) {

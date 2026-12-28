@@ -57,6 +57,7 @@ class NowPlayingActivity : CollapsingToolbarBaseActivity() {
         findViewById<View>(R.id.now_playing_scroll).isNestedScrollingEnabled = false
         setTitle(R.string.now_playing_title)
         ui = ChargingUi(this)
+        ui.tint(findViewById(android.R.id.content))
         style = NowPlayingIcons.style(this)
         follows = NowPlayingIcons.islandFollows(this)
         appliedStyle = style

@@ -77,6 +77,7 @@ class BackArrowActivity : CollapsingToolbarBaseActivity() {
         findViewById<View>(R.id.back_arrow_scroll).isNestedScrollingEnabled = false
         setTitle(R.string.back_arrow_title)
         ui = ChargingUi(this)
+        ui.tint(findViewById(android.R.id.content))
         read()
 
         val stageFrame = findViewById<View>(R.id.back_arrow_stage)
@@ -296,7 +297,8 @@ class BackArrowActivity : CollapsingToolbarBaseActivity() {
                 if (picked) ui.shape(on, ui.accent, 18f, 2f) else ui.shape(surface, 0, 18f, 0f)
             card.view.isSelected = picked
             card.icon.background = ui.shape(if (picked) ui.accent else chip, 0, 16f, 0f)
-            card.icon.imageTintList = ColorStateList.valueOf(if (picked) INK else onSurface)
+            card.icon.imageTintList =
+                ColorStateList.valueOf(if (picked) ui.onAccent else onSurface)
         }
         iconSwitch.isChecked = showIcon
         stage.longSwipe = action != Action.NOTHING
@@ -381,7 +383,6 @@ class BackArrowActivity : CollapsingToolbarBaseActivity() {
         private const val ARROW = "back_gesture_arrow"
         private const val HAPTIC = "back_gesture_haptic"
         private const val GESTURAL = 2
-        private const val INK = 0xFF2B0710.toInt()
         private const val NONE =
             "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 " +
                 "3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.9 7.9 0 0 1 4 12zm8 8c-1.85 " +

@@ -78,6 +78,7 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
         findViewById<View>(R.id.qs_motion_scroll).isNestedScrollingEnabled = false
         setTitle(R.string.qs_motion_title)
         ui = ChargingUi(this)
+        ui.tint(findViewById(android.R.id.content))
         read()
 
         val stageFrame = findViewById<View>(R.id.qs_motion_stage)

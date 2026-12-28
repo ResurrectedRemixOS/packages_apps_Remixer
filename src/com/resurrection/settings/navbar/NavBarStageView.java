@@ -94,6 +94,7 @@ public class NavBarStageView extends View {
     private Drawable mArrowStart;
     private Drawable mArrowEnd;
     private int mHighlight;
+    private int mHighlightInk = MONO;
     private boolean mSwap;
     private boolean mTyping;
     private int mLayout;
@@ -126,8 +127,9 @@ public class NavBarStageView extends View {
         mArrowEnd = end;
     }
 
-    void setHighlight(int color) {
+    void setHighlight(int color, int ink) {
         mHighlight = color;
+        mHighlightInk = ink;
     }
 
     void set(boolean swap, boolean typing, int layout, int height, int tint) {
@@ -261,8 +263,8 @@ public class NavBarStageView extends View {
                 mRect.set(x, y, x + width, y + key);
                 canvas.drawRoundRect(mRect, 6 * mDp, 6 * mDp, mPaint);
                 if (!keys[k].trim().isEmpty()) {
-                    text(canvas, keys[k], x + width / 2, y + key / 2, 11, Typeface.DEFAULT, MONO,
-                            Paint.Align.CENTER);
+                    text(canvas, keys[k], x + width / 2, y + key / 2, 11, Typeface.DEFAULT,
+                            enter ? mHighlightInk : MONO, Paint.Align.CENTER);
                 }
                 x += width + keyGap;
             }
@@ -294,7 +296,7 @@ public class NavBarStageView extends View {
         mPaint.setColor(mHighlight);
         canvas.drawPath(mBubble, mPaint);
         text(canvas, mReply, bubbleLeft + 12 * mDp, bubbleBottom - 15 * mDp, 12, mMedium,
-                0xFF2B0710, Paint.Align.LEFT);
+                mHighlightInk, Paint.Align.LEFT);
     }
 
     private static float weight(int row, int k, String[] keys) {
