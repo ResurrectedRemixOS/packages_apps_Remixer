@@ -9,6 +9,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
+import android.os.UserHandle;
 import android.provider.Settings;
 import android.text.TextUtils;
 
@@ -55,8 +56,8 @@ final class SensitiveTiles {
 
     private static List<String[]> catalog(Context context) {
         final List<String[]> tiles = new ArrayList<>();
-        final String catalog = Settings.Secure.getString(context.getContentResolver(),
-                CATALOG_KEY);
+        final String catalog = Settings.Secure.getStringForUser(context.getContentResolver(),
+                CATALOG_KEY, UserHandle.USER_SYSTEM);
         Resources res = null;
         try {
             res = context.getPackageManager().getResourcesForApplication(SYSTEMUI);
