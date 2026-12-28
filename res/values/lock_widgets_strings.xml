@@ -148,7 +148,7 @@
     <string name="lockscreen_widgets_smart_title">Smart slot</string>
     <string name="lockscreen_widgets_smart_summary">The first wide widget changes when you charge, connect buds or have an alarm soon</string>
     <string name="lockscreen_widgets_pages_title">Second page</string>
-    <string name="lockscreen_widgets_pages_summary">Swipe the widgets sideways for more</string>
+    <string name="lockscreen_widgets_pages_summary">Swipe the widgets sideways for more. On a slider, swipe quickly to change pages or slowly to move it</string>
     <string name="lockscreen_widgets_aod_title">Info on the always-on display</string>
     <string name="lockscreen_widgets_aod_summary">Battery, weather, alarm and events as outlines</string>
     <string name="lockscreen_widgets_secure_title">Ask to unlock</string>
