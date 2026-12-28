@@ -29,7 +29,7 @@ import com.android.settings.core.SubSettingLauncher;
 import com.android.settingslib.utils.ThreadUtils;
 import com.resurrection.settings.backup.RRBackupApp;
 import com.resurrection.settings.gaming.GamingSettings;
-import com.resurrection.settings.animations.AnimationStudioActivity;
+import com.resurrection.settings.transitions.TransitionsActivity;
 
 /**
  * Remixer hub body: a row of quick shortcuts, then every section as a card with a live preview.
@@ -175,18 +175,12 @@ public class RemixerHubView extends LinearLayout {
             bindCard(card, SECTIONS[i], accent);
             row.addView(card, lp);
         }
-        View animationCard = inflater.inflate(R.layout.remixer_hub_wide, grid, false);
-        LayoutParams animationParams = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        animationParams.topMargin = dp(10);
-        Section animations = new Section("animations", R.string.rr_anim_title,
-                R.string.rr_anim_hub_summary, HubPreviewView.ANIMATIONS, 8);
-        bindCard(animationCard, animations, accent);
-        animationCard.setOnClickListener(v -> start(new Intent(context, AnimationStudioActivity.class)));
-        grid.addView(animationCard, animationParams);
-
+        Section transitions = new Section("transitions", R.string.transitions_title,
+                R.string.transitions_summary, HubPreviewView.TRANSITIONS, 8,
+                new Intent(context, TransitionsActivity.class));
         Section[] wideCards = RRBackupApp.available(context)
-                ? new Section[] {GAMING, BACKUP, MISC} : new Section[] {GAMING, MISC};
+                ? new Section[] {transitions, GAMING, BACKUP, MISC}
+                : new Section[] {transitions, GAMING, MISC};
         for (Section section : wideCards) {
             View wide = inflater.inflate(R.layout.remixer_hub_wide, grid, false);
             LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -297,7 +291,7 @@ public class RemixerHubView extends LinearLayout {
         final int kind;
         final float hueOffset;
         final String fragment;
-        /** Set for a card that opens another app instead of a Remixer page. */
+        /** Set for a card that opens an activity instead of a Remixer section. */
         final Intent intent;
 
         Section(String key, int title, int summary, int kind, float hueOffset) {
