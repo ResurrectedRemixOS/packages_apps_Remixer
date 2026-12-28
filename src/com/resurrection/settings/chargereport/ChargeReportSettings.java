@@ -252,8 +252,8 @@ public class ChargeReportSettings extends SettingsPreferenceFragment {
             boolean on = s == mSelected;
             View card = inflater.inflate(R.layout.remixer_charge_deck_card, cards, false);
             card.setBackground(ChargeUi.pressable(context,
-                    on ? ChargeUi.alpha(p.primary, 0.2f) : p.card,
-                    on ? p.primary : Color.TRANSPARENT, 2, 18, p.ink));
+                    on ? ChargeUi.alpha(p.accent, 0.2f) : p.card,
+                    on ? p.accent : Color.TRANSPARENT, 2, 18, p.ink));
             card.setSelected(on);
             card.setContentDescription(getString(R.string.charge_report_card_desc,
                     when(context, s.start), s.from, s.to));
@@ -264,8 +264,8 @@ public class ChargeReportSettings extends SettingsPreferenceFragment {
                     ? getString(R.string.charge_report_to_full, duration(s.chargeMinutes))
                     : duration(s.minutes));
             ((ChargeSparkView) card.findViewById(R.id.card_spark)).set(s, peak,
-                    on ? p.primary : p.outline,
-                    ChargeUi.alpha(on ? p.primary : p.outline, on ? 0.16f : 0.12f));
+                    on ? p.accent : p.outline,
+                    ChargeUi.alpha(on ? p.accent : p.outline, on ? 0.16f : 0.12f));
             card.setOnClickListener(v -> select(s));
             LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) card.getLayoutParams();
             lp.setMarginEnd(i == mSessions.size() - 1 ? 0 : Math.round(ChargeUi.dp(context, 10)));
@@ -282,6 +282,7 @@ public class ChargeReportSettings extends SettingsPreferenceFragment {
         CompoundButton toggle = root.findViewById(R.id.options_switch);
         toggle.setOnCheckedChangeListener(null);
         toggle.setChecked(on);
+        p.ui.tint(toggle);
         toggle.setOnCheckedChangeListener((button, checked) -> {
             put(KEY_ENABLED, checked ? 1 : 0);
             mOptions.refresh();
@@ -313,6 +314,7 @@ public class ChargeReportSettings extends SettingsPreferenceFragment {
         CompoundButton toggle = root.findViewById(R.id.limit_switch);
         toggle.setOnCheckedChangeListener(null);
         toggle.setChecked(on);
+        p.ui.tint(toggle);
         toggle.setOnCheckedChangeListener((button, checked) -> {
             if (checked && limit < 0) {
                 put(BypassChargeController.KEY_SOC_LIMIT, 80);

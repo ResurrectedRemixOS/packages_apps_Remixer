@@ -19,6 +19,8 @@ import android.widget.TextView;
 
 import androidx.core.graphics.ColorUtils;
 
+import com.resurrection.settings.charging.ChargingUi;
+
 /** Colors and drawables shared by the Charge reports cards. */
 final class ChargeUi {
 
@@ -26,13 +28,13 @@ final class ChargeUi {
     }
 
     static final class Palette {
+        final ChargingUi ui;
         final int accent;
+        final int onAccent;
         final int surf;
         final int hot;
         final int level;
         final int temp;
-        final int primary;
-        final int onPrimary;
         final int card;
         final int tile;
         final int ink;
@@ -42,17 +44,17 @@ final class ChargeUi {
         final int divider;
 
         Palette(Context context) {
+            ui = new ChargingUi(context);
+            accent = ui.accent;
+            onAccent = ui.onAccent;
             float[] hsl = new float[3];
             ColorUtils.colorToHSL(context.getColor(android.R.color.system_accent1_500), hsl);
             float hue = hsl[0];
             float sat = hsl[1] < 0.12f ? 0f : 1f;
-            accent = hsl(hue, 0.95f * sat, 0.74f);
             surf = hsl(hue, 0.4f * sat, 0.1f);
             hot = hsl(hue, 0.75f * sat, 0.36f);
             level = hsl(hue, 0.41f * sat, 0.91f);
             temp = hsl(hue, 0.13f * sat, 0.69f);
-            primary = context.getColor(com.android.internal.R.color.materialColorPrimary);
-            onPrimary = context.getColor(com.android.internal.R.color.materialColorOnPrimary);
             card = context.getColor(com.android.internal.R.color.materialColorSurfaceContainerHigh);
             tile = context.getColor(
                     com.android.internal.R.color.materialColorSurfaceContainerHighest);

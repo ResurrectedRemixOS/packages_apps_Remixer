@@ -44,10 +44,10 @@ public class ChipRow extends ViewGroup {
             chip.setMaxLines(1);
             chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             chip.setTypeface(Typeface.create(Typeface.DEFAULT, 600, false));
-            chip.setTextColor(on ? palette.onPrimary : palette.ink);
-            chip.setBackground(ChargeUi.pressable(context, on ? palette.primary : Color.TRANSPARENT,
-                    on ? palette.primary : palette.outlineVariant, 1, 20,
-                    on ? palette.onPrimary : palette.ink));
+            chip.setTextColor(on ? palette.onAccent : palette.ink);
+            chip.setBackground(ChargeUi.pressable(context, on ? palette.accent : Color.TRANSPARENT,
+                    on ? palette.accent : palette.outlineVariant, 1, 20,
+                    on ? palette.onAccent : palette.ink));
             chip.setSelected(on);
             chip.setEnabled(enabled);
             final int index = i;

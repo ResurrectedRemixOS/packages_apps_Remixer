@@ -42,7 +42,7 @@ public class BatteryHealthPreference extends ChargeCardPreference {
         ((HealthRingView) root.findViewById(R.id.health_ring)).set(s.health,
                 s.health > 0 ? context.getString(R.string.charge_report_health_percent, s.health)
                         : FALLBACK,
-                ChargeUi.alpha(palette.ink, 0.12f), palette.primary, palette.ink);
+                ChargeUi.alpha(palette.ink, 0.12f), palette.accent, palette.ink);
         ChargeUi.tiles(root.findViewById(R.id.health_tiles), new CharSequence[] {
                 context.getString(R.string.charge_report_health_cycles),
                 context.getString(R.string.charge_report_health_full),
