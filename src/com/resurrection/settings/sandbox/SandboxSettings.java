@@ -4,8 +4,10 @@
  */
 package com.resurrection.settings.sandbox;
 
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.AxSandboxManager;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.LauncherActivityInfo;
@@ -36,6 +38,8 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.graphics.ColorUtils;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
@@ -59,6 +63,11 @@ import java.util.concurrent.Executors;
  * The settings observer is removed when the page is left.
  */
 public class SandboxSettings extends SettingsPreferenceFragment {
+    private static final String LOCKER_PACKAGE = "com.android.applocker";
+    private static final String LOCKER_ACTIVITY = "com.android.applocker.AuthenticateActivity";
+    private static final String LOCKER_ACTION = "com.android.applocker.action.AUTHENTICATE";
+    private static final String LOCKER_EXTRA_LABEL = "app_label";
+
     private final Handler mMain = new Handler(Looper.getMainLooper());
     private final ExecutorService mLoader = Executors.newSingleThreadExecutor(runnable -> {
         Thread thread = new Thread(runnable, "rr-sandbox-icons");
@@ -75,6 +84,7 @@ public class SandboxSettings extends SettingsPreferenceFragment {
     };
 
     private AxSandboxManager mManager;
+    private Runnable mPending;
     private int mUserId;
     private boolean mWatching;
     private boolean mWriting;
@@ -85,6 +95,17 @@ public class SandboxSettings extends SettingsPreferenceFragment {
     private RemixerChipRow mChips;
     private TextView mFilterAll;
     private TextView mFilterOn;
+
+    private final ActivityResultLauncher<Intent> mConfirm = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                Runnable action = mPending;
+                mPending = null;
+                if (action != null && result.getResultCode() == Activity.RESULT_OK) {
+                    action.run();
+                } else {
+                    refreshFlags();
+                }
+            });
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -339,6 +360,27 @@ public class SandboxSettings extends SettingsPreferenceFragment {
         refreshFlags();
     }
 
+    private void confirmUnlock(AppModel model, Runnable action) {
+        if (!mManager.getLockedPackages(mUserId).contains(model.packageName)) {
+            action.run();
+            return;
+        }
+        if (mPending != null) {
+            refreshFlags();
+            return;
+        }
+        mPending = action;
+        try {
+            mConfirm.launch(new Intent(LOCKER_ACTION)
+                    .setClassName(LOCKER_PACKAGE, LOCKER_ACTIVITY)
+                    .putExtra(LOCKER_EXTRA_LABEL, model.label));
+        } catch (ActivityNotFoundException e) {
+            mPending = null;
+            Toast.makeText(getPrefContext(), R.string.sandbox_unavailable, Toast.LENGTH_SHORT).show();
+            refreshFlags();
+        }
+    }
+
     private Bitmap copyIcon(Context context, Drawable drawable, int size) {
         Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
@@ -425,7 +467,11 @@ public class SandboxSettings extends SettingsPreferenceFragment {
             toggle.setChecked(mSandboxed);
             toggle.setOnCheckedChangeListener((CompoundButton button, boolean checked) -> {
                 if (checked == mSandboxed) return;
-                setSandboxed(checked);
+                if (checked) {
+                    setSandboxed(true);
+                } else {
+                    confirmUnlock(mModel, () -> setSandboxed(false));
+                }
             });
         }
 
@@ -466,18 +512,33 @@ public class SandboxSettings extends SettingsPreferenceFragment {
                     .setTitle(mModel.label)
                     .setView(layout)
                     .setPositiveButton(android.R.string.ok, (dialog, which) -> saveDetails(
-                            share.isChecked(), notifications.isChecked(), lock.isChecked()))
-                    .setNeutralButton(R.string.sandbox_launch, (dialog, which) -> {
-                        saveDetails(share.isChecked(), notifications.isChecked(), lock.isChecked());
-                        launch();
-                    })
+                            share.isChecked(), notifications.isChecked(), lock.isChecked(), false))
+                    .setNeutralButton(R.string.sandbox_launch, (dialog, which) -> saveDetails(
+                            share.isChecked(), notifications.isChecked(), lock.isChecked(), true))
                     .setNegativeButton(android.R.string.cancel, null)
                     .show();
         }
 
-        private void saveDetails(boolean share, boolean notifications, boolean lock) {
+        private void saveDetails(boolean share, boolean notifications, boolean lock,
+                boolean launch) {
+            if (!mManager.isPackageSandboxed(mModel.packageName, mUserId)) {
+                refreshFlags();
+                if (launch) launch();
+                return;
+            }
+            Runnable save = () -> {
+                writeDetails(share, notifications, lock);
+                if (launch) launch();
+            };
+            if (lock) {
+                save.run();
+            } else {
+                confirmUnlock(mModel, save);
+            }
+        }
+
+        private void writeDetails(boolean share, boolean notifications, boolean lock) {
             write(() -> {
-                if (!mManager.isPackageSandboxed(mModel.packageName, mUserId)) return;
                 mManager.setSandboxDataIsolationEnabled(mModel.packageName, !share, mUserId);
                 mManager.setNotificationQuiet(mModel.packageName, !notifications, mUserId);
                 if (lock) {
