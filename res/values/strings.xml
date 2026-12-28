@@ -99,6 +99,15 @@
     <string name="remixer_lockscreen_summary">UDFPS, charging info and weather</string>
     <string name="lock_category_clock">Clock</string>
     <string name="lock_category_ambient">Always-on and wake</string>
+    <string name="lock_category_security">Security</string>
+    <string name="lockscreen_qs_disabled_title">Lock quick settings</string>
+    <string name="lockscreen_qs_disabled_summary">Quick settings stay closed while the phone is locked. Notifications can still be pulled down and expanded</string>
+    <string name="qs_tiles_require_unlock_title">Unlock for sensitive tiles</string>
+    <string name="qs_tiles_require_unlock_summary">The tiles picked below ask for your PIN, pattern or fingerprint while the phone is locked</string>
+    <string name="sensitive_tiles_title">Sensitive tiles</string>
+    <string name="sensitive_tiles_none">None</string>
+    <string name="power_menu_require_unlock_title">Unlock for the power menu</string>
+    <string name="power_menu_require_unlock_summary">The power menu asks for your PIN, pattern or fingerprint while the phone is locked. Holding the power key still forces a restart</string>
     <string name="lock_category_fingerprint">Fingerprint</string>
     <string name="lock_category_media">Media</string>
     <string name="lock_category_shortcuts">Shortcuts</string>
