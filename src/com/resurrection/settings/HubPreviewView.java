@@ -177,7 +177,7 @@ public class HubPreviewView extends View {
         float h = getHeight();
         mFill.setShader(null);
         mLine.setStrokeWidth(dp(1));
-        if (mBackdrop && mKind != TRANSITIONS) {
+        if (mBackdrop) {
             mRect.set(dp(0.5f), dp(0.5f), w - dp(0.5f), h - dp(0.5f));
             mFill.setColor(0x57000000);
             canvas.drawRoundRect(mRect, dp(18), dp(18), mFill);
@@ -230,10 +230,7 @@ public class HubPreviewView extends View {
     }
 
     private void drawTransitions(Canvas canvas, float w, float h) {
-        float radius = dp(14);
-        mRect.set(0, 0, w, h);
-        mFill.setColor(ColorUtils.blendARGB(mDeep, Color.BLACK, 2f / 7f));
-        canvas.drawRoundRect(mRect, radius, radius, mFill);
+        float radius = dp(18);
         if (mFx == null || w < 1 || h < 1) {
             return;
         }
@@ -242,7 +239,7 @@ public class HubPreviewView extends View {
             mWide = mFx.wide(getWidth(), getHeight(), radius);
         }
         mPath.rewind();
-        mPath.addRoundRect(mRect, radius, radius, Path.Direction.CW);
+        mPath.addRoundRect(0, 0, w, h, radius, radius, Path.Direction.CW);
         canvas.save();
         canvas.clipPath(mPath);
         if (mAnimator == null) {

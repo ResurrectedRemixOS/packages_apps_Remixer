@@ -31,6 +31,10 @@ import com.resurrection.settings.backup.RRBackupApp;
 import com.resurrection.settings.gaming.GamingSettings;
 import com.resurrection.settings.transitions.TransitionsActivity;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * Remixer hub body: a row of quick shortcuts, then every section as a card with a live preview.
  */
@@ -153,10 +157,15 @@ public class RemixerHubView extends LinearLayout {
         sky.setCornerRadius(dp(18));
         art(header).setBackground(sky);
 
+        List<Section> cards = new ArrayList<>(Arrays.asList(SECTIONS));
+        cards.add(new Section("transitions", R.string.transitions_title,
+                R.string.transitions_summary, HubPreviewView.TRANSITIONS, 8,
+                new Intent(context, TransitionsActivity.class)));
+        cards.add(GAMING);
         LinearLayout grid = findViewById(R.id.remixer_grid);
         LayoutInflater inflater = LayoutInflater.from(context);
         LinearLayout row = null;
-        for (int i = 0; i < SECTIONS.length; i++) {
+        for (int i = 0; i < cards.size(); i++) {
             if (i % 2 == 0) {
                 row = new LinearLayout(context);
                 LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -172,15 +181,11 @@ public class RemixerHubView extends LinearLayout {
             if (i % 2 == 1) {
                 lp.setMarginStart(dp(10));
             }
-            bindCard(card, SECTIONS[i], accent);
+            bindCard(card, cards.get(i), accent);
             row.addView(card, lp);
         }
-        Section transitions = new Section("transitions", R.string.transitions_title,
-                R.string.transitions_summary, HubPreviewView.TRANSITIONS, 8,
-                new Intent(context, TransitionsActivity.class));
         Section[] wideCards = RRBackupApp.available(context)
-                ? new Section[] {transitions, GAMING, BACKUP, MISC}
-                : new Section[] {transitions, GAMING, MISC};
+                ? new Section[] {BACKUP, MISC} : new Section[] {MISC};
         for (Section section : wideCards) {
             View wide = inflater.inflate(R.layout.remixer_hub_wide, grid, false);
             LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
