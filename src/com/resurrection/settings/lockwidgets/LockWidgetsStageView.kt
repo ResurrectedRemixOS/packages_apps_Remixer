@@ -22,6 +22,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
+import com.android.internal.policy.RrAnimationStyle
 import com.android.settingslib.utils.ThreadUtils
 import com.android.systemui.rr.lockwidgets.render.LockWidgetIcons
 import com.android.systemui.rr.lockwidgets.render.LockWidgetSpec
@@ -29,7 +30,6 @@ import com.android.systemui.rr.lockwidgets.render.LockWidgetsGeometry
 import com.android.systemui.rr.lockwidgets.render.LockWidgetsRowView
 import com.android.systemui.rr.lockwidgets.render.TileInteractionListener
 import com.resurrection.settings.glass.GlassPreviewView
-import com.resurrection.settings.iconcolor.IconColors
 import kotlin.math.roundToInt
 
 class LockWidgetsStageView
@@ -236,7 +236,7 @@ constructor(
         private val wallMatrix = Matrix()
         private val mountainPath = Path()
         private val rect = RectF()
-        private val accentColor = IconColors.accent(context)
+        private val accentColor = RrAnimationStyle.accent(context)
 
         private var wallpaper: Bitmap? = null
         private var state: LockWidgetsStore.State? = null

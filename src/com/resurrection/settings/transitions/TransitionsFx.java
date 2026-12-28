@@ -76,9 +76,8 @@ public final class TransitionsFx {
     private Runnable mReady;
 
     public TransitionsFx(Context context) {
-        mAccent = RrAnimationStyle.accent(context);
-        mUi = new LockWidgetsUi(context, mAccent, context.getColor(
-                com.android.internal.R.color.materialColorSurfaceContainerHigh));
+        mUi = new LockWidgetsUi(context);
+        mAccent = mUi.getAccent();
         mArt = new TransitionsArt(context, mUi);
     }
 

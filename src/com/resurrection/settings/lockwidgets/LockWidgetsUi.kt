@@ -40,23 +40,21 @@ import android.widget.Switch
 import android.widget.TextView
 import androidx.core.graphics.ColorUtils
 import com.android.internal.R as InternalR
+import com.android.internal.policy.RrAnimationStyle
 import com.android.internal.util.catalyxx.GlassSettings
 import com.android.settings.R
 import com.android.systemui.rr.lockwidgets.render.LockWidgetBoard
 import com.android.systemui.rr.lockwidgets.render.LockWidgetIcons
-import com.resurrection.settings.iconcolor.IconColors
 import kotlin.math.roundToInt
 
-class LockWidgetsUi(
-    context: Context,
-    val accent: Int = IconColors.accent(context),
-    val cardBg: Int = context.getColor(InternalR.color.materialColorSurfaceContainer),
-) {
+class LockWidgetsUi(context: Context) {
 
     val density: Float = context.resources.displayMetrics.density
+    val accent: Int = RrAnimationStyle.accent(context)
     val onAccent: Int
     val text: Int = context.getColor(InternalR.color.materialColorOnSurface)
     val muted: Int = context.getColor(InternalR.color.materialColorOnSurfaceVariant)
+    val cardBg: Int = context.getColor(InternalR.color.materialColorSurfaceContainerHigh)
     val cardStroke: Int = context.getColor(InternalR.color.materialColorOutlineVariant)
     val trackBg: Int
     val ripple: Int
