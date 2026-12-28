@@ -55,10 +55,13 @@ public final class AnimationStudioActivity extends Activity {
     private static final int WINDOW = 0;
     private static final int TOAST = 1;
     private static final int POWER = 2;
+    private static final int DIALOG = 3;
+    private AlertDialog mTestDialog;
     private static final int[] TITLES = {R.string.rr_anim_window, R.string.rr_anim_toast,
-            R.string.rr_anim_power};
+            R.string.rr_anim_power, R.string.rr_anim_dialog};
     private static final int[] SUMMARIES = {R.string.rr_anim_window_summary,
-            R.string.rr_anim_toast_summary, R.string.rr_anim_power_summary};
+            R.string.rr_anim_toast_summary, R.string.rr_anim_power_summary,
+            R.string.rr_anim_dialog_summary};
     private static final int[] NAMES = {R.string.rr_anim_default, R.string.rr_anim_rotation,
             R.string.rr_anim_flip, R.string.rr_anim_zoom, R.string.rr_anim_slide,
             R.string.rr_anim_fade, R.string.rr_anim_bounce, R.string.rr_anim_pixel_dissolve,
@@ -111,12 +114,15 @@ public final class AnimationStudioActivity extends Activity {
             R.string.rr_anim_sidebar_stack_desc,
             R.string.rr_anim_real_dark_desc,
             R.string.rr_anim_slim_ribbon_desc};
+    private static final String[] TOGGLES = {RrAnimationStyle.WINDOW_ENABLED,
+            RrAnimationStyle.TOAST_ENABLED, RrAnimationStyle.POWER_ENABLED,
+            RrAnimationStyle.DIALOG_ENABLED};
     private static final String[] IN_KEYS = {RrAnimationStyle.WINDOW, RrAnimationStyle.TOAST_IN,
-            RrAnimationStyle.POWER_IN};
+            RrAnimationStyle.POWER_IN, RrAnimationStyle.DIALOG_IN};
     private static final String[] OUT_KEYS = {RrAnimationStyle.WINDOW_EXIT, RrAnimationStyle.TOAST_OUT,
-            RrAnimationStyle.POWER_OUT};
+            RrAnimationStyle.POWER_OUT, RrAnimationStyle.DIALOG_OUT};
     private static final String[] SPEED_KEYS = {RrAnimationStyle.WINDOW_SPEED,
-            RrAnimationStyle.TOAST_SPEED, RrAnimationStyle.POWER_SPEED};
+            RrAnimationStyle.TOAST_SPEED, RrAnimationStyle.POWER_SPEED, RrAnimationStyle.DIALOG_SPEED};
     private static final int[] GALLERY_STYLES = {0, 1, 2, 3, 4, 5, 6,
             RrAnimationStyle.PIXEL_DISSOLVE, RrAnimationStyle.FRACTURE,
             RrAnimationStyle.LIQUID_PEEL, RrAnimationStyle.GRAVITY_WELL, RrAnimationStyle.PRISM_SHIFT,
@@ -203,6 +209,10 @@ public final class AnimationStudioActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (mTestDialog != null) {
+            mTestDialog.dismiss();
+            mTestDialog = null;
+        }
         if (mPageBackRegistered) {
             getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(mPageBack);
             mPageBackRegistered = false;
@@ -626,11 +636,20 @@ public final class AnimationStudioActivity extends Activity {
             details.addView(state);
             card.addView(details, new LinearLayout.LayoutParams(0, -2, 0.60f));
 
-            ImageView chevron = new ImageView(this);
-            chevron.setImageResource(R.drawable.remixer_ic_chevron);
-            chevron.setColorFilter(Color.WHITE);
-            chevron.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            card.addView(chevron, new LinearLayout.LayoutParams(dp(20), dp(24)));
+            Switch toggle = new Switch(this);
+            tintSwitch(toggle);
+            toggle.setContentDescription(getString(TITLES[page]));
+            toggle.setMinHeight(dp(48));
+            toggle.setChecked(RrAnimationStyle.categoryEnabled(this, IN_KEYS[page],
+                    UserHandle.myUserId()));
+            toggle.setOnClickListener(v -> {
+                if (!put(TOGGLES[page], toggle.isChecked() ? 1 : 0)) {
+                    toggle.setChecked(RrAnimationStyle.categoryEnabled(this, IN_KEYS[page],
+                            UserHandle.myUserId()));
+                    showSaveError();
+                }
+            });
+            card.addView(toggle, new LinearLayout.LayoutParams(-2, -2));
 
             card.setFocusable(true);
             card.setOnClickListener(v -> open(page));
@@ -648,6 +667,15 @@ public final class AnimationStudioActivity extends Activity {
         mBody.addView(reset);
     }
 
+    private void tintSwitch(Switch master) {
+        master.setTrackTintList(new ColorStateList(
+                new int[][] {new int[] {android.R.attr.state_checked}, new int[0]},
+                new int[] {mAccent, mSubtext}));
+        master.setThumbTintList(new ColorStateList(
+                new int[][] {new int[] {android.R.attr.state_checked}, new int[0]},
+                new int[] {mOnAccent, mSurface}));
+    }
+
     private void addMasterSwitch() {
         LinearLayout enableCard = card();
         Switch master = new Switch(this);
@@ -655,12 +683,7 @@ public final class AnimationStudioActivity extends Activity {
         master.setTextColor(mText);
         master.setTextSize(16);
         master.setMinHeight(dp(48));
-        master.setTrackTintList(new ColorStateList(
-                new int[][] {new int[] {android.R.attr.state_checked}, new int[0]},
-                new int[] {mAccent, mSubtext}));
-        master.setThumbTintList(new ColorStateList(
-                new int[][] {new int[] {android.R.attr.state_checked}, new int[0]},
-                new int[] {mOnAccent, mSurface}));
+        tintSwitch(master);
         master.setChecked(RrAnimationStyle.isEnabled(this, UserHandle.myUserId()));
         enableCard.addView(master, new LinearLayout.LayoutParams(-1, -2));
         enableCard.addView(label(master.isChecked() ? R.string.rr_anim_enabled_summary
@@ -983,7 +1006,7 @@ public final class AnimationStudioActivity extends Activity {
         showSheet(sheetFor(mGalleryAnchor));
 
         space(mBody, 6);
-        TextView hint = label(RrAnimationStyle.isEnabled(this, UserHandle.myUserId())
+        TextView hint = label(RrAnimationStyle.active(this, IN_KEYS[mPage], UserHandle.myUserId())
                 ? R.string.rr_anim_gallery_hint : R.string.rr_anim_auto_save_disabled,
                 13, mSubtext, false);
         hint.setGravity(Gravity.CENTER);
@@ -1223,7 +1246,8 @@ public final class AnimationStudioActivity extends Activity {
         } else if (mPage == TOAST) {
             TextView toast = label(R.string.rr_anim_preview_toast, 14, Color.WHITE, true);
             toast.setGravity(Gravity.CENTER);
-            toast.setPaddingRelative(dp(16), dp(14), dp(16), dp(14));
+            toast.setMaxLines(2);
+            toast.setPaddingRelative(dp(16), dp(12), dp(16), dp(12));
             GradientDrawable toastBackground = round(sectionColor(TOAST, 0.42f, 0.25f), 28);
             toastBackground.setStroke(dp(1), 0x30FFFFFF);
             toast.setBackground(toastBackground);
@@ -1239,6 +1263,22 @@ public final class AnimationStudioActivity extends Activity {
             toastParams.setMargins(dp(12), 0, dp(12), 0);
             stage.addView(toast, toastParams);
             mPreview = toast;
+        } else if (mPage == DIALOG) {
+            LinearLayout sample = vertical();
+            sample.setPadding(dp(16), dp(10), dp(16), dp(10));
+            int surface = sectionColor(DIALOG, .45f, .20f);
+            sample.setBackground(round(surface, 18));
+            sample.addView(label(R.string.rr_anim_test_dialog, 15, Color.WHITE, true));
+            space(sample, 6);
+            View line = new View(this);
+            line.setBackground(round(0x66FFFFFF, 2));
+            sample.addView(line, new LinearLayout.LayoutParams(dp(128), dp(4)));
+            space(sample, 6);
+            TextView ok = label(android.R.string.ok, 13, accentOn(surface), true);
+            ok.setGravity(Gravity.END);
+            sample.addView(ok);
+            stage.addView(sample, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
+            mPreview = sample;
         } else {
             LinearLayout panel = vertical();
             panel.setPadding(dp(12), dp(12), dp(12), dp(12));
@@ -1288,13 +1328,17 @@ public final class AnimationStudioActivity extends Activity {
         footer.setPaddingRelative(dp(6), dp(4), 0, 0);
         mSelectedStyleLabel = label(NAMES[selected()], 15, Color.WHITE, true);
         footer.addView(mSelectedStyleLabel, new LinearLayout.LayoutParams(0, -2, 1));
-        if (mPage == TOAST) {
-            Button test = button(R.string.rr_anim_test_toast, false);
+        if (mPage == TOAST || mPage == DIALOG) {
+            Button test = button(mPage == DIALOG ? R.string.rr_anim_test_dialog
+                    : R.string.rr_anim_test_toast, false);
             test.setTextSize(14);
             test.setTextColor(Color.WHITE);
             test.setBackground(ripple(0x20FFFFFF, 24));
             test.setPaddingRelative(dp(12), 0, dp(12), 0);
-            test.setOnClickListener(v -> showTestToast());
+            test.setOnClickListener(v -> {
+                if (mPage == DIALOG) showTestDialog();
+                else showTestToast();
+            });
             Configuration config = getResources().getConfiguration();
             int pane = config.screenWidthDp;
             if (pane >= 620 && config.screenHeightDp < 680) pane /= 2;
@@ -1349,12 +1393,31 @@ public final class AnimationStudioActivity extends Activity {
         addDirections(previewCard);
     }
 
+    private void showTestDialog() {
+        if (mTestDialog != null || isFinishing() || isDestroyed()) return;
+        final AlertDialog dialog = new AlertDialog.Builder(this,
+                android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle(R.string.rr_anim_test_dialog)
+                .setMessage(RrAnimationStyle.active(this, IN_KEYS[mPage], UserHandle.myUserId())
+                        ? R.string.rr_anim_dialog_message : R.string.rr_anim_dialog_disabled)
+                .setPositiveButton(android.R.string.ok, null)
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        dialog.setOnDismissListener(d -> {
+            if (mTestDialog == dialog) mTestDialog = null;
+        });
+        mTestDialog = dialog;
+        dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(mAccent);
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(mAccent);
+    }
+
     private void showTestToast() {
         stopPreview();
         cancelTestToast();
         // Send an ordinary text toast through SystemUI. Its own settings control
         // both directions, including the default behavior when Studio is off.
-        mTestToast = Toast.makeText(this, RrAnimationStyle.isEnabled(this, UserHandle.myUserId())
+        mTestToast = Toast.makeText(this, RrAnimationStyle.active(this, IN_KEYS[mPage], UserHandle.myUserId())
                 ? R.string.rr_anim_test_message : R.string.rr_anim_test_disabled,
                 Toast.LENGTH_SHORT);
         mTestToast.show();
@@ -1387,6 +1450,8 @@ public final class AnimationStudioActivity extends Activity {
         // applying the same distortion twice during playback.
         if (mPage == WINDOW) ((ImageView) preview).setImageBitmap(galleryBitmap(0));
         long base = mPage == WINDOW ? RrAnimationStyle.WINDOW_DURATION_MS
+                : mPage == DIALOG ? (mExit ? RrAnimationStyle.DIALOG_EXIT_MS
+                        : RrAnimationStyle.DIALOG_ENTER_MS)
                 : mPage == TOAST ? (mExit ? 120 : 160) : (mExit ? 220 : 300);
         final boolean enter = !mExit && !(mPage == WINDOW
                 && RrAnimationStyle.destroysOutgoingWindow(style));
@@ -1401,9 +1466,12 @@ public final class AnimationStudioActivity extends Activity {
                         RrAnimationStyle.duration(RrAnimationStyle.WINDOW_DURATION_MS, mSpeed), dp(64));
             }
             anim = fracture;
+        } else if (mPage == TOAST) {
+            anim = RrAnimationStyle.toastAnimator(preview, style, enter,
+                    RrAnimationStyle.duration(base, mSpeed));
         } else {
             anim = RrAnimationStyle.viewAnimator(preview, style, enter,
-                    RrAnimationStyle.duration(base, mSpeed), dp(mPage == TOAST ? 28 : 64));
+                    RrAnimationStyle.duration(base, mSpeed), dp(64));
         }
         mRunningPreview = anim;
         anim.addListener(new AnimatorListenerAdapter() {
@@ -1502,6 +1570,7 @@ public final class AnimationStudioActivity extends Activity {
     private void resetAll() {
         boolean ok = put(RrAnimationStyle.ENABLED, 0);
         for (int i = 0; i < IN_KEYS.length; i++) {
+            ok &= put(TOGGLES[i], 1);
             ok &= put(IN_KEYS[i], RrAnimationStyle.DEFAULT);
             ok &= put(OUT_KEYS[i], RrAnimationStyle.DEFAULT);
             ok &= put(SPEED_KEYS[i], RrAnimationStyle.DEFAULT_SPEED);
