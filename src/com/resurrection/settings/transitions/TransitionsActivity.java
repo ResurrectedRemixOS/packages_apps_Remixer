@@ -123,7 +123,6 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
             R.string.transitions_action_scale_value, R.string.transitions_action_fade_value};
 
     private static final class State {
-        boolean on;
         int[] in = new int[IN.length];
         int[] out = new int[IN.length];
         int[] speed = new int[IN.length];
@@ -135,7 +134,6 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
 
         State copy() {
             State state = new State();
-            state.on = on;
             state.in = in.clone();
             state.out = out.clone();
             state.speed = speed.clone();
@@ -149,13 +147,13 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
                 return false;
             }
             State s = (State) o;
-            return on == s.on && action == s.action && Arrays.equals(in, s.in)
-                    && Arrays.equals(out, s.out) && Arrays.equals(speed, s.speed);
+            return action == s.action && Arrays.equals(in, s.in) && Arrays.equals(out, s.out)
+                    && Arrays.equals(speed, s.speed);
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(on, action, Arrays.hashCode(in), Arrays.hashCode(out),
+            return Objects.hash(action, Arrays.hashCode(in), Arrays.hashCode(out),
                     Arrays.hashCode(speed));
         }
     }
@@ -218,6 +216,7 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
     private int mTab;
     private int mDirection;
     private int mDeckTab = -1;
+    private boolean mOn;
     private boolean mResumed;
     private boolean mPosted;
     private State mState;
@@ -235,6 +234,8 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         mPower = getSystemService(PowerManager.class);
         mNumbers.setMinimumFractionDigits(1);
         mNumbers.setMaximumFractionDigits(2);
+        mOn = Settings.Secure.getIntForUser(getContentResolver(), RrAnimationStyle.ENABLED, 0,
+                UserHandle.USER_CURRENT) == 1;
         mApplied = read();
         mState = mApplied.copy();
         if (savedInstanceState != null) {
@@ -312,7 +313,7 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         mMaster.setBackground(mUi.masterPillBackground());
         mMaster.setAccessibilityDelegate(LockWidgetsUi.SWITCH);
         mMaster.setOnClickListener(v -> {
-            mState.on = !mState.on;
+            setOn(!mOn);
             update();
         });
         this.<TextView>findViewById(R.id.transitions_master_label).setTextColor(
@@ -434,7 +435,6 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putBoolean("on", mState.on);
         outState.putIntArray("in", mState.in);
         outState.putIntArray("out", mState.out);
         outState.putIntArray("speed", mState.speed);
@@ -445,7 +445,6 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
     }
 
     private void restore(Bundle state) {
-        mState.on = state.getBoolean("on");
         mState.in = state.getIntArray("in");
         mState.out = state.getIntArray("out");
         mState.speed = state.getIntArray("speed");
@@ -526,12 +525,20 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
             } while (next == current || (side == DISAPPEAR && next == mState.in[mTab]));
             mState.side(side)[mTab] = next;
         }
-        mState.on = true;
+        setOn(true);
         play(APPEAR);
     }
 
+    private void setOn(boolean on) {
+        if (mOn != on) {
+            mOn = on;
+            Settings.Secure.putIntForUser(getContentResolver(), RrAnimationStyle.ENABLED,
+                    on ? 1 : 0, UserHandle.USER_CURRENT);
+        }
+    }
+
     private void update() {
-        final boolean on = mState.on;
+        final boolean on = mOn;
         final boolean saver = mPower.isPowerSaveMode();
         final int in = mState.in[mTab];
         final int out = mState.out[mTab];
@@ -646,8 +653,6 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
 
     private State read() {
         State state = new State();
-        state.on = Settings.Secure.getIntForUser(getContentResolver(), RrAnimationStyle.ENABLED, 0,
-                UserHandle.USER_CURRENT) == 1;
         for (int i = 0; i < IN.length; i++) {
             state.in[i] = RrAnimationStyle.configuredStyle(this, IN[i]);
             state.out[i] = RrAnimationStyle.configuredStyle(this, OUT[i]);
@@ -676,9 +681,6 @@ public class TransitionsActivity extends CollapsingToolbarBaseActivity {
         }
         if (mState.action != mApplied.action) {
             Settings.Secure.putIntForUser(cr, RrAnimationStyle.POWER_ACTION, mState.action, user);
-        }
-        if (mState.on != mApplied.on) {
-            Settings.Secure.putIntForUser(cr, RrAnimationStyle.ENABLED, mState.on ? 1 : 0, user);
         }
         mApplied = mState.copy();
         update();
