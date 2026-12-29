@@ -83,6 +83,10 @@
             android:title="@string/icon_colors_title" />
 
         <Preference
+            android:key="remixer_call_icons"
+            android:title="@string/call_icons_title" />
+
+        <Preference
             android:key="remixer_signal_icon"
             android:title="@string/remixer_signal_icon" />
 

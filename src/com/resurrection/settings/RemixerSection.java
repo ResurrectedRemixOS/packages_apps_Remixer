@@ -402,6 +402,11 @@ public class RemixerSection extends SettingsPreferenceFragment {
             iconColors.setSummary(com.resurrection.settings.iconcolor.IconColors
                     .summary(getContext()));
         }
+        final Preference callIcons = findPreference("remixer_call_icons");
+        if (callIcons != null) {
+            callIcons.setSummary(com.resurrection.settings.callicon.CallIcons
+                    .summary(getContext()));
+        }
         final Preference signalIcon = findPreference("remixer_signal_icon");
         if (signalIcon != null) {
             signalIcon.setSummary(IconStyleActivity.currentName(getContext(),
@@ -583,6 +588,9 @@ public class RemixerSection extends SettingsPreferenceFragment {
             case "remixer_icon_colors":
                 return new Intent(context,
                         com.resurrection.settings.iconcolor.IconColorsActivity.class);
+            case "remixer_call_icons":
+                return new Intent(context,
+                        com.resurrection.settings.callicon.CallIconsActivity.class);
             case "remixer_signal_icon":
                 return IconStyleActivity.intent(context, IconStyleActivity.KIND_SIGNAL);
             case "remixer_wifi_icon":

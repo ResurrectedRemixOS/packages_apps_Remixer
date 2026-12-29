@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="call_icons_title">Call and app icons</string>
+    <string name="call_icons_apps">Full color app icons</string>
+    <string name="call_icons_apps_summary">Show each app\'s own icon in the status bar</string>
+    <string name="call_icons_heading">Call icon</string>
+    <string name="call_icons_off">Off</string>
+    <string name="call_icons_coloros_hd" translatable="false">ColorOS HD</string>
+    <string name="call_icons_hyperos" translatable="false">HyperOS</string>
+    <string name="call_icons_hyperos_text" translatable="false">HyperOS text</string>
+    <string name="call_icons_originos_hd" translatable="false">OriginOS HD</string>
+    <string name="call_icons_originos_text" translatable="false">OriginOS text</string>
+    <string name="call_icons_google" translatable="false">Google</string>
+    <string name="call_icons_handset">Handset</string>
+    <string name="call_icons_sim_card">SIM card</string>
+    <string name="call_icons_twin_bar">Twin bar</string>
+    <string name="call_icons_summary_apps">%s, full color app icons</string>
+</resources>
