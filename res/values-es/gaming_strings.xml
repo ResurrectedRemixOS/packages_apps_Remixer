@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="remixer_gaming">Juegos</string>
+    <string name="remixer_gaming_summary">Omitir la carga, perfiles de juego e iluminación de notificaciones</string>
+    <string name="remixer_gaming_summary_plain">Perfiles de juego e iluminación de notificaciones</string>
+
+    <string name="gaming_bypass_title">Omitir la carga</string>
+    <string name="gaming_bypass_status">Estado</string>
+    <string name="gaming_bypass_state_off">No se está omitiendo la carga</string>
+    <string name="gaming_bypass_state_level">Omitiendo la carga para mantenerla en <xliff:g id="level" example="80">%1$d</xliff:g>%%</string>
+    <string name="gaming_bypass_state_game">Omitiendo la carga durante un juego</string>
+    <string name="gaming_bypass_state_hot">Omitiendo la carga cuando la batería está caliente</string>
+    <string name="gaming_bypass_state_external">Omitiendo la carga para una aplicación del dispositivo, incluso con la pantalla apagada</string>
+    <string name="gaming_bypass_state_soc_limit">Omitiendo la carga al alcanzar el límite del <xliff:g id="limit" example="80">%1$d</xliff:g>%% charge limit</string>
+    <string name="gaming_bypass_hold_title">Mantener en un nivel</string>
+    <string name="gaming_bypass_hold_summary">Al alcanzar el nivel indicado, el cargador alimenta el teléfono y la batería deja de cargarse</string>
+    <string name="gaming_bypass_level_title">Nivel</string>
+    <string name="gaming_bypass_level_value"><xliff:g id="level" example="80">%1$d</xliff:g>%%</string>
+    <string name="gaming_bypass_game_title">Durante los juegos</string>
+    <string name="gaming_bypass_game_summary">El cargador alimenta el teléfono mientras haya un juego de Game Space abierto</string>
+    <string name="gaming_bypass_hot_title">Cuando la batería esté caliente</string>
+    <string name="gaming_bypass_hot_summary">Se activa a 42 °C y se detiene a 40 °C</string>
+    <string name="gaming_bypass_screen_off_title">Volver a cargar cuando se apague la pantalla</string>
+    <string name="gaming_bypass_screen_off_summary">Después de 5 minutos con la pantalla apagada, las opciones anteriores dejan de omitir la carga</string>
+    <string name="gaming_bypass_footer">Mientras se omite la carga, el cargador alimenta el teléfono y la batería no se carga. Esta función nunca se activa por debajo del 20 % ni cuando el teléfono está desconectado.</string>
+
+    <string name="gaming_profiles_title">Perfiles de juego</string>
+    <string name="gaming_profile_default_title">Perfil predeterminado</string>
+    <string-array name="gaming_profile_entries">
+        <item>Eco</item>
+        <item>Balance</item>
+        <item>Rise</item>
+        <item>Overdrive</item>
+    </string-array>
+    <string-array name="gaming_profile_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="gaming_profile_summaries">
+        <item>Eco: limita la tasa de fotogramas para ahorrar energía</item>
+        <item>Equilibrado: configuración predeterminada del sistema</item>
+        <item>Rendimiento: solicita más potencia al sistema</item>
+        <item>Overdrive: adds this phone\'s own boost and steps down when it gets hot</item>
+    </string-array>
+
+    <string name="gaming_refresh_title">Frecuencia de actualización en juegos</string>
+    <string name="gaming_refresh_default_title">Frecuencia de actualización predeterminada</string>
+    <string name="gaming_refresh_auto">Automático</string>
+    <string name="gaming_refresh_hz"><xliff:g id="rate" example="120">%1$d</xliff:g> Hz</string>
+
+    <string name="gaming_glow_category">Iluminación de notificaciones</string>
+    <string name="gaming_glow_title">Iluminación en lugar de ventanas emergentes</string>
+    <string name="gaming_glow_summary">Durante un juego, las notificaciones iluminan una vez los bordes de la pantalla en lugar de mostrar una ventana emergente</string>
+    <string name="gaming_glow_preview_title">Vista previa</string>
+    <string name="gaming_glow_preview_summary">Mostrar la iluminación una vez</string>
+    <string name="gaming_glow_footer">Las llamadas y alarmas siguen mostrándose en ventanas emergentes. La iluminación se desactiva en el modo No molestar.</string>
+</resources>

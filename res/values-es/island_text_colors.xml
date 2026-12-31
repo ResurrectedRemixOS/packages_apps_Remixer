@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="rr_island_text_colors">Colores del texto</string>
+    <string name="rr_island_text_follow_qs">Seguir los colores de texto de Ajustes rápidos</string>
+    <string name="rr_island_text_follow_qs_summary">Usa los colores primario y secundario de Ajustes rápidos. Desactívalo para recuperar los colores de Island. Los colores del temporizador y de carga son independientes.</string>
+    <string name="rr_island_text_primary_summary">Títulos, nombres y etiquetas de acciones · %1$s</string>
+    <string name="rr_island_text_secondary_summary">Vistas previas de mensajes, artistas y detalles · %1$s</string>
+    <string name="rr_island_text_timer">Color del texto del temporizador</string>
+    <string name="rr_island_text_timer_summary">Temporizadores, duración de llamadas y tiempos de reproducción · %1$s</string>
+    <string name="rr_island_text_charging">Color del texto de carga</string>
+    <string name="rr_island_text_charging_summary">Porcentajes de batería, estado de carga y lecturas · %1$s</string>
+</resources>

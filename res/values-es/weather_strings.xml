@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="lockscreen_weather_details_category">"Detalles"</string>
-    <string name="lockscreen_weather_location_title">"Ubicación"</string>
-    <string name="lockscreen_weather_wind_title">Viento</string>
-    <string name="lockscreen_weather_humidity_title">Humedad</string>
-    <string name="lockscreen_weather_title">Clima en la pantalla de bloqueo</string>
+<resources>
+    <string name="lockscreen_weather_title">Tiempo en la pantalla de bloqueo</string>
+    <string name="lockscreen_weather_details_category">Detalles</string>
+    <string name="weather_category_source">Fuente</string>
+    <string name="lockscreen_weather_location_title">Ubicación</string>
     <string name="lockscreen_weather_location_summary">Mostrar el nombre de la ciudad</string>
-    <string name="lockscreen_weather_text_title">Estado</string>
-    <string name="lockscreen_weather_text_summary">Muestra el estado, como Nublado o Cielo despejado</string>
-    <string name="lockscreen_weather_wind_summary">Muestra la velocidad y dirección del viento</string>
-    <string name="lockscreen_weather_humidity_summary">Muestra la humedad</string>
-    <string name="custom_clock_weather_title">Clima en las esferas de reloj</string>
-    <string name="custom_clock_weather_summary">Muestra el clima en las esferas con espacio para ello</string>
-    <string name="remixer_weather_service">Servicio del clima</string>
-    <string name="remixer_weather_page_summary">Clima de la pantalla de bloqueo y lo que muestra</string>
-    <string name="weather_category_source">Origen</string>
+    <string name="lockscreen_weather_text_title">Estado del tiempo</string>
+    <string name="lockscreen_weather_text_summary">Mostrar el estado del tiempo, como Nublado o Despejado</string>
+    <string name="lockscreen_weather_wind_title">Viento</string>
+    <string name="lockscreen_weather_wind_summary">Mostrar la velocidad y la dirección del viento</string>
+    <string name="lockscreen_weather_humidity_title">Humedad</string>
+    <string name="lockscreen_weather_humidity_summary">Mostrar la humedad</string>
+    <string name="custom_clock_weather_title">Tiempo en las esferas del reloj</string>
+    <string name="custom_clock_weather_summary">Mostrar el tiempo en todas las esferas del reloj</string>
+    <string name="remixer_weather_service">Servicio meteorológico</string>
+    <string name="remixer_weather_page_summary">El tiempo en la pantalla de bloqueo y la información que muestra</string>
 </resources>

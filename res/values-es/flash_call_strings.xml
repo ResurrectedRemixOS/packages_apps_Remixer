@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="misc_category_flash_call">"Llamadas entrantes"</string>
-    <string name="flashlight_on_call_title">Parpadear linterna con llamadas entrantes</string>
+<resources>
+    <string name="misc_category_flash_call">Llamadas entrantes</string>
+    <string name="flashlight_on_call_title">Hacer parpadear el flash al recibir una llamada</string>
     <string name="flashlight_on_call_ignore_dnd_title">Ignorar No molestar</string>
-    <string name="flashlight_on_call_ignore_dnd_summary">Parpadear incluso cuando No molestar está activo</string>
-    <string name="flashlight_on_call_rate_title">Intervalo de parpadeo</string>
+    <string name="flashlight_on_call_ignore_dnd_summary">Hacer parpadear el flash incluso cuando No molestar esté activo</string>
+    <string name="flashlight_on_call_rate_title">Frecuencia de parpadeo</string>
     <string name="flashlight_on_call_rate_value">%1$d Hz</string>
+
     <string-array name="flashlight_on_call_entries">
-        <item>"Inhabilitado"</item>
-        <item>Mientras está sonando</item>
-        <item>Cuando el timbre está silenciado</item>
-        <item>Cuando está completamente en silencio (sin timbre ni vibración)</item>
-        <item>"Siempre"</item>
+        <item>Desactivado</item>
+        <item>Cuando suene el teléfono</item>
+        <item>Cuando el tono esté silenciado</item>
+        <item>Cuando esté totalmente en silencio (sin tono ni vibración)</item>
+        <item>Siempre</item>
+    </string-array>
+    <string-array name="flashlight_on_call_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
     </string-array>
 </resources>

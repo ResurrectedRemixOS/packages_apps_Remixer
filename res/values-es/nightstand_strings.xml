@@ -1,19 +1,40 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="nightstand_when">"Cuándo"</string>
-    <string name="nightstand_face">Esfera del reloj</string>
-    <string name="nightstand_title">Mesita de noche</string>
-    <string name="nightstand_summary">Un reloj tenue en la pantalla siempre activa al cargar por la noche</string>
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="nightstand_title">Modo mesilla</string>
+    <string name="nightstand_summary">Un reloj tenue en la pantalla siempre activa mientras el dispositivo se carga por la noche</string>
+    <string name="nightstand_when">Cuándo</string>
     <string-array name="nightstand_when_entries">
-        <item>"Desactivado"</item>
-        <item>En el cargador por la noche</item>
-        <item>Todas las noches, con horario</item>
-        <item>Mientras un modo Hora de dormir está activo</item>
+        <item>Off</item>
+        <item>Conectado al cargador por la noche</item>
+        <item>Todas las noches, según un horario</item>
+        <item>Mientras esté activo el modo Descanso</item>
     </string-array>
-    <string name="nightstand_from">Empieza la noche</string>
-    <string name="nightstand_to">Termina la noche</string>
+    <string-array name="nightstand_when_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="nightstand_from">Inicio de la noche</string>
+    <string name="nightstand_to">Fin de la noche</string>
     <string name="nightstand_brightness">Límite de brillo</string>
-    <string name="nightstand_brightness_summary">Cuánto puede brillar la pantalla siempre activa con Mesita de noche activada</string>
+    <string name="nightstand_brightness_summary">Brillo máximo de la pantalla siempre activa mientras esté activo el modo mesilla</string>
+    <string name="nightstand_face">Esfera del reloj</string>
     <string name="nightstand_face_keep">Mantener la esfera actual</string>
-    <string name="nightstand_footer">Mesita de noche activa la pantalla siempre activa mientras funciona y la deja como estaba al terminar. Acaba cuando se desconecta el cargador, suena la alarma o termina la noche. La esfera solo cambia entre dos esferas personalizadas; el reloj del sistema se mantiene.</string>
+    <string name="nightstand_face_system">Primero selecciona un reloj personalizado para la pantalla de bloqueo; el modo mesilla mantiene el reloj del sistema</string>
+    <string name="nightstand_style">Estilo del modo mesilla</string>
+    <string-array name="nightstand_style_entries">
+        <item>Clásico</item>
+        <item>Lema en espera</item>
+        <item>División modernista</item>
+    </string-array>
+    <string-array name="nightstand_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="nightstand_motto">Lema en espera</string>
+    <string name="nightstand_motto_hint">RESURRECTED REMIX</string>
+    <string name="nightstand_motto_reset">Restablecer</string>
+    <string name="nightstand_footer">El modo mesilla activa la pantalla siempre encendida mientras está en funcionamiento y después restaura su estado anterior. Termina al desconectar el cargador, cuando suena la alarma o al acabar la noche. La esfera solo alterna entre dos esferas personalizadas; el reloj del sistema no cambia.</string>
 </resources>

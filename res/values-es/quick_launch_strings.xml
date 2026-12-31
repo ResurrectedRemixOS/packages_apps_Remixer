@@ -1,25 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="quick_launch_shortcuts">"Accesos directos"</string>
-    <string name="quick_launch_camera">"Cámara"</string>
-    <string name="quick_launch_flashlight">Linterna</string>
-    <string name="quick_launch_timer">Temporizador</string>
-    <string name="quick_launch_undo">"Deshacer"</string>
-    <string name="quick_launch_off">"Desactivado"</string>
-    <string name="quick_launch_title">Inicio rápido</string>
-    <string name="quick_launch_main">Inicio rápido con huella</string>
-    <string name="quick_launch_main_summary">Deja el dedo en el sensor tras desbloquear para abrir un acceso directo</string>
-    <string name="quick_launch_hint">Toca un acceso directo para cambiarlo, mantenlo pulsado para quitarlo o arrástralo para reordenarlo.</string>
+    <string name="quick_launch_title">Acceso rápido</string>
+    <string name="quick_launch_main">Acceso rápido con huella</string>
+    <string name="quick_launch_main_summary">Mantén el dedo sobre el sensor después de desbloquear para abrir un acceso directo</string>
+    <string name="quick_launch_shortcuts">Accesos directos</string>
+    <string name="quick_launch_hint">Toca un acceso directo para cambiarlo, mantenlo pulsado para eliminarlo o arrástralo para cambiar su orden.</string>
     <string name="quick_launch_behavior">Comportamiento</string>
     <string name="quick_launch_hold">Tiempo de pulsación</string>
     <string name="quick_launch_haptics">Vibrar en cada acceso directo</string>
     <string name="quick_launch_add">Añadir</string>
+    <string name="quick_launch_camera">Cámara</string>
     <string name="quick_launch_video">Vídeo</string>
-    <string name="quick_launch_qr">Escanear QR</string>
-    <string name="quick_launch_app">App…</string>
-    <string name="quick_launch_removed"><xliff:g id="shortcut" example="Camera">%1$s</xliff:g> quitado</string>
+    <string name="quick_launch_flashlight">Linterna</string>
+    <string name="quick_launch_qr">Escanear código QR</string>
+    <string name="quick_launch_timer">Temporizador</string>
+    <string name="quick_launch_app">Aplicación…</string>
+    <string name="quick_launch_removed"><xliff:g id="shortcut" example="Camera">%1$s</xliff:g> eliminado</string>
+    <string name="quick_launch_undo">Deshacer</string>
+    <string name="quick_launch_off">Desactivado</string>
     <plurals name="quick_launch_on">
-        <item quantity="one">Activado · <xliff:g id="count" example="4">%d</xliff:g> acceso directo</item>
+        <item quantity="one">Activado · <xliff:g id="count" example="1">%d</xliff:g> acceso directo</item>
         <item quantity="other">Activado · <xliff:g id="count" example="4">%d</xliff:g> accesos directos</item>
     </plurals>
+    <string-array name="quick_launch_hold_entries">
+        <item>0.3 s</item>
+        <item>0.5 s</item>
+        <item>0.8 s</item>
+    </string-array>
 </resources>

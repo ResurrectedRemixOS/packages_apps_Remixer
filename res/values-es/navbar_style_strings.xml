@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="navbar_style_title">Estilo de botones</string>
+    <string name="navbar_style_keywords">barra de navegación, barra nav, 3 botones, tres botones, iconos, intercambiar, atrás, recientes, diseño, compacto, altura, fino, alto, color de énfasis, tinte, teclas de flecha, cursor</string>
+    <string name="navbar_style_arrows">Flechas al escribir</string>
+    <string name="navbar_style_icons">Estilo de iconos</string>
+    <string name="navbar_style_group_rr">RR</string>
+    <string name="navbar_style_group_crdroid">Paquetes de crDroid</string>
+    <string name="navbar_style_group_more">Más paquetes</string>
+    <string name="navbar_style_short_default">Predeterminado</string>
+    <string name="navbar_style_short_rr">Original de RR</string>
+    <string name="navbar_style_short_other">Instalado</string>
+    <string name="navbar_style_src_rr">Los iconos incluidos actualmente en RR</string>
+    <string name="navbar_style_src_remix">Contornos redondeados</string>
+    <string name="navbar_style_src_rrlogo">Logotipo de RR en Inicio y contornos de OnePlus de crDroid</string>
+    <string name="navbar_style_src_crdroid">Paquete de temas de crDroid</string>
+    <string name="navbar_style_src_iconify">Paquete de iconos de Iconify</string>
+    <string name="navbar_style_src_chara">Paquete de CharaROM</string>
+    <string name="navbar_style_src_cypher">Tema de CypherOS</string>
+    <string name="navbar_style_src_other">Paquete de temas instalado</string>
+    <string name="navbar_style_tile_description">
+        <xliff:g id="number" example="4">%1$s</xliff:g>, <xliff:g id="name" example="OnePlus">%2$s</xliff:g> iconos</string>
+    <string name="navbar_style_layout_normal">Normal</string>
+    <string name="navbar_style_layout_compact">Compacto</string>
+    <string name="navbar_style_layout_left">Izquierda</string>
+    <string name="navbar_style_layout_right">Derecha</string>
+    <string name="navbar_style_height">Altura de la barra</string>
+    <string name="navbar_style_height_slim">Fina</string>
+    <string name="navbar_style_height_normal">Normal</string>
+    <string name="navbar_style_height_tall">Alta</string>
+    <string name="navbar_style_height_value">
+        <xliff:g id="height" example="48">%1$s</xliff:g> dp</string>
+    <string name="navbar_style_tint">Tinte de color de énfasis</string>
+    <string name="navbar_style_tint_off">Desactivado</string>
+    <string name="navbar_style_tint_home">Inicio</string>
+    <string name="navbar_style_tint_all">Todos</string>
+    <string name="navbar_style_tint_off_value">Desactivado</string>
+    <string name="navbar_style_tint_home_value">Botón de Inicio</string>
+    <string name="navbar_style_tint_all_value">Todos los botones</string>
+    <string name="navbar_style_actions">Acciones</string>
+    <string name="navbar_style_button_actions">Acciones de los botones</string>
+    <string name="navbar_style_button_actions_summary">Mantén pulsado o toca dos veces para Atrás, Inicio y Recientes</string>
+    <string name="navbar_style_gesture_note">You\'re using gesture navigation. These show once 3-button navigation is on.</string>
+    <string name="navbar_style_pixel_note">Pixel Launcher controla la barra actualmente, por lo que solo se muestra el estilo de los iconos. Cambia a RR Launcher en Cambio rápido para acceder al resto de opciones.</string>
+    <string name="navbar_style_failed">Couldn\'t change the icons</string>
+    <string name="navbar_style_mock_search">Buscar</string>
+    <string name="navbar_style_mock_reply">Ya casi está</string>
+    <string name="navbar_style_mock_draft">Voy de camino</string>
+</resources>

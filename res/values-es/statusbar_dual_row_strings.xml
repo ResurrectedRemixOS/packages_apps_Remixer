@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    
+    <string name="use_statusbar_dual_row_mod_title">Dos filas</string>
+    <string name="use_statusbar_dual_row_mod_summary">Reloj y batería encima de los iconos de notificación y estado</string>
+
+    <string name="dual_row_use">Usar dos filas</string>
+    <string name="dual_row_on">Activado · dos filas de %1$s dp en este teléfono</string>
+    <string name="dual_row_off">Desactivado · barra estándar de una fila</string>
+    <string name="dual_row_too_short">La barra de %1$s dp de este teléfono es demasiado baja para dos filas</string>
+    <string name="dual_row_caption">Este teléfono · barra de %1$s dp</string>
+    <string name="dual_row_try">Probar</string>
+    <string name="dual_row_presets">Preajustes</string>
+    <string name="dual_row_layout">Filas y posiciones</string>
+    <string name="dual_row_sides">Lados con dos filas</string>
+    <string name="dual_row_sides_summary">Qué lado de la barra se divide en dos</string>
+    <string name="dual_row_left_top">Lado izquierdo</string>
+    <string name="dual_row_left_top_summary">Dos filas o un reloj alto</string>
+    <string name="dual_row_left_one">El lado izquierdo mantiene una fila</string>
+    <string name="dual_row_right_top">Lado derecho</string>
+    <string name="dual_row_right_top_summary">Qué aparece en la fila superior</string>
+    <string name="dual_row_right_one">El lado derecho mantiene una fila</string>
+    <string name="dual_row_style">Estilo</string>
+    <string name="dual_row_day">Número del día</string>
+    <string name="dual_row_day_summary">La fecha grande del estilo Día grande</string>
+    <string name="dual_row_day_off">Se muestra con Día grande a la izquierda</string>
+    <string name="dual_row_pill">Cápsula de tráfico</string>
+    <string name="dual_row_pill_summary">Velocidad de red en una cápsula discreta a la derecha</string>
+    <string name="dual_row_pill_off">Se muestra cuando la velocidad de red está a la derecha de la barra</string>
+    <string name="dual_row_line">Línea de batería</string>
+    <string name="dual_row_line_summary">Una línea fina en la parte inferior de la barra indica el nivel de batería</string>
+    <string name="dual_row_fit">Tamaño y espaciado</string>
+    <string name="dual_row_notif_icons">Iconos de notificación</string>
+    <string name="dual_row_notif_icons_summary">Se muestran tantos como permita el espacio antes del punto</string>
+    <string name="dual_row_gap">Separación entre filas</string>
+    <string name="dual_row_gap_summary">Acerca o separa las filas hasta ±%1$d dp en este teléfono</string>
+    <string name="dual_row_gap_none">No hay espacio para mover las filas en este teléfono</string>
+    <string name="dual_row_clearance">Espacio para la cámara</string>
+    <string name="dual_row_clearance_summary">Espacio adicional a cada lado del orificio de la cámara</string>
+    <string name="dual_row_clearance_none">La barra de este teléfono no tiene orificio para la cámara</string>
+    <string name="dual_row_corners">Ajustar las esquinas</string>
+    <string name="dual_row_corners_summary">La fila superior respeta las esquinas redondeadas de la pantalla</string>
+    <string name="dual_row_pad_top_summary">Desplaza hacia abajo todos los elementos de la barra</string>
+    <string name="dual_row_pad_start_summary">Espacio en el extremo del reloj</string>
+    <string name="dual_row_pad_end_summary">Espacio en el extremo de la batería</string>
+    <string name="dual_row_reset">Restablecer espaciado</string>
+    <string name="dual_row_reset_summary">Restablece a 0 la separación entre filas, el espacio para la cámara y los márgenes</string>
+    <string name="dual_row_value">%1$s dp</string>
+    <string name="dual_row_less">%1$s, menos</string>
+    <string name="dual_row_more">%1$s, más</string>
+    <string name="dual_row_also">También en</string>
+    <string name="dual_row_lockscreen">Pantalla de bloqueo</string>
+    <string name="dual_row_lockscreen_summary">Mostrar también la batería y los iconos de estado en dos filas</string>
+    <string name="dual_row_lockscreen_needs_right">Requiere dos filas a la derecha</string>
+    <string name="dual_row_lockscreen_speed">Mantiene una fila allí con Velocidad arriba</string>
+    <string name="dual_row_landscape">Horizontal</string>
+    <string name="dual_row_landscape_summary">Dos filas cuando el teléfono está girado</string>
+    <string name="dual_row_landscape_too_short">La barra de este teléfono es demasiado baja al girarlo</string>
+    <string name="dual_row_footer">Adaptado a este teléfono: las esquinas, el orificio de la cámara y la altura de la barra se obtienen del propio dispositivo para ajustar cada diseño. Si la barra es demasiado baja para dos filas, se mantiene una. Los márgenes superior y lateral usan los mismos ajustes que Espaciado adicional en la página de la barra de estado.</string>
+    <string name="dual_row_both">Dos filas</string>
+    <string name="dual_row_left">Dos filas a la izquierda</string>
+    <string name="dual_row_right">Dos filas a la derecha</string>
+    <string name="dual_row_one">Una fila</string>
+    <string name="dual_row_clears">Respeta las esquinas</string>
+    <string name="dual_row_lined_up">Alineado</string>
+
+    <string-array name="dual_row_views">
+        <item>Inicio</item>
+        <item>Vista cercana</item>
+        <item>Bloqueo</item>
+        <item>Horizontal</item>
+    </string-array>
+    <string-array name="dual_row_scenes">
+        <item>Tranquilo</item>
+        <item>Ocupado</item>
+        <item>En una llamada</item>
+    </string-array>
+    <string-array name="dual_row_presets">
+        <item>Clásico</item>
+        <item>Día grande</item>
+        <item>Cápsula de tráfico</item>
+        <item>Apilado</item>
+        <item>Compacto</item>
+        <item>Tu combinación</item>
+    </string-array>
+    <string-array name="dual_row_preset_summaries">
+        <item>Reloj y batería arriba</item>
+        <item>Fecha junto al día de la semana y la hora</item>
+        <item>Velocidad y tiempo arriba, en una cápsula</item>
+        <item>Hora sobre la fecha, iconos de estado arriba</item>
+        <item>Dos filas solo a la derecha</item>
+        <item>Tu propia combinación de las opciones siguientes</item>
+    </string-array>
+    <string-array name="dual_row_sides_entries">
+        <item>Ambos lados</item>
+        <item>Izquierda</item>
+        <item>Derecha</item>
+    </string-array>
+    <string-array name="dual_row_left_top_entries">
+        <item>Reloj arriba</item>
+        <item>Iconos arriba</item>
+        <item>Hora sobre fecha</item>
+        <item>Día grande</item>
+    </string-array>
+    <string-array name="dual_row_right_top_entries">
+        <item>Batería arriba</item>
+        <item>Iconos arriba</item>
+        <item>Velocidad arriba</item>
+        <item>Red arriba</item>
+    </string-array>
+    <string-array name="dual_row_right_top_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="dual_row_day_entries">
+        <item>Color de énfasis</item>
+        <item>Suave</item>
+        <item>Reloj</item>
+    </string-array>
+    <string-array name="dual_row_pill_entries">
+        <item>Desactivado</item>
+        <item>Cristal</item>
+        <item>Color de énfasis</item>
+    </string-array>
+    <string-array name="dual_row_notif_icons_values" translatable="false">
+        <item>4</item>
+        <item>6</item>
+        <item>8</item>
+    </string-array>
+</resources>
