@@ -1,80 +1,87 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="looks_save_button">"Guardar"</string>
-    <string name="looks_import">"Importar"</string>
-    <string name="looks_name">"Nombre"</string>
-    <string name="looks_apply">"Aplicar"</string>
-    <string name="looks_share">"Compartir"</string>
-    <string name="looks_delete">"Eliminar"</string>
-    <string name="looks_part_accent">Color de acento</string>
-    <string name="looks_part_font">"Fuente"</string>
-    <string name="looks_part_wallpaper">"Fondo de pantalla"</string>
-    <string name="looks_part_boot">Animación de inicio</string>
-    <string name="looks_color_default">"Predeterminado"</string>
-    <string name="looks_create">"Crear"</string>
-    <string name="looks_edit">"Editar"</string>
-    <string name="looks_customize">"Personalizar"</string>
-    <string name="looks_save_look">"Guardar"</string>
-    <string name="looks_custom_color">"Color personalizado"</string>
-    <string name="looks_part_clock_color">"Color del reloj"</string>
-    <string name="looks_title">Aspectos</string>
-    <string name="looks_summary">Toda tu configuración con un toque</string>
-    <string name="looks_rr">Aspectos de RR</string>
-    <string name="looks_yours">Tus aspectos</string>
-    <string name="looks_none">Aún no hay nada guardado</string>
-    <string name="looks_save">Guardar el actual</string>
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="looks_title">Apariencias</string>
+    <string name="looks_summary">Toda tu configuración con un solo toque</string>
+    <string name="looks_rr">Apariencias de RR</string>
+    <string name="looks_yours">Tus apariencias</string>
+    <string name="looks_none">Todavía no hay nada guardado</string>
+    <string name="looks_save">Guardar la actual</string>
+    <string name="looks_save_button">Guardar</string>
+    <string name="looks_import">Importar</string>
     <string name="looks_import_clipboard">Desde el portapapeles</string>
     <string name="looks_import_file">Desde un archivo</string>
-    <string name="looks_mine">Mi aspecto</string>
-    <string name="looks_applied"><xliff:g id="name" example="Neon night">%1$s</xliff:g> aplicado</string>
-    <string name="looks_failed">No se pudo aplicar todo</string>
-    <string name="looks_invalid">Eso no es un aspecto de RR</string>
+    <string name="looks_name">Nombre</string>
+    <string name="looks_mine">Mi apariencia</string>
+    <string name="looks_apply">Aplicar</string>
+    <string name="looks_share">Compartir</string>
+    <string name="looks_delete">Eliminar</string>
+    <string name="looks_rename">Cambiar nombre</string>
+    <string name="looks_applied"><ns0:g id="name" example="Neon night">%1$s</ns0:g> aplicada</string>
+    <string name="looks_failed">No se ha podido aplicar todo</string>
+    <string name="looks_invalid">No es una apariencia de RR</string>
+    <string name="looks_part_accent">Color de acento</string>
     <string name="looks_part_qs">Estilo de ajustes rápidos</string>
     <string name="looks_part_clock_face">Esfera del reloj de la pantalla de bloqueo</string>
+    <string name="looks_part_font">Fuente</string>
     <string name="looks_part_clock_look">Reloj de la barra de estado</string>
     <string name="looks_part_edge">Iluminación de bordes</string>
+    <string name="looks_part_wallpaper">Fondo de pantalla</string>
+    <string name="looks_part_boot">Animación de arranque</string>
     <string name="looks_part_haptics">Patrones de Haptic Remix</string>
+    <string name="looks_part_shortcuts">Accesos directos de la pantalla de bloqueo</string>
+    <string name="looks_shortcuts_swipe">Desliza hacia arriba o mantén pulsado para usar</string>
+    <string name="looks_shortcuts_hold">Mantén pulsado para usar</string>
     <plurals name="looks_haptic_patterns">
         <item quantity="one">%d patrón y sus asignaciones</item>
         <item quantity="other">%d patrones y sus asignaciones</item>
     </plurals>
-    <string name="looks_saturation">Saturación <xliff:g id="percent" example="120">%1$d</xliff:g>%%</string>
+    <string name="looks_saturation">Saturación <ns0:g id="percent" example="120">%1$d</ns0:g>%%</string>
     <string name="looks_color_accent">Acento</string>
-    <string name="looks_share_title">Compartir “<xliff:g id="name" example="Neon night">%1$s</xliff:g>”</string>
-    <string name="looks_share_hint">Escanea con la cámara de otro teléfono RR, o en Aspectos › Importar</string>
+    <string name="looks_color_default">Predeterminado</string>
+    <string name="looks_share_title">Share \u201c<ns0:g id="name" example="Neon night">%1$s</ns0:g>\u201d</string>
+    <string name="looks_share_hint">Escanea con la cámara de otro teléfono RR o desde Apariencias › Importar</string>
     <string name="looks_share_file">Compartir archivo</string>
     <string name="looks_save_file">Guardar archivo</string>
     <string name="looks_import_scan">Escanear un código QR</string>
-    <string name="looks_import_title">Importar aspecto</string>
+    <string name="looks_import_title">Importar apariencia</string>
+    <string name="looks_import_from">\u201c<ns0:g id="name" example="Sunset drive">%1$s</ns0:g>\u201d, <ns0:g id="source" example="from a QR code">%2$s</ns0:g></string>
     <string name="looks_from_qr">desde un código QR</string>
     <string name="looks_from_file">desde un archivo</string>
     <string name="looks_from_clipboard">desde el portapapeles</string>
     <string name="looks_import_same">Ya coincide con tu configuración.</string>
     <plurals name="looks_import_changes">
-        <item quantity="one">Cambia <xliff:g id="count" example="4">%d</xliff:g> cosa:</item>
-        <item quantity="other">Cambia <xliff:g id="count" example="4">%d</xliff:g> cosas:</item>
+        <item quantity="one">Cambia %d elemento:<ns0:g id="count" example="1">%d</ns0:g> thing:</item>
+        <item quantity="other">Cambia %d elementos:<ns0:g id="count" example="4">%d</ns0:g> things:</item>
     </plurals>
-    <string name="looks_new">Aspecto nuevo</string>
-    <string name="looks_edit_title">Editar aspecto</string>
-    <string name="looks_in_look">En este aspecto</string>
-    <string name="looks_not_included">Fuera de este aspecto</string>
+    <string name="looks_create">Crear</string>
+    <string name="looks_new">Nueva apariencia</string>
+    <string name="looks_edit">Editar</string>
+    <string name="looks_edit_title">Editar apariencia</string>
+    <string name="looks_customize">Personalizar</string>
+    <string name="looks_in_look">Incluido en esta apariencia</string>
+    <string name="looks_not_included">No incluido en esta apariencia</string>
+    <string name="looks_save_look">Guardar</string>
     <string name="looks_save_apply">Guardar y aplicar</string>
-    <string name="looks_saved">“<xliff:g id="name" example="Sunday">%1$s</xliff:g>” guardado</string>
-    <string name="looks_delete_confirm">¿Eliminar “<xliff:g id="name" example="Sunday">%1$s</xliff:g>”?</string>
-    <string name="looks_rr_wallpaper">Fondo de pantalla RR <xliff:g id="number" example="3">%1$d</xliff:g></string>
-    <string name="looks_part_saturation">Saturación del acento</string>
-    <string name="looks_part_clock_chip">Chip del reloj de la barra de estado</string>
+    <string name="looks_saved">\u201c<ns0:g id="name" example="Sunday">%1$s</ns0:g>\u201d saved</string>
+    <string name="looks_delete_confirm">Delete \u201c<ns0:g id="name" example="Sunday">%1$s</ns0:g>\u201d?</string>
+    <string name="looks_custom_color">Color personalizado</string>
+    <string name="looks_rr_wallpaper">RR wallpaper <ns0:g id="number" example="3">%1$d</ns0:g></string>
+    <string name="looks_part_saturation">Saturación del color de acento</string>
+    <string name="looks_part_clock_color">Color del reloj</string>
+    <string name="looks_part_clock_chip">Pastilla del reloj de la barra de estado</string>
     <string name="looks_part_edge_style">Estilo de iluminación de bordes</string>
-    <string name="looks_scan_hint">Apunta la cámara al código QR de un aspecto</string>
-    <string name="looks_scan_failed">No se pudo abrir la cámara</string>
-    <string name="look_roulette_title">Ruleta de aspectos</string>
+    <string name="looks_scan_hint">Apunta la cámara al código QR de una apariencia</string>
+    <string name="looks_scan_failed">No se ha podido abrir la cámara</string>
+    <!-- Look roulette -->
+    <string name="look_roulette_title">Ruleta de apariencias</string>
     <string-array name="look_roulette_entries">
-        <item>"Desactivado"</item>
-        <item>Un aspecto distinto en cada desbloqueo</item>
-        <item>Un aspecto distinto cada día</item>
+        <item>Desactivado</item>
+        <item>Una apariencia diferente en cada desbloqueo</item>
+        <item>Una apariencia diferente cada día</item>
     </string-array>
-    <string name="looks_rename">"Cambiar nombre"</string>
-    <string name="looks_part_shortcuts">Accesos directos de la pantalla de bloqueo</string>
-    <string name="looks_shortcuts_swipe">Desliza hacia arriba o mantén pulsado para usar</string>
-    <string name="looks_shortcuts_hold">Mantén pulsado para usar</string>
+    <string-array name="look_roulette_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
 </resources>

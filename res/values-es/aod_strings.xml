@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: The Resurrected Remix Project; SPDX-License-Identifier: Apache-2.0 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="aod_title">"Pantalla siempre activa"</string>
+    <string name="aod_title">Pantalla siempre activa</string>
     <string name="aod_mode">Cuándo se muestra</string>
-    <string name="aod_mode_settings">Según la configuración</string>
-    <string name="aod_mode_all_day">"Todo el día"</string>
-    <string name="aod_mode_scheduled">"Programada"</string>
-    <string name="aod_mode_tap_lift">Tocar o levantar</string>
+    <string name="aod_mode_settings">Según la configuración de Ajustes</string>
+    <string name="aod_mode_all_day">Todo el día</string>
+    <string name="aod_mode_scheduled">Programado</string>
+    <string name="aod_mode_tap_lift">Al tocar o levantar</string>
     <string name="aod_mode_notifications">Solo notificaciones nuevas</string>
     <string name="aod_mode_scheduled_window">Programado · <xliff:g id="start" example="7:00 AM">%1$s</xliff:g> – <xliff:g id="end" example="11:00 PM">%2$s</xliff:g></string>
     <string name="aod_from">Inicio</string>
     <string name="aod_to">Fin</string>
-    <string name="aod_face">"Cara"</string>
-    <string name="aod_minmode_title">Modo mínimo siempre activo</string>
-    <string name="aod_minmode_summary">Permite que las apps compatibles, como Google Maps, muestren una pantalla de bajo consumo en lugar de la pantalla siempre activa</string>
-    <string name="aod_footer">Todo el día, Tocar o levantar y Solo notificaciones nuevas solo cambian la configuración de la pantalla siempre activa una vez; puedes cambiarla después en Ajustes. Programado activa la pantalla siempre activa al inicio, desde la próxima vez que se apague la pantalla, y la desactiva al final. Espera mientras se ejecuta Mesita de noche o mientras el Ahorro de batería la pausa.</string>
+    <string name="aod_face">Diseño</string>
+    <string name="aod_minmode_title">Modo siempre activo minimalista</string>
+    <string name="aod_minmode_summary">Permite que aplicaciones compatibles, como Google Maps, muestren una pantalla de bajo consumo en lugar de la pantalla siempre activa</string>
+    <string name="aod_footer">Las opciones Todo el día, Al tocar o levantar y Solo notificaciones nuevas cambian una vez la configuración de la pantalla siempre activa; puedes modificarla más tarde en Ajustes. El modo Programado activa la pantalla siempre activa al inicio del horario, a partir de la próxima vez que se apague la pantalla, y la desactiva al finalizar. Se pausa mientras se ejecuta el modo Mesita de noche o el Ahorro de batería suspende la pantalla siempre activa.</string>
 </resources>

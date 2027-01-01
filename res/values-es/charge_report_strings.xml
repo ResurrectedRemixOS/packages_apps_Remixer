@@ -1,30 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="charge_report_keep_title">"Conservar"</string>
-    <string name="charge_report_battery">"Batería"</string>
-    <string name="charge_report_temp">"Temperatura"</string>
     <string name="charge_report_title">Informes de carga</string>
-    <string name="charge_report_summary">Un resumen de cada carga al desenchufar</string>
-    <string name="charge_report_min_title">Solo si añadió al menos</string>
-    <string-array name="charge_report_keep_entries">
-        <item>3 días</item>
-        <item>7 días</item>
-        <item>14 días</item>
-        <item>30 días</item>
-    </string-array>
+    <string name="charge_report_summary">Resumen de cada carga al desconectar el cargador</string>
+    <string name="charge_report_reports">Informes</string>
+    <string name="charge_report_min_title">Solo si ha añadido al menos</string>
+    <string-array name="charge_report_min_entries"><item>5%</item><item>10%</item><item>20%</item></string-array>
+    <string name="charge_report_keep_title">Conservar durante</string>
+    <string-array name="charge_report_keep_entries"><item>3 días</item><item>7 días</item><item>14 días</item><item>30 días</item></string-array>
     <string name="charge_report_history_days">Últimos <xliff:g id="days" example="7">%1$d</xliff:g> días</string>
+    <plurals name="charge_report_count"><item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> carga</item><item quantity="other"><xliff:g id="count" example="7">%d</xliff:g> cargas</item></plurals>
     <string name="charge_report_today">Hoy, <xliff:g id="time" example="10:34">%1$s</xliff:g></string>
     <string name="charge_report_yesterday">Ayer, <xliff:g id="time" example="23:40">%1$s</xliff:g></string>
+    <string name="charge_report_day_time"><xliff:g id="day" example="Friday">%1$s</xliff:g>, <xliff:g id="time" example="18:12">%2$s</xliff:g></string>
     <string name="charge_report_minutes"><xliff:g id="minutes" example="31">%1$d</xliff:g> min</string>
+    <string name="charge_report_minutes_text"><xliff:g id="minutes" example="12.5">%1$s</xliff:g> min</string>
     <string name="charge_report_hours"><xliff:g id="hours" example="6">%1$d</xliff:g> h <xliff:g id="minutes" example="02">%2$02d</xliff:g> min</string>
-    <string name="charge_report_watts">Vatios</string>
-    <string name="charge_report_added">Añadido</string>
-    <string name="charge_report_peak">Pico</string>
-    <string name="charge_report_average">Media</string>
-    <string name="charge_report_max_temp">Temp. máx.</string>
-    <string name="charge_report_wired">Por cable</string>
-    <string name="charge_report_wireless">Inalámbrica</string>
-    <string name="charge_report_dock">Base</string>
-    <string name="charge_report_empty">Aún no hay cargas</string>
-    <string name="charge_report_footer">SystemUI lee la corriente, el voltaje y la temperatura de la batería cada 30 segundos mientras está enchufado. Los vatios son los que mide el teléfono, así que pueden diferir de la cifra del cargador. Los informes se quedan en el teléfono; no se sube nada.</string>
+    <string name="charge_report_full_in">Carga completa en <xliff:g id="charging" example="14 min">%1$s</xliff:g> · conectado durante <xliff:g id="plugged" example="7 h 08 min">%2$s</xliff:g></string>
+    <string name="charge_report_charged_in">Cargado en <xliff:g id="time" example="36 min">%1$s</xliff:g></string>
+    <string name="charge_report_to_full"><xliff:g id="time" example="14 min">%1$s</xliff:g> para completar la carga</string>
+    <string name="charge_report_percent"><xliff:g id="percent" example="84">%1$d</xliff:g>%%</string>
+    <string name="charge_report_added_value">+<xliff:g id="added" example="16">%1$d</xliff:g>%%</string>
+    <string name="charge_report_watts_value"><xliff:g id="watts" example="15.5">%1$.1f</xliff:g> W</string>
+    <string name="charge_report_temp_value"><xliff:g id="temperature" example="32.7">%1$.1f</xliff:g> °C</string>
+    <string name="charge_report_watts">Vatios</string><string name="charge_report_battery">Batería</string><string name="charge_report_temp">Temperatura</string>
+    <string name="charge_report_chart_peak">pico de <xliff:g id="watts" example="15.5">%1$.1f</xliff:g> W</string>
+    <string name="charge_report_chart_range">del <xliff:g id="from" example="84">%1$d</xliff:g>%% al <xliff:g id="to" example="100">%2$d</xliff:g>%%</string>
+    <string name="charge_report_chart_max">máx. <xliff:g id="temperature" example="32.7">%1$.1f</xliff:g> °C</string>
+    <string name="charge_report_chart_desc">Vatios, nivel de batería y temperatura durante la carga</string>
+    <string name="charge_report_full">Completa</string>
+    <string name="charge_report_touch">Toca el gráfico para consultar cualquier momento</string>
+    <string name="charge_report_card_desc"><xliff:g id="when" example="Yesterday, 22:45">%1$s</xliff:g>, del <xliff:g id="from" example="84">%2$d</xliff:g> al <xliff:g id="to" example="100">%3$d</xliff:g> por ciento</string>
+    <string name="charge_report_added">Añadido</string><string name="charge_report_peak">Pico</string><string name="charge_report_average">Media</string><string name="charge_report_max_temp">Temperatura máx.</string>
+    <string name="charge_report_wired">Por cable</string><string name="charge_report_wireless">Inalámbrica</string><string name="charge_report_usb">USB</string><string name="charge_report_dock">Base de carga</string>
+    <string name="charge_report_empty">Todavía no hay cargas</string>
+    <string name="charge_report_empty_hint">Carga al menos un <xliff:g id="percent" example="10">%1$d</xliff:g>%% y desconecta el cargador. El informe aparecerá aquí.</string>
+    <string name="charge_report_health_title">Salud de la batería</string>
+    <string name="charge_report_health_source">Lectura del medidor integrado de la batería</string>
+    <string name="charge_report_health_cycles">Ciclos de carga</string><string name="charge_report_health_full">Carga completa actual</string><string name="charge_report_health_design">Capacidad de diseño</string>
+    <string name="charge_report_health_percent"><xliff:g id="percent" example="97">%1$d</xliff:g>%%</string>
+    <string name="charge_report_mah"><xliff:g id="capacity" example="7,300">%1$s</xliff:g> mAh</string>
+    <string name="charge_report_health_note">La cifra de carga completa es una estimación dinámica del medidor. Varía según la temperatura y el uso reciente, por lo que puede quedar por debajo de la capacidad de diseño incluso en una batería nueva.</string>
+    <string name="charge_report_soc_limit_enabled_title">Limitar el nivel de carga</string>
+    <string name="charge_report_soc_limit_enabled_summary">Mantén la batería en el nivel indicado para reducir el desgaste a largo plazo</string>
+    <string name="charge_report_soc_limit_title">Detener la carga en</string>
+    <string name="charge_report_soc_limit_value"><xliff:g id="limit" example="80">%1$d</xliff:g>%%</string>
+    <string name="charge_report_footer">El teléfono realiza una medición cada 30 segundos mientras está conectado, por lo que los vatios pueden diferir de los indicados en el cargador. Los informes se guardan en el teléfono; no se sube ningún dato.</string>
 </resources>

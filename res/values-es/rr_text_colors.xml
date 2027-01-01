@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rr_notification_text_colors">Colores del texto de las notificaciones</string>
+    <string name="rr_notification_text_colors_summary">Elige los colores de los títulos y los mensajes</string>
+    <string name="rr_qs_text_colors">Colores del texto de los mosaicos</string>
+    <string name="rr_primary_text_color">Color del texto principal</string>
+    <string name="rr_secondary_text_color">Color del texto secundario</string>
+    <string name="rr_text_color_stock">Predeterminado</string>
+    <string name="rr_qs_primary_summary">Nombres de los mosaicos · %1$s</string>
+    <string name="rr_qs_secondary_summary">Estado de los mosaicos · %1$s</string>
+    <string name="rr_notification_primary_summary">Títulos y remitentes · %1$s</string>
+    <string name="rr_notification_secondary_summary">Mensajes y detalles · %1$s</string>
+</resources>

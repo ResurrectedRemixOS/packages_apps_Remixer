@@ -1,86 +1,243 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="clock_faces_apply">"Aplicar"</string>
-    <string name="clock_faces_color_default">"Predeterminado"</string>
-    <string name="clock_faces_color_album">Portada del álbum</string>
-    <string name="clock_faces_size">"Tamaño"</string>
-    <string name="clock_faces_restart">"Reiniciar"</string>
-    <string name="remixer_clock_faces">Esferas de reloj</string>
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="remixer_clock_faces">Estilos de reloj</string>
     <string name="clock_faces_system">Reloj del sistema</string>
     <string name="clock_faces_system_desc">El reloj de Fondo de pantalla y estilo</string>
     <string name="clock_faces_position">%1$d de %2$d</string>
-    <string name="clock_faces_applied">Aplicada</string>
+    <string name="clock_faces_apply">Aplicar</string>
+    <string name="clock_faces_applied">Aplicado</string>
     <string name="clock_faces_preview_unavailable">Vista previa no disponible</string>
     <string name="clock_faces_failed">No se pudo cambiar el reloj</string>
-    <string name="clock_faces_color">Color</string>
-    <string name="clock_faces_color_accent">Acento</string>
-    <string name="clock_faces_color_custom">Personalizado</string>
-    <string name="clock_faces_color_gradient">Degradado</string>
-    <string name="clock_faces_own_colors">Esta esfera mantiene sus propios colores.</string>
-    <string name="clock_faces_album_hint">Toma el color de la carátula mientras suena música.</string>
-    <string name="clock_faces_size_position">Tamaño y posición</string>
-    <string name="clock_faces_size_value">Tamaño · <xliff:g id="percent" example="110">%1$d</xliff:g>%%</string>
-    <string name="clock_faces_top">Distancia desde arriba</string>
-    <string name="clock_faces_top_value">Distancia desde arriba · <xliff:g id="dp" example="15">%1$d</xliff:g> dp</string>
-    <string name="clock_faces_horizontal">Posición horizontal</string>
-    <string name="clock_faces_horizontal_center">Posición horizontal · Centro</string>
-    <string name="clock_faces_horizontal_right">Posición horizontal · <xliff:g id="dp" example="24">%1$d</xliff:g> dp a la derecha</string>
-    <string name="clock_faces_horizontal_left">Posición horizontal · <xliff:g id="dp" example="24">%1$d</xliff:g> dp a la izquierda</string>
-    <string name="clock_faces_horizontal_fixed">Esta esfera permanece centrada.</string>
-    <string name="clock_faces_opacity">Opacidad</string>
-    <string name="clock_faces_opacity_value">Opacidad · <xliff:g id="percent" example="90">%1$d</xliff:g>%%</string>
-    <string name="clock_faces_motion">Movimiento</string>
-    <string name="clock_faces_wobble">Balanceo durante la carga</string>
-    <string name="clock_faces_wobble_summary">Rebota una vez al enchufar</string>
-    <string name="clock_faces_aod_anim">Transición a la pantalla siempre activa</string>
-    <string name="clock_faces_aod_anim_summary">Encoge y atenúa el reloj hasta la pantalla siempre activa</string>
-    <string name="clock_faces_restart_title">¿Reiniciar la pantalla de bloqueo?</string>
-    <string name="clock_faces_restart_message">Cambiar entre el reloj del sistema y las esferas personalizadas reinicia SystemUI. La pantalla se oscurece un segundo.</string>
-    <string name="clock_faces_note">SystemUI dibuja las vistas previas sobre el fondo de tu pantalla de bloqueo. Color, tamaño y posición cambian la pantalla de bloqueo al momento.</string>
+
     <string name="clock_faces_grid">Relojes en cuadrícula</string>
-    <string name="clock_faces_grid_tower">La fecha sobre una línea alta.</string>
-    <string name="clock_faces_grid_pillar">Hora sobre minuto. El minuto toma el segundo color.</string>
-    <string name="clock_faces_grid_stagger">Cuatro dígitos, el par derecho 46 dp más arriba.</string>
-    <string name="clock_faces_grid_block">Como Tower, sin dos puntos y con esquinas cuadradas.</string>
-    <string name="clock_faces_grid_gala">Horas sobre minutos en dígitos serif anchos.</string>
-    <string name="clock_faces_grid_column">Cuatro dígitos apilados con la fecha en el centro.</string>
-    <string name="clock_faces_grid_marquee">La fecha sobre una hora grande centrada.</string>
-    <string name="clock_faces_grid_ledger">Fecha, línea de información y hora, todas en un borde.</string>
-    <string name="clock_faces_grid_stack">Hora sobre minuto en un solo borde.</string>
-    <string name="clock_faces_grid_ticker">Una fila: hora, día e información, y una fecha grande y ligera.</string>
-    <string name="clock_faces_grid_card">Día e información, la hora y luego una fecha grande.</string>
+    <string name="clock_faces_grid_tower">La fecha sobre una única línea vertical.</string>
+    <string name="clock_faces_grid_pillar">La hora sobre los minutos. Los minutos usan el segundo color.</string>
+    <string name="clock_faces_grid_stagger">Cuatro dígitos, con el par derecho 46 dp más arriba.</string>
+    <string name="clock_faces_grid_block">Como Torre, sin dos puntos y con esquinas cuadradas.</string>
+    <string name="clock_faces_grid_gala">Horas sobre minutos con dígitos serif anchos.</string>
+    <string name="clock_faces_grid_column">Cuatro dígitos apilados con la fecha en medio.</string>
+    <string name="clock_faces_grid_marquee">La fecha sobre una hora grande y centrada.</string>
+    <string name="clock_faces_grid_ledger">Fecha, línea de información y hora, todo en un borde.</string>
+    <string name="clock_faces_grid_stack">Hora sobre minutos en un borde.</string>
+    <string name="clock_faces_grid_ticker">Una fila: hora, día e información, con una fecha grande y clara.</string>
+    <string name="clock_faces_grid_card">Día e información, la hora y después una fecha grande.</string>
+
+    <string name="clock_faces_color">Color</string>
+    <string name="clock_faces_color_default">Predeterminado</string>
+    <string name="clock_faces_color_accent">Color de acento</string>
+    <string name="clock_faces_color_custom">Personalizado</string>
+    <string name="clock_faces_color_album">Carátula del álbum</string>
+    <string name="clock_faces_color_gradient">Degradado</string>
     <string name="clock_faces_color_hue">Tono</string>
-    <string name="clock_faces_brightness">"Brillo"</string>
-    <string name="clock_faces_brightness_value">Brillo · <xliff:g id="percent" example="50">%1$d</xliff:g>%%</string>
+    <string name="clock_faces_own_colors">Este estilo mantiene sus propios colores.</string>
+    <string name="clock_faces_album_hint">Toma el color de la carátula mientras se reproduce música.</string>
+    <string name="clock_faces_brightness">Brillo</string>
+    <string name="clock_faces_brightness_value">Brillo · %1$d%%<ns0:g id="percent" example="50">%1$d</ns0:g>%%</string>
+
     <string name="clock_faces_text">Texto</string>
     <string name="clock_faces_weight">Grosor</string>
-    <string name="clock_faces_weight_value">Grosor · <xliff:g id="weight" example="500">%1$d</xliff:g></string>
-    <string name="clock_faces_weight_face">Grosor · El propio de la tipografía</string>
-    <string name="clock_faces_weight_drawn">El grosor define el ancho del trazo de los dígitos dibujados.</string>
-    <string name="clock_faces_typeface">Tipografía</string>
+    <string name="clock_faces_weight_value">Grosor · %1$d<ns0:g id="weight" example="500">%1$d</ns0:g></string>
+    <string name="clock_faces_weight_face">Grosor · El del estilo</string>
+    <string name="clock_faces_weight_drawn">El grosor determina el ancho del trazo de los dígitos dibujados.</string>
+    <string name="clock_faces_typeface">Tipo de letra</string>
+
+    <string name="clock_faces_size_position">Tamaño y posición</string>
+    <string name="clock_faces_size">Tamaño</string>
+    <string name="clock_faces_size_value">Tamaño · %1$d%%<ns0:g id="percent" example="110">%1$d</ns0:g>%%</string>
+    <string name="clock_faces_top">Distancia desde arriba</string>
+    <string name="clock_faces_top_value">Distancia desde arriba · %1$d dp<ns0:g id="dp" example="15">%1$d</ns0:g> dp</string>
+    <string name="clock_faces_horizontal">Posición horizontal</string>
+    <string name="clock_faces_horizontal_center">Posición horizontal · Centro</string>
+    <string name="clock_faces_horizontal_right">Posición horizontal · %1$d dp a la derecha<ns0:g id="dp" example="24">%1$d</ns0:g> dp right</string>
+    <string name="clock_faces_horizontal_left">Posición horizontal · %1$d dp a la izquierda<ns0:g id="dp" example="24">%1$d</ns0:g> dp left</string>
+    <string name="clock_faces_horizontal_fixed">Este estilo permanece centrado.</string>
+    <string name="clock_faces_opacity">Opacidad</string>
+    <string name="clock_faces_opacity_value">Opacidad · %1$d%%<ns0:g id="percent" example="90">%1$d</ns0:g>%%</string>
+    <string name="clock_faces_grid_size">%1$d×%2$d<ns0:g id="columns" example="4">%1$d</ns0:g>×<ns0:g id="rows" example="4">%2$d</ns0:g></string>
     <string name="clock_faces_grid_size_hint">Columnas × filas en la cuadrícula de la pantalla de bloqueo</string>
     <string name="clock_faces_grid_position">Posición</string>
     <string name="clock_faces_grid_left">Izquierda</string>
-    <string name="clock_faces_grid_center">Centrar</string>
+    <string name="clock_faces_grid_center">Centro</string>
     <string name="clock_faces_grid_right">Derecha</string>
+
     <string name="clock_faces_info">Línea de información</string>
-    <string name="clock_faces_info_off">"Desactivado"</string>
+    <string name="clock_faces_info_off">Desactivada</string>
     <string name="clock_faces_info_own">Tu texto</string>
     <string name="clock_faces_info_countdown">Cuenta atrás</string>
     <string name="clock_faces_info_text">Texto</string>
-    <string name="clock_faces_info_text_empty">Toca para escribir una línea bajo el reloj</string>
+    <string name="clock_faces_info_text_empty">Toca para escribir una línea debajo del reloj</string>
     <string name="clock_faces_info_label">Etiqueta</string>
-    <string name="clock_faces_info_label_empty">"Ninguno"</string>
-    <string name="clock_faces_info_date">"Fecha"</string>
-    <string name="clock_faces_info_date_empty">Elige el día hasta el que contar</string>
+    <string name="clock_faces_info_label_empty">Ninguna</string>
+    <string name="clock_faces_info_date">Fecha</string>
+    <string name="clock_faces_info_date_empty">Elige el día al que quieres llegar</string>
+
+    <string name="clock_faces_motion">Movimiento</string>
+    <string name="clock_faces_wobble">Vibrar al cargar</string>
+    <string name="clock_faces_wobble_summary">Da un pequeño salto al conectar el cargador</string>
+    <string name="clock_faces_aod_anim">Transición de pantalla siempre activa</string>
+    <string name="clock_faces_aod_anim_summary">Reduce y desvanece el reloj al pasar a la pantalla siempre activa</string>
     <string name="clock_faces_give_way">Dejar espacio para las notificaciones</string>
-    <string name="clock_faces_give_way_summary">Se reduce mientras se muestran notificaciones o el reproductor multimedia, y se desliza hacia la pantalla de ambiente</string>
+    <string name="clock_faces_give_way_summary">Se reduce cuando aparecen las notificaciones o el reproductor y se desliza hacia la pantalla siempre activa</string>
     <string name="clock_faces_give_way_size">Tamaño con notificaciones</string>
-    <string name="clock_faces_give_way_size_value">Tamaño con notificaciones · <xliff:g id="percent" example="75">%1$d</xliff:g>%%</string>
-    <string name="clock_faces_give_way_grid">Los relojes en cuadrícula pasan a su siguiente tamaño más pequeño, cuando lo tienen.</string>
-    <string name="clock_faces_aod_title">Esfera de pantalla de ambiente</string>
-    <string name="clock_faces_aod_same">Igual que la pantalla de bloqueo</string>
-    <string name="clock_faces_aod_same_desc">Tu esfera de la pantalla de bloqueo, tal como la dibuja la pantalla de ambiente</string>
-    <string name="clock_faces_aod_system">El reloj del sistema mantiene su propio aspecto de ambiente. Elige una esfera personalizada en Esferas de reloj para usar una aquí.</string>
-    <string name="clock_faces_aod_note">Cada esfera se dibuja como la muestra la pantalla de ambiente: en blanco y algo atenuada. El tamaño, la posición, el grosor y la línea de información vienen de Esferas de reloj. La esfera cambia al pasar a la pantalla de ambiente y vuelve al despertar.</string>
+    <string name="clock_faces_give_way_size_value">Tamaño con notificaciones · %1$d%%<ns0:g id="percent" example="75">%1$d</ns0:g>%%</string>
+    <string name="clock_faces_give_way_grid">Los relojes en cuadrícula pasan al siguiente tamaño inferior cuando está disponible.</string>
+
+    <string name="clock_faces_aod_title">Estilo de pantalla siempre activa</string>
+    <string name="clock_faces_aod_same">Igual que en la pantalla de bloqueo</string>
+    <string name="clock_faces_aod_same_desc">Tu estilo de pantalla de bloqueo, tal como se muestra en la pantalla siempre activa</string>
+    <string name="clock_faces_aod_system">El reloj del sistema mantiene su propio diseño para la pantalla siempre activa. Elige un estilo personalizado en Estilos de reloj para usarlo aquí.</string>
+    <string name="clock_faces_aod_note">Cada estilo se dibuja como aparece en la pantalla siempre activa: en blanco y ligeramente atenuado. El tamaño, la posición, el grosor y la línea de información proceden de Estilos de reloj. El estilo aparece al pasar a la pantalla siempre activa y vuelve al anterior al encender la pantalla.</string>
+
+    <string name="clock_faces_restart_title">¿Reiniciar la pantalla de bloqueo?</string>
+    <string name="clock_faces_restart_message">Cambiar entre el reloj del sistema y los estilos personalizados reinicia SystemUI. La pantalla se apagará durante un segundo.</string>
+    <string name="clock_faces_restart">Reiniciar</string>
+    <string name="clock_faces_note">Las vistas previas se dibujan mediante SystemUI sobre el fondo de pantalla de bloqueo. El color, el tamaño y la posición se aplican inmediatamente.</string>
+
+    <string-array name="clock_faces_gradient_names" translatable="false">
+        <item>Neón</item>
+        <item>Ascua carmesí</item>
+        <item>Atardecer</item>
+        <item>Océano</item>
+        <item>Menta</item>
+        <item>Plata</item>
+    </string-array>
+
+    <string-array name="clock_faces_hue_names" translatable="false">
+        <item>Rojo</item>
+        <item>Rosa</item>
+        <item>Magenta</item>
+        <item>Violeta</item>
+        <item>Azul</item>
+        <item>Celeste</item>
+        <item>Cian</item>
+        <item>Verde primavera</item>
+        <item>Verde</item>
+        <item>Chartreuse</item>
+        <item>Amarillo</item>
+        <item>Naranja</item>
+    </string-array>
+
+    <string-array name="clock_faces_grid_typefaces" translatable="false">
+        <item>Sans</item>
+        <item>Redondeada</item>
+        <item>Plantilla</item>
+        <item>Serif</item>
+        <item>Slab</item>
+        <item>Playfair</item>
+        <item>Bodoni</item>
+        <item>Circular</item>
+        <item>Cuadrada</item>
+    </string-array>
+
+    
+    <string-array name="clock_face_names" translatable="false">
+        <item>@string/clock_faces_system</item>
+        <item>OnePlus</item>
+        <item>OnePlus 2</item>
+        <item>Center</item>
+        <item>Simple</item>
+        <item>MIUI</item>
+        <item>IDE</item>
+        <item>Moto</item>
+        <item>Stylish</item>
+        <item>Stylish 2</item>
+        <item>Stylish 3</item>
+        <item>Stylish 4</item>
+        <item>Stylish 5</item>
+        <item>Stylish 6</item>
+        <item>Stylish 7</item>
+        <item>Stylish 8</item>
+        <item>Stylish 9</item>
+        <item>Stylish 10</item>
+        <item>Text</item>
+        <item>Lifestyle</item>
+        <item>Android 9</item>
+        <item>Nothing OS</item>
+        <item>Nothing OS 2</item>
+        <item>Stacked</item>
+        <item>X Factor</item>
+        <item>Simple analog</item>
+        <item>Block</item>
+        <item>Bubble</item>
+        <item>Label</item>
+        <item>iOS</item>
+        <item>Taden</item>
+        <item>Mont</item>
+        <item>Encode</item>
+        <item>Nothing OS 3</item>
+        <item>Anci Outline</item>
+        <item>Anci Ovalium</item>
+        <item>Anci Rectangle</item>
+        <item>Anci Wallet</item>
+        <item>Anci Clavicula</item>
+        <item>Anci KLN</item>
+        <item>Anci Miring</item>
+        <item>Anci Scapula</item>
+        <item>Anci Sternum</item>
+        <item>Spark Circle</item>
+        <item>Spark List</item>
+        <item>HyperOS</item>
+        <item>iOS 2</item>
+        <item>iOS 3</item>
+        <item>iOS 4</item>
+        <item>iOS 5</item>
+        <item>iOS 6</item>
+        <item>iOS 7</item>
+        <item>iOS 8</item>
+        <item>iOS 9</item>
+        <item>iOS 10</item>
+        <item>iOS 11</item>
+        <item>iOS 12</item>
+        <item>iOS 13</item>
+        <item>iOS 14</item>
+        <item>iOS 15</item>
+        <item>iOS 16</item>
+        <item>iOS 17</item>
+        <item>iOS 18</item>
+        <item>iOS 19</item>
+        <item>Big 1</item>
+        <item>Big 2</item>
+        <item>Big 3</item>
+        <item>Big 4</item>
+        <item>Sweet</item>
+        <item>Pixel</item>
+        <item>Samurai</item>
+        <item>Gateway</item>
+        <item>Tall</item>
+        <item>GoBold Monet</item>
+        <item>GoBold</item>
+        <item>Delirium</item>
+        <item>Delirium Dual</item>
+        <item>Skewrom</item>
+        <item>Skewrom 2</item>
+        <item>Taller</item>
+        <item>Taller 2</item>
+        <item>Taller 3</item>
+        <item>Modak</item>
+        <item>Galada</item>
+        <item>ColorOS</item>
+        <item>ColorOS 2</item>
+        <item>Neu</item>
+        <item>Neu 2</item>
+        <item>Neu 3</item>
+        <item>Badeen</item>
+        <item>Space Age</item>
+        <item>Polyline</item>
+        <item>Big clock</item>
+        <item>Flatline</item>
+        <item>Flatline Vitals</item>
+        <item>Flatline Signature</item>
+        <item>Glass</item>
+        <item>Gala</item>
+        <item>Column</item>
+        <item>Marquee</item>
+        <item>Ledger</item>
+        <item>Stack</item>
+        <item>Ticker</item>
+        <item>Card</item>
+        <item>Tower</item>
+        <item>Pillar</item>
+        <item>Stagger</item>
+        <item>Block</item>
+    </string-array>
 </resources>

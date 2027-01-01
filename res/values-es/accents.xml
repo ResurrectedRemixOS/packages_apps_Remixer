@@ -1,54 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources>
     <string-array name="accent_names">
-        <item>"Fondo de pantalla"</item>
-        <item>Resurrected</item>
-        <item>Verde Android One</item>
-        <item>Verde Aospa</item>
-        <item>Rojo Coca-Cola</item>
-        <item>Púrpura Discord</item>
-        <item>Azul Facebook</item>
-        <item>Cereza Instagram</item>
-        <item>Carmesí Jollibee</item>
-        <item>Verde Monster Energy</item>
-        <item>Menta Nextbit</item>
-        <item>Rojo OnePlus</item>
-        <item>Azul Pepsi</item>
-        <item>Azul Pixel</item>
-        <item>Amarillo Pocophone</item>
-        <item>Verde Razer</item>
-        <item>Azul Samsung</item>
-        <item>Verde Spotify</item>
-        <item>Verde Starbucks</item>
-        <item>Púrpura Twitch</item>
-        <item>Azul Twitter</item>
-        <item>Naranja Xiaomi</item>
-        <item>Ámbar</item>
-        <item>"Negro"</item>
-        <item>"Azul"</item>
-        <item>Gris azulado</item>
-        <item>Marrón</item>
-        <item>"Cian"</item>
-        <item>Naranja intenso</item>
-        <item>Púrpura intenso</item>
-        <item>"Verde"</item>
-        <item>"Gris"</item>
-        <item>"Índigo"</item>
-        <item>Azul claro</item>
-        <item>Lima</item>
-        <item>"Naranja"</item>
-        <item>"Rosa"</item>
-        <item>"Morado"</item>
-        <item>"Rojo"</item>
-        <item>"Turquesa"</item>
-        <item>Usuario cinco</item>
-        <item>Usuario cuatro</item>
-        <item>Usuario uno</item>
-        <item>Usuario siete</item>
-        <item>Usuario seis</item>
-        <item>Usuario tres</item>
-        <item>Usuario dos</item>
-        <item>"Blanco"</item>
-        <item>"Amarillo"</item>
+        <item>Fondo de pantalla</item><item>Resurrected</item><item>Verde Android One</item><item>Verde AOSPA</item><item>Rojo Coca-Cola</item><item>Morado Discord</item><item>Azul Facebook</item><item>Frambuesa Instagram</item><item>Carmesí Jollibee</item><item>Verde Monster Energy</item><item>Menta Nextbit</item><item>Rojo OnePlus</item><item>Azul Pepsi</item><item>Azul Pixel</item><item>Amarillo POCO</item><item>Verde Razer</item><item>Azul Samsung</item><item>Verde Spotify</item><item>Verde Starbucks</item><item>Morado Twitch</item><item>Azul Twitter</item><item>Naranja Xiaomi</item><item>Ámbar</item><item>Negro</item><item>Azul</item><item>Azul grisáceo</item><item>Marrón</item><item>Cian</item><item>Naranja intenso</item><item>Morado intenso</item><item>Verde</item><item>Gris</item><item>Índigo</item><item>Azul claro</item><item>Lima</item><item>Naranja</item><item>Rosa</item><item>Morado</item><item>Rojo</item><item>Verde azulado</item><item>Personalizado cinco</item><item>Personalizado cuatro</item><item>Personalizado uno</item><item>Personalizado siete</item><item>Personalizado seis</item><item>Personalizado tres</item><item>Personalizado dos</item><item>Blanco</item><item>Amarillo</item>
+    </string-array>
+    <string-array name="accent_colors">
+        <item>wallpaper</item><item>#E02437</item><item>#7cd318</item><item>#6db647</item><item>#F40009</item><item>#7289DA</item><item>#3C5A99</item><item>#F00075</item><item>#e5173f</item><item>#95D600</item><item>#8dd7e2</item><item>#EB0028</item><item>#005CB4</item><item>#4285F4</item><item>#FCC900</item><item>#00ff00</item><item>#034EA2</item><item>#1DB954</item><item>#00704A</item><item>#6441A4</item><item>#1da1f2</item><item>#ff6700</item><item>#FFFFC107</item><item>#202020</item><item>#FF448AFF</item><item>#FF607D8B</item><item>#FF795548</item><item>#FF00BCD4</item><item>#FFFF5722</item><item>#FF7C4DFF</item><item>#FF4CAF50</item><item>#FF9E9E9E</item><item>#FF536DFE</item><item>#FF03A9F4</item><item>#FFCDDC39</item><item>#FFFF9800</item><item>#FFFF4081</item><item>#FFE040FB</item><item>#FFFF5252</item><item>#FF009688</item><item>#FF0EE898</item><item>#FF42f4aa</item><item>#FF900000</item><item>#FFFFCC00</item><item>#FFFFC27B</item><item>#FF1976D2</item><item>#FF42069a</item><item>#FFFFFFFF</item><item>#FFFFEB3B</item>
     </string-array>
 </resources>

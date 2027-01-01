@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remixer_sandbox_summary">Aísla aplicaciones, almacenamiento y notificaciones</string>
+    <string name="sandbox_header_title">Aplicaciones aisladas</string>
+    <string name="sandbox_status_idle">Inactivo. No hay nada aislado, por lo que el sistema no realiza tareas adicionales.</string>
+    <string name="sandbox_status_active">Activo</string>
+    <string name="sandbox_stat_apps">%1$d aplicaciones aisladas</string>
+    <string name="sandbox_stat_storage">%1$d almacenamientos aislados</string>
+    <string name="sandbox_stat_quiet">%1$d notificaciones privadas</string>
+    <string name="sandbox_search">Buscar aplicaciones</string>
+    <string name="sandbox_filter_all">Todas</string>
+    <string name="sandbox_filter_on">Aisladas</string>
+    <string name="sandbox_badge_on">Activado</string>
+    <string name="sandbox_badge_lock">Bloqueo</string>
+    <string name="sandbox_badge_quiet">Silencio</string>
+    <string name="sandbox_badge_share">Compartido</string>
+    <string name="sandbox_unavailable">El entorno aislado no está disponible en esta compilación.</string>
+    <string name="sandbox_row_summary_off">Utiliza el perfil principal</string>
+    <string name="sandbox_row_summary_on">Aislada</string>
+    <string name="sandbox_detail_share">Compartir entre perfiles</string>
+    <string name="sandbox_detail_share_summary">Permitir que esta aplicación lea el almacenamiento compartido fuera del entorno aislado</string>
+    <string name="sandbox_detail_notifications">Notificaciones</string>
+    <string name="sandbox_detail_notifications_summary">Mostrar notificaciones en el panel. Si está desactivado, permanecerán privadas.</string>
+    <string name="sandbox_detail_lock">Bloqueo biométrico o PIN</string>
+    <string name="sandbox_detail_lock_summary">Solicitar el bloqueo del entorno aislado antes de abrir la aplicación</string>
+    <string name="sandbox_launch">Abrir aplicación</string>
+    <string name="sandbox_no_launch">Esta aplicación no tiene ninguna pantalla que abrir</string>
+</resources>

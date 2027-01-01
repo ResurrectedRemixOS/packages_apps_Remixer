@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <plurals name="ts_added_installed_count">
-        <item quantity="one">Se añadió %d aplicación a los destinos</item>
-        <item quantity="other">Se añadieron %d aplicaciones a los destinos</item>
+        <item quantity="one">Se ha añadido %d aplicación a los objetivos</item>
+        <item quantity="other">Se han añadido %d aplicaciones a los objetivos</item>
     </plurals>
     <plurals name="hide_developer_status_count">
         <item quantity="one">Oculto para %d aplicación</item>
-        <item quantity="two">Oculto para %d aplicaciones</item>
-        <item quantity="few">Oculto para %d aplicaciones</item>
-        <item quantity="many">Oculto para %d aplicaciones</item>
         <item quantity="other">Oculto para %d aplicaciones</item>
-        <item quantity="zero">Oculto para %d aplicaciones</item>
     </plurals>
 </resources>

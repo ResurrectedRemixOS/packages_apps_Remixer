@@ -1,12 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="remix_modes_summary">Un aspecto para cada uno de tus modos</string>
-    <string name="remix_modes_everyday">Aspecto de diario</string>
-    <string name="remix_modes_everyday_summary">Vuelve cuando no hay ningún modo con aspecto activo</string>
-    <string name="remix_modes_wallpaper">El fondo de pantalla sigue al aspecto</string>
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="remix_modes_title">Modos Remix</string>
+    <string name="remix_modes_summary">Una apariencia para cada uno de tus modos</string>
+    <string name="remix_modes_everyday">Apariencia diaria</string>
+    <string name="remix_modes_everyday_summary">Se recupera cuando no hay ningún modo con una apariencia activa</string>
+    <string name="remix_modes_wallpaper">El fondo de pantalla sigue la apariencia</string>
     <string name="remix_modes_wallpaper_summary">Un modo también puede cambiar el fondo de pantalla</string>
     <string name="remix_modes_modes">Tus modos</string>
     <string name="remix_modes_no_change">Sin cambios</string>
-    <string name="remix_modes_none">Primero guarda un aspecto, en Tema › Aspectos</string>
-    <string name="remix_modes_pick">Aspecto para <xliff:g id="mode" example="Sleep">%1$s</xliff:g></string>
+    <string name="remix_modes_none">Guarda primero una apariencia en Tema › Apariencias</string>
+    <string name="remix_modes_pick">Apariencia para <ns0:g id="mode" example="Sleep">%1$s</ns0:g></string>
 </resources>

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="misc_category_display">Pantalla</string>
+    <string name="eye_comfort_title">Confort ocular circadiano</string>
+    <string name="eye_comfort_summary">Ajuste gradual de la calidez según el sol y protección ocular con bajo nivel de nitidez</string>
+    <string name="eye_comfort_summary_active">Modo circadiano activo · mínimo nocturno de %1$d K<ns0:g id="kelvin" example="3000">%1$d</ns0:g> K night floor</string>
+    <string name="eye_comfort_curve_title">Ajuste de temperatura de color en 24 horas</string>
+    <string name="eye_comfort_axis_dawn">06:00</string>
+    <string name="eye_comfort_axis_noon">12:00</string>
+    <string name="eye_comfort_axis_night">23:00</string>
+    <string name="eye_comfort_circadian_category">Programación circadiana</string>
+    <string name="eye_comfort_circadian_title">Confort ocular circadiano</string>
+    <string name="eye_comfort_circadian_summary">Ajusta gradualmente la temperatura de color de 6500 K durante el día al valor nocturno elegido</string>
+    <string name="eye_comfort_kelvin_title">Temperatura de color nocturna</string>
+    <string name="eye_comfort_kelvin_value">%1$d K<ns0:g id="kelvin" example="3000">%1$d</ns0:g> K</string>
+    <string name="eye_comfort_kelvin_warm">2700 K</string>
+    <string name="eye_comfort_kelvin_neutral">4500 K</string>
+    <string name="eye_comfort_curve_category">Confort con brillo bajo</string>
+    <string name="eye_comfort_health_curve_title">Curva de confort con poca luz azul</string>
+    <string name="eye_comfort_health_curve_summary">Aplica una curva gamma y de calidez más suave con niveles bajos de brillo en interiores</string>
+    <string name="eye_comfort_pwm_category">Antiparpadeo</string>
+    <string name="eye_comfort_pwm_title">PWM de alta frecuencia / antiparpadeo</string>
+    <string name="eye_comfort_pwm_summary">Utiliza el modo antiparpadeo por hardware del panel para reducir el parpadeo con poco brillo</string>
+    <string name="eye_comfort_footer">El confort ocular circadiano se actualiza mediante alarmas del sistema cada 15 minutos, sin renderizado en segundo plano. La opción antiparpadeo por hardware solo aparece en dispositivos cuyo panel ofrece un control compatible.</string>
+</resources>

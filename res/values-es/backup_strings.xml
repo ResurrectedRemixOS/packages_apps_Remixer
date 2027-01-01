@@ -1,52 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: The Resurrected Remix Project; SPDX-License-Identifier: Apache-2.0 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="backup_title">"Copia de seguridad y restauración"</string>
-    <string name="backup_restore">"Restaurar"</string>
-    <string name="backup_part_boot">Animación de inicio</string>
-    <string name="backup_auto">"Automático"</string>
-    <string name="backup_group_status_bar">Barra de estado</string>
-    <string name="backup_group_lock_screen">"Pantalla de bloqueo"</string>
-    <string name="backup_group_theme">"Tema"</string>
-    <string name="backup_group_qs">"Ajustes rápidos"</string>
-    <string name="backup_group_notifications">"Notificaciones"</string>
-    <string name="backup_group_gestures">Gestos</string>
-    <string name="backup_group_other">"Otro"</string>
-    <string name="backup_done">"Hecho"</string>
-    <string name="backup_summary">Todas las personalizaciones de RR en un archivo</string>
-    <string name="backup_now">Hacer copia ahora</string>
+    <string name="backup_title">Copia de seguridad y restauración</string>
+    <string name="backup_summary">Todas las personalizaciones de RR en un solo archivo</string>
+    <string name="backup_now">Crear copia ahora</string>
     <string name="backup_never">Última copia: nunca</string>
-    <string name="backup_last">Última copia: <xliff:g id="when" example="2 days ago">%1$s</xliff:g></string>
+    <string name="backup_last">Última copia: <xliff:g id="when" example="hace 2 días">%1$s</xliff:g></string>
+    <string name="backup_restore">Restaurar</string>
     <string name="backup_restore_file">Restaurar desde un archivo</string>
-    <string name="backup_restore_summary">Elige un archivo de copia</string>
+    <string name="backup_restore_summary">Selecciona un archivo de copia de seguridad</string>
     <string name="backup_included">Incluido</string>
-    <string name="backup_part_theme">Acento, fuente e iconos</string>
-    <string name="backup_part_header">Imagen de encabezado</string>
-    <string name="backup_part_photo">Imagen de encabezado (tu foto)</string>
+    <string name="backup_part_remixer">Remixer</string>
+    <string name="backup_part_lineage">LineageParts</string>
+    <string name="backup_part_theme">Color de acento, fuente e iconos</string>
+    <string name="backup_part_header">Imagen de cabecera</string>
+    <string name="backup_part_photo">Imagen de cabecera (tu foto)</string>
     <string name="backup_part_photo_summary">Aumenta el tamaño del archivo</string>
-    <string name="backup_part_looks">Tus aspectos</string>
+    <string name="backup_part_boot">Animación de arranque</string>
+    <string name="backup_part_looks">Tu apariencia</string>
+    <string name="backup_auto">Automática</string>
     <string name="backup_weekly">Copia semanal</string>
-    <string name="backup_weekly_summary">En una carpeta que elijas</string>
+    <string name="backup_weekly_summary">En la carpeta que elijas</string>
     <string name="backup_weekly_on">Cada semana en <xliff:g id="folder" example="Documents/RR">%1$s</xliff:g></string>
-    <string name="backup_offer">Ofrecer una copia antes de actualizar</string>
+    <string name="backup_offer">Ofrecer una copia antes de las actualizaciones</string>
     <string name="backup_offer_summary">El actualizador pregunta antes de instalar</string>
-    <string name="backup_sets">Establece <xliff:g id="count" example="64">%1$d</xliff:g> ajustes</string>
-    <string name="backup_saved">Guardados <xliff:g id="count" example="64">%1$d</xliff:g> ajustes</string>
-    <string name="backup_restored">Restaurados <xliff:g id="count" example="64">%1$d</xliff:g> ajustes</string>
-    <string name="backup_restored_message">SystemUI se reinicia para aplicarlos.</string>
-    <string name="backup_skipped"><xliff:g id="count" example="2">%1$d</xliff:g> ajustes no existen en esta compilación y se han omitido.</string>
-    <string name="backup_failed">No se pudo guardar la copia</string>
-    <string name="backup_invalid">Ese archivo no es una copia de Resurrected Remix</string>
-    <string name="backup_footer">En el archivo solo van ajustes de RR: ni cuentas, ni contraseñas, ni redes Wi-Fi, ni apps, ni mensajes. Restaurar solo escribe ajustes de la lista de RR, así que un archivo de copia no puede cambiar nada más en el teléfono. Tu foto de encabezado solo se incluye si su interruptor está activado, porque aumenta el tamaño del archivo.</string>
+    <string name="backup_sets">Incluye <xliff:g id="count" example="64">%1$d</xliff:g> ajustes</string>
+    <string name="backup_group_status_bar">Barra de estado</string>
+    <string name="backup_group_lock_screen">Pantalla de bloqueo</string>
+    <string name="backup_group_theme">Tema</string>
+    <string name="backup_group_qs">Ajustes rápidos</string>
+    <string name="backup_group_notifications">Notificaciones</string>
+    <string name="backup_group_gestures">Gestos</string>
+    <string name="backup_group_other">Otros</string>
+    <string name="backup_saved">Se han guardado <xliff:g id="count" example="64">%1$d</xliff:g> ajustes</string>
+    <string name="backup_restored">Se han restaurado <xliff:g id="count" example="64">%1$d</xliff:g> ajustes</string>
+    <string name="backup_restored_message">SystemUI se reiniciará para aplicar los cambios.</string>
+    <string name="backup_skipped">Se han omitido <xliff:g id="count" example="2">%1$d</xliff:g> ajustes que no existen en esta compilación.</string>
+    <string name="backup_done">Hecho</string>
+    <string name="backup_failed">No se pudo guardar la copia de seguridad</string>
+    <string name="backup_invalid">El archivo no es una copia de seguridad de Resurrected Remix</string>
+    <string name="backup_footer">El archivo solo incluye ajustes de RR: no contiene cuentas, contraseñas, redes Wi-Fi, aplicaciones ni mensajes. La restauración solo modifica los ajustes incluidos en la propia lista de RR, por lo que el archivo no puede cambiar nada más del teléfono. Tu foto de cabecera solo se incluye si su interruptor está activado, ya que aumenta el tamaño del archivo.</string>
     <string-array name="volume_style_entries">
-        <item>Android</item>
-        <item>Neón</item>
-        <item>Cristal</item>
-        <item>Píldora</item>
-        <item>RR clásico</item>
-        <item>Bento</item>
-        <item>Formas</item>
-        <item>Blueprint</item>
-        <item>Duo</item>
-        <item>Suave</item>
+        <item>Android</item><item>Neón</item><item>Cristal</item><item>Píldora</item><item>RR clásico</item><item>Bento</item><item>Formas</item><item>Plano técnico</item><item>Dúo</item><item>Suave</item>
     </string-array>
 </resources>
