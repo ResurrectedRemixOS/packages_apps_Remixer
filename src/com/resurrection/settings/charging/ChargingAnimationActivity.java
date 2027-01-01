@@ -163,6 +163,7 @@ public class ChargingAnimationActivity extends CollapsingToolbarBaseActivity {
         findViewById(R.id.charging_scroll).setNestedScrollingEnabled(false);
         setTitle(R.string.charging_animation_title);
         mUi = new ChargingUi(this);
+        mUi.tint(findViewById(android.R.id.content));
         mThemed = new ContextThemeWrapper(this,
                 com.google.android.material.R.style.Theme_Material3_DynamicColors_DayNight);
         for (Style style : STYLES) {
@@ -199,8 +200,6 @@ public class ChargingAnimationActivity extends CollapsingToolbarBaseActivity {
         mSpeed = mSpeeds.get(mSpeeds.size() - 1).speed;
 
         mTry = findViewById(R.id.charging_try);
-        mTry.setStrokeColor(ColorStateList.valueOf(mUi.accent));
-        mTry.setTextColor(mUi.accent);
         mTry.setOnClickListener(v -> tryOnLockScreen());
 
         mTabs = findViewById(R.id.charging_tabs);
@@ -239,6 +238,7 @@ public class ChargingAnimationActivity extends CollapsingToolbarBaseActivity {
         mSwitch.setShowText(false);
         mSwitch.setContentDescription(getString(R.string.charging_animation_switch));
         mSwitch.setChecked(!NONE.equals(mStyle));
+        mUi.tint(mSwitch);
         mSwitch.setOnCheckedChangeListener((button, checked) -> {
             if (checked == !NONE.equals(mStyle)) {
                 return;

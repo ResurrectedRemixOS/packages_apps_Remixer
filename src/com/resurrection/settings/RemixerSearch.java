@@ -1,6 +1,7 @@
 package com.resurrection.settings;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.XmlResourceParser;
 import android.os.Bundle;
 import android.provider.SearchIndexableResource;
@@ -16,6 +17,7 @@ import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.search.SearchIndexableRaw;
 import com.resurrection.settings.aod.AodSettings;
 import com.resurrection.settings.backup.BackupSettings;
+import com.resurrection.settings.backup.RRBackupApp;
 import com.resurrection.settings.chargereport.ChargeReportSettings;
 import com.resurrection.settings.depth.DepthSettings;
 import com.resurrection.settings.display.EyeComfortSettings;
@@ -25,6 +27,7 @@ import com.resurrection.settings.gestures.PieSettings;
 import com.resurrection.settings.glass.GlassClockFragment;
 import com.resurrection.settings.glass.LiquidGlassSettings;
 import com.resurrection.settings.island.IslandSettings;
+import com.resurrection.settings.lockwidgets.LockWidgetsSettings;
 import com.resurrection.settings.nightstand.NightstandSettings;
 import com.resurrection.settings.nowbar.NowBarSettings;
 import com.resurrection.settings.nowbar.NowBarShowSettings;
@@ -55,6 +58,8 @@ public class RemixerSearch {
     /** Result keys for entries that open a screen: the entry's key after this. */
     static final String OPEN_PREFIX = "remixer_open:";
     static final String ACTION_OPEN = "com.resurrection.settings.action.SEARCH_OPEN";
+    /** The hub card that opens RR Backup. */
+    static final String KEY_BACKUP = "remixer_backup";
 
     private static final class Page {
         final int xml;
@@ -78,7 +83,9 @@ public class RemixerSearch {
         if (QuickSwitchSettings.isAvailable()) {
             pages.add(new Page(R.xml.remixer_quick_switch, QuickSwitchSettings.class));
         }
-        pages.add(new Page(R.xml.remixer_backup, BackupSettings.class));
+        if (!RRBackupApp.available(context)) {
+            pages.add(new Page(R.xml.remixer_backup, BackupSettings.class));
+        }
         pages.add(new Page(R.xml.remixer_charge_report, ChargeReportSettings.class));
         pages.add(new Page(R.xml.remixer_depth, DepthSettings.class));
         pages.add(new Page(R.xml.remixer_dual_row, DualRowSettings.class));
@@ -88,6 +95,7 @@ public class RemixerSearch {
         pages.add(new Page(R.xml.remixer_glass_clock, GlassClockFragment.class));
         pages.add(new Page(R.xml.remixer_island, IslandSettings.class));
         pages.add(new Page(R.xml.remixer_liquid_glass, LiquidGlassSettings.class));
+        pages.add(new Page(R.xml.remixer_lock_widgets, LockWidgetsSettings.class));
         pages.add(new Page(R.xml.remixer_nightstand, NightstandSettings.class));
         pages.add(new Page(R.xml.remixer_now_bar, NowBarSettings.class));
         pages.add(new Page(R.xml.remixer_now_bar_show, NowBarShowSettings.class));
@@ -143,6 +151,20 @@ public class RemixerSearch {
                     raw.intentTargetClass = RemixerSearchTrampoline.class.getName();
                     raws.add(raw);
                 }
+            }
+            // The hub's Backup card opens RR Backup, which only official builds ship.
+            final Intent backup = RemixerSection.intentFor(context, KEY_BACKUP);
+            if (backup != null) {
+                final SearchIndexableRaw raw = new SearchIndexableRaw(context);
+                raw.key = OPEN_PREFIX + KEY_BACKUP;
+                raw.title = context.getString(R.string.remixer_backup);
+                raw.summaryOn = context.getString(R.string.remixer_backup_summary);
+                raw.keywords = context.getString(R.string.remixer_backup_keywords);
+                raw.screenTitle = context.getString(R.string.remixer_app_name);
+                raw.intentAction = ACTION_OPEN;
+                raw.intentTargetPackage = context.getPackageName();
+                raw.intentTargetClass = RemixerSearchTrampoline.class.getName();
+                raws.add(raw);
             }
             return raws;
         }

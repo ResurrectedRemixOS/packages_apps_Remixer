@@ -21,7 +21,10 @@ import android.view.animation.LinearInterpolator;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.graphics.PathParser;
 
+import com.android.internal.policy.RrAnimationStyle;
 import com.android.settings.R;
+
+import com.resurrection.settings.transitions.TransitionsFx;
 
 import java.util.Locale;
 
@@ -35,9 +38,16 @@ public class HubPreviewView extends View {
     public static final int NAVIGATION = 5;
     public static final int MISC = 6;
     public static final int GAMING = 7;
+    public static final int BACKUP = 8;
+    public static final int TRANSITIONS = 9;
 
     /** Pulse bar heights in dp, left to right. */
     private static final long FRAME_MS = 16;
+    private static final int EFFECTS = RrAnimationStyle.TIME_ECHO - RrAnimationStyle.PIXEL_DISSOLVE + 1;
+    private static final float HOLD_MS = 700;
+    private static final float EFFECT_MS = 900;
+    private static final float GAP_MS = 260;
+    private static final float LOOP_MS = HOLD_MS + EFFECT_MS + GAP_MS + EFFECT_MS;
     private static final float[] BARS = {14, 26, 38, 22, 44, 30, 18, 34, 42, 24, 12, 28, 16};
     /** The RR mark in a 100 x 73.1 box. */
     private static final String MARK = "M60.2 0 98.3 0 99.9 2.3 97.8 7.4 94.9 12.4 92 15.2 88.8 16.5 "
@@ -49,6 +59,7 @@ public class HubPreviewView extends View {
     private static final String WIFI = "M3 9.5a13 13 0 0 1 18 0 M6.5 13a8 8 0 0 1 11 0 "
             + "M10 16.5a3 3 0 0 1 4 0";
     private static final String SHIELD = "M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z M9 12l2 2 4-4";
+    private static final String CHECK = "M5 12.5l5 5 9.5-10";
     private static final String FINGERPRINT = "M7 10a5 5 0 0 1 10 0v2 M9.5 10.5a2.5 2.5 0 0 1 5 0V14"
             + "a6 6 0 0 1-1.2 3.6 M12 10.5v4a7 7 0 0 1-2 4.8 M5 14v-3";
 
@@ -70,6 +81,9 @@ public class HubPreviewView extends View {
     private ValueAnimator mAnimator;
     private long mLastFrame;
     private boolean mBackdrop = true;
+    private TransitionsFx mFx;
+    private TransitionsFx.Page mWide;
+    private int mRest = -1;
 
     public HubPreviewView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -109,9 +123,14 @@ public class HubPreviewView extends View {
         BatteryManager battery = getContext().getSystemService(BatteryManager.class);
         mBattery = battery != null
                 ? battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) : -1;
-        if ((mKind == NOTIFICATIONS || mKind == NAVIGATION) && ValueAnimator.areAnimatorsEnabled()) {
+        if (mKind == TRANSITIONS) {
+            mFx = new TransitionsFx(getContext());
+            mFx.acquire(this::invalidate);
+        }
+        if ((mKind == NOTIFICATIONS || mKind == NAVIGATION || mKind == TRANSITIONS)
+                && ValueAnimator.areAnimatorsEnabled()) {
             mAnimator = ValueAnimator.ofFloat(0, 1);
-            mAnimator.setDuration(2400);
+            mAnimator.setDuration(mKind == TRANSITIONS ? (long) (EFFECTS * LOOP_MS) : 2400);
             mAnimator.setRepeatCount(ValueAnimator.INFINITE);
             mAnimator.setInterpolator(new LinearInterpolator());
             mAnimator.addUpdateListener(a -> {
@@ -119,6 +138,7 @@ public class HubPreviewView extends View {
                 if (now - mLastFrame < FRAME_MS) return;
                 mLastFrame = now;
                 mPhase = (float) a.getAnimatedValue();
+                if (mKind == TRANSITIONS && mRest >= 0 && mRest == rest()) return;
                 invalidate();
             });
             mAnimator.start();
@@ -142,6 +162,11 @@ public class HubPreviewView extends View {
         if (mAnimator != null) {
             mAnimator.cancel();
             mAnimator = null;
+        }
+        if (mFx != null) {
+            mFx.release();
+            mFx = null;
+            mWide = null;
         }
         super.onDetachedFromWindow();
     }
@@ -181,10 +206,61 @@ public class HubPreviewView extends View {
             case GAMING:
                 drawGaming(canvas, w, h);
                 break;
+            case BACKUP:
+                drawBackup(canvas, w, h);
+                break;
+            case TRANSITIONS:
+                drawTransitions(canvas, w, h);
+                break;
             default:
                 drawMisc(canvas, w, h);
                 break;
         }
+    }
+
+    private int rest() {
+        float turn = mPhase * EFFECTS;
+        int loop = (int) turn;
+        float t = (turn - loop) * LOOP_MS;
+        if (t < HOLD_MS) {
+            return loop * 2;
+        }
+        t -= HOLD_MS + EFFECT_MS;
+        return t >= 0 && t < GAP_MS ? loop * 2 + 1 : -1;
+    }
+
+    private void drawTransitions(Canvas canvas, float w, float h) {
+        float radius = dp(18);
+        if (mFx == null || w < 1 || h < 1) {
+            return;
+        }
+        if (mWide == null || mWide.bitmap().getWidth() != getWidth()
+                || mWide.bitmap().getHeight() != getHeight()) {
+            mWide = mFx.wide(getWidth(), getHeight(), radius);
+        }
+        mPath.rewind();
+        mPath.addRoundRect(0, 0, w, h, radius, radius, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(mPath);
+        if (mAnimator == null) {
+            mFx.draw(canvas, RrAnimationStyle.PIXEL_DISSOLVE, mWide, 0, 0, false, 0.45f,
+                    TransitionsFx.WINDOWS);
+        } else {
+            mRest = rest();
+            float turn = mPhase * EFFECTS;
+            int loop = Math.min(EFFECTS - 1, (int) turn);
+            int style = RrAnimationStyle.PIXEL_DISSOLVE + loop;
+            float t = (turn - loop) * LOOP_MS;
+            if (t < HOLD_MS) {
+                canvas.drawBitmap(mWide.bitmap(), 0, 0, null);
+            } else if ((t -= HOLD_MS) < EFFECT_MS) {
+                mFx.draw(canvas, style, mWide, 0, 0, false, t / EFFECT_MS, TransitionsFx.WINDOWS);
+            } else if ((t -= EFFECT_MS) >= GAP_MS) {
+                mFx.draw(canvas, style, mWide, 0, 0, true, (t - GAP_MS) / EFFECT_MS,
+                        TransitionsFx.WINDOWS);
+            }
+        }
+        canvas.restore();
     }
 
     private void drawStatusBar(Canvas canvas, float w, float h) {
@@ -371,10 +447,34 @@ public class HubPreviewView extends View {
                 top + dp(35), 0x1AFFFFFF, 2);
     }
 
-    /** Draws a pill with optional leading mark (1 shield, 2 dot); returns its right edge. */
+    /** A finished snapshot ring with its app count and size. */
+    private void drawBackup(Canvas canvas, float w, float h) {
+        float cx = dp(32);
+        float cy = h / 2;
+        float r = dp(18);
+        mLine.setStrokeWidth(dp(5));
+        mLine.setColor(0x29FFFFFF);
+        canvas.drawCircle(cx, cy, r, mLine);
+        mLine.setColor(mHi);
+        mRect.set(cx - r, cy - r, cx + r, cy + r);
+        canvas.drawArc(mRect, -90, 360 * 0.76f, false, mLine);
+        icon(canvas, CHECK, cx - dp(12), cy - dp(12), dp(24), 24, 2.4f, Color.WHITE);
+        float top = h / 2 - dp(22.5f);
+        pill(canvas, getContext().getString(R.string.remixer_preview_backup_apps), dp(62),
+                top + dp(10), mSoft, 0, 9.5f);
+        pill(canvas, getContext().getString(R.string.remixer_preview_backup_size), dp(62),
+                top + dp(35), 0x1AFFFFFF, 0, 9.5f);
+    }
+
     private float pill(Canvas canvas, String label, float x, float cy, int color, int lead) {
+        return pill(canvas, label, x, cy, color, lead, lead == 0 ? 10 : 9.5f);
+    }
+
+    /** Draws a pill with optional leading mark (1 shield, 2 dot); returns its right edge. */
+    private float pill(Canvas canvas, String label, float x, float cy, int color, int lead,
+            float sizeDp) {
         mText.setTypeface(Typeface.DEFAULT_BOLD);
-        mText.setTextSize(dp(lead == 0 ? 10 : 9.5f));
+        mText.setTextSize(dp(sizeDp));
         float leadW = lead == 0 ? 0 : dp(lead == 1 ? 11 : 7) + dp(6);
         float width = dp(16) + leadW + mText.measureText(label);
         mRect.set(x, cy - dp(10), x + width, cy + dp(10));
@@ -386,8 +486,8 @@ public class HubPreviewView extends View {
             mFill.setColor(mHi);
             canvas.drawCircle(tx + dp(3.5f), cy, dp(3.5f), mFill);
         }
-        text(canvas, label, tx + leadW, cy, lead == 0 ? 10 : 9.5f, Typeface.DEFAULT_BOLD,
-                Color.WHITE, Paint.Align.LEFT);
+        text(canvas, label, tx + leadW, cy, sizeDp, Typeface.DEFAULT_BOLD, Color.WHITE,
+                Paint.Align.LEFT);
         return x + width;
     }
 

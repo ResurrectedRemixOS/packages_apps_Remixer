@@ -84,6 +84,7 @@ public class VolumePanelActivity extends CollapsingToolbarBaseActivity {
         findViewById(R.id.volume_scroll).setNestedScrollingEnabled(false);
         setTitle(R.string.volume_page_title);
         mUi = new ChargingUi(this);
+        mUi.tint(findViewById(android.R.id.content));
         mNames = getResources().getStringArray(R.array.volume_style_entries);
         mDescriptions = getResources().getStringArray(R.array.volume_style_descriptions);
         String[] values = getResources().getStringArray(R.array.volume_timeout_values);
@@ -122,8 +123,6 @@ public class VolumePanelActivity extends CollapsingToolbarBaseActivity {
         mName = findViewById(R.id.volume_name);
         mDescription = findViewById(R.id.volume_description);
         MaterialButton tryIt = findViewById(R.id.volume_try);
-        tryIt.setStrokeColor(ColorStateList.valueOf(mUi.accent));
-        tryIt.setTextColor(mUi.accent);
         tryIt.setOnClickListener(v -> tryIt());
 
         RecyclerView grid = findViewById(R.id.volume_grid);

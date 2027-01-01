@@ -46,6 +46,8 @@ import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.materialswitch.MaterialSwitch;
 
+import com.resurrection.settings.charging.ChargingUi;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -83,8 +85,7 @@ public class IconStyleActivity extends CollapsingToolbarBaseActivity {
     private boolean mLinked;
     private boolean mNoInternet;
     private int mLevel = 4;
-    private int mGlow;
-    private int mAccent;
+    private ChargingUi mUi;
     private float mDensity;
     private IconDeckView mSignalPlatter;
     private IconDeckView mWifiPlatter;
@@ -176,17 +177,13 @@ public class IconStyleActivity extends CollapsingToolbarBaseActivity {
         mLinked = Settings.System.getIntForUser(getContentResolver(), MATCH_SETTING, 1,
                 UserHandle.USER_CURRENT) != 0;
 
-        float[] hsl = new float[3];
-        ColorUtils.colorToHSL(getColor(android.R.color.system_accent1_500), hsl);
-        float sat = hsl[1] < 0.12f ? 0 : 1;
-        mGlow = RemixerHubView.hsl(hsl[0], 0.75f * sat, 0.38f);
-        mAccent = RemixerHubView.hsl(hsl[0], 0.95f * sat, 0.74f);
+        mUi = new ChargingUi(this);
+        mUi.tint(findViewById(android.R.id.content));
         GradientDrawable stageBg = new GradientDrawable();
         stageBg.setGradientType(GradientDrawable.RADIAL_GRADIENT);
         stageBg.setGradientCenter(0.5f, 1.1f);
         stageBg.setGradientRadius(300 * mDensity);
-        stageBg.setColors(new int[] {mGlow, RemixerHubView.hsl(hsl[0], 0.4f * sat, 0.09f)},
-                new float[] {0f, 0.7f});
+        stageBg.setColors(new int[] {mUi.glow, mUi.deep}, new float[] {0f, 0.7f});
         stageBg.setCornerRadius(26 * mDensity);
         View stage = findViewById(R.id.icon_style_stage);
         stage.setBackground(stageBg);
@@ -195,9 +192,9 @@ public class IconStyleActivity extends CollapsingToolbarBaseActivity {
 
         mSignalPlatter = findViewById(R.id.icon_style_platter_signal);
         mWifiPlatter = findViewById(R.id.icon_style_platter_wifi);
-        int disc = ColorUtils.setAlphaComponent(mGlow, 0x8C);
-        mSignalPlatter.setColors(mAccent, disc);
-        mWifiPlatter.setColors(mAccent, disc);
+        int disc = ColorUtils.setAlphaComponent(mUi.glow, 0x8C);
+        mSignalPlatter.setColors(mUi.accent, disc);
+        mWifiPlatter.setColors(mUi.accent, disc);
         mSignalPlatter.setOnClickListener(v -> focus(false));
         mWifiPlatter.setOnClickListener(v -> focus(true));
         mSignalName = findViewById(R.id.icon_style_name_signal);
@@ -436,8 +433,8 @@ public class IconStyleActivity extends CollapsingToolbarBaseActivity {
         mMode.setText(mLinked ? R.string.remixer_icon_style_matched
                 : R.string.remixer_icon_style_mixed);
         mLink.setImageResource(mLinked ? R.drawable.remixer_ic_link : R.drawable.remixer_ic_link_off);
-        mLink.setImageTintList(ColorStateList.valueOf(Color.WHITE));
-        mLink.setBackground(mLinked ? shape(mGlow, mAccent, 20) : shape(0x59000000, 0x40FFFFFF, 20));
+        mLink.setImageTintList(ColorStateList.valueOf(mLinked ? mUi.onAccent : Color.WHITE));
+        mLink.setBackground(mLinked ? shape(mUi.accent, 0, 20) : shape(0x59000000, 0x40FFFFFF, 20));
         mLink.setContentDescription(getString(mLinked ? R.string.remixer_icon_style_unlink
                 : R.string.remixer_icon_style_link));
         mLevelText.setText(getString(R.string.remixer_icon_style_level, mLevel));
@@ -445,7 +442,7 @@ public class IconStyleActivity extends CollapsingToolbarBaseActivity {
                 com.google.android.material.R.attr.colorOutline);
         int container = MaterialColors.getColor(mNoInternetToggle,
                 com.google.android.material.R.attr.colorSecondaryContainer);
-        mNoInternetToggle.setBackground(mNoInternet ? shape(container, mAccent, 18)
+        mNoInternetToggle.setBackground(mNoInternet ? shape(container, mUi.accent, 18)
                 : shape(Color.TRANSPARENT, outline, 18));
         mNoInternetToggle.setSelected(mNoInternet);
         mAdapter.notifyDataSetChanged();
@@ -546,8 +543,7 @@ public class IconStyleActivity extends CollapsingToolbarBaseActivity {
             holder.icon.setImageTintList(ColorStateList.valueOf(MaterialColors.getColor(card,
                     com.google.android.material.R.attr.colorOnSurface)));
             holder.name.setText(label(pkg));
-            int primary = MaterialColors.getColor(card, androidx.appcompat.R.attr.colorPrimary);
-            card.setStrokeColor(selected ? primary : Color.TRANSPARENT);
+            card.setStrokeColor(selected ? mUi.accent : Color.TRANSPARENT);
             card.setCardBackgroundColor(ColorStateList.valueOf(MaterialColors.getColor(card,
                     selected ? com.google.android.material.R.attr.colorSecondaryContainer
                             : com.google.android.material.R.attr.colorSurfaceContainerHigh)));

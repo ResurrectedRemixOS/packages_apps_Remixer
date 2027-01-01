@@ -27,7 +27,13 @@ import androidx.core.graphics.ColorUtils;
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
 import com.android.settingslib.utils.ThreadUtils;
+import com.resurrection.settings.backup.RRBackupApp;
 import com.resurrection.settings.gaming.GamingSettings;
+import com.resurrection.settings.transitions.TransitionsActivity;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Remixer hub body: a row of quick shortcuts, then every section as a card with a live preview.
@@ -53,9 +59,11 @@ public class RemixerHubView extends LinearLayout {
     private static final Section GAMING = new Section("gaming", R.string.remixer_gaming,
             R.string.remixer_gaming_summary, HubPreviewView.GAMING, GamingSettings.HUE_OFFSET,
             GamingSettings.class.getName());
+    /** Opens RR Backup; only official builds ship it. */
+    private static final Section BACKUP = new Section("backup", R.string.remixer_backup,
+            R.string.remixer_backup_summary, HubPreviewView.BACKUP, -128, RRBackupApp.intent());
     private static final Section MISC = new Section("misc", R.string.remixer_misc,
             R.string.remixer_misc_summary, HubPreviewView.MISC, 128);
-    private static final Section[] WIDE = {GAMING, MISC};
 
     private final boolean mNight;
     private final int mSurface;
@@ -149,10 +157,15 @@ public class RemixerHubView extends LinearLayout {
         sky.setCornerRadius(dp(18));
         art(header).setBackground(sky);
 
+        List<Section> cards = new ArrayList<>(Arrays.asList(SECTIONS));
+        cards.add(new Section("transitions", R.string.transitions_title,
+                R.string.transitions_summary, HubPreviewView.TRANSITIONS, 8,
+                new Intent(context, TransitionsActivity.class)));
+        cards.add(GAMING);
         LinearLayout grid = findViewById(R.id.remixer_grid);
         LayoutInflater inflater = LayoutInflater.from(context);
         LinearLayout row = null;
-        for (int i = 0; i < SECTIONS.length; i++) {
+        for (int i = 0; i < cards.size(); i++) {
             if (i % 2 == 0) {
                 row = new LinearLayout(context);
                 LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -168,10 +181,12 @@ public class RemixerHubView extends LinearLayout {
             if (i % 2 == 1) {
                 lp.setMarginStart(dp(10));
             }
-            bindCard(card, SECTIONS[i], accent);
+            bindCard(card, cards.get(i), accent);
             row.addView(card, lp);
         }
-        for (Section section : WIDE) {
+        Section[] wideCards = RRBackupApp.available(context)
+                ? new Section[] {BACKUP, MISC} : new Section[] {MISC};
+        for (Section section : wideCards) {
             View wide = inflater.inflate(R.layout.remixer_hub_wide, grid, false);
             LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -232,6 +247,10 @@ public class RemixerHubView extends LinearLayout {
                 section == GAMING ? GamingSettings.summary(context) : section.summary);
         card.setContentDescription(context.getString(section.title));
         card.setOnClickListener(v -> {
+            if (section.intent != null) {
+                start(new Intent(section.intent));
+                return;
+            }
             Bundle args = new Bundle();
             args.putString("section", section.key);
             new SubSettingLauncher(context)
@@ -277,18 +296,30 @@ public class RemixerHubView extends LinearLayout {
         final int kind;
         final float hueOffset;
         final String fragment;
+        /** Set for a card that opens an activity instead of a Remixer section. */
+        final Intent intent;
 
         Section(String key, int title, int summary, int kind, float hueOffset) {
             this(key, title, summary, kind, hueOffset, RemixerSection.class.getName());
         }
 
         Section(String key, int title, int summary, int kind, float hueOffset, String fragment) {
+            this(key, title, summary, kind, hueOffset, fragment, null);
+        }
+
+        Section(String key, int title, int summary, int kind, float hueOffset, Intent intent) {
+            this(key, title, summary, kind, hueOffset, null, intent);
+        }
+
+        private Section(String key, int title, int summary, int kind, float hueOffset,
+                String fragment, Intent intent) {
             this.key = key;
             this.title = title;
             this.summary = summary;
             this.kind = kind;
             this.hueOffset = hueOffset;
             this.fragment = fragment;
+            this.intent = intent;
         }
     }
 }

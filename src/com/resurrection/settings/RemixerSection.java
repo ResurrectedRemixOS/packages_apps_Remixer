@@ -23,9 +23,11 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.display.CustomizableLockScreenUtils;
+import com.android.settings.gestures.PowerMenuSettingsUtils;
 import com.android.settingslib.utils.ThreadUtils;
 import com.android.settingslib.widget.LayoutPreference;
 import com.resurrection.settings.aod.AodSettings;
+import com.resurrection.settings.backup.RRBackupApp;
 import com.resurrection.settings.charging.ChargingAnimationActivity;
 import com.resurrection.settings.charging.ChargingEffectsActivity;
 import com.resurrection.settings.haptics.HapticRemixActivity;
@@ -187,8 +189,12 @@ public class RemixerSection extends SettingsPreferenceFragment {
         addUnless(keys, "remixer_aod", AodSettings.isAvailable(context));
         addUnless(keys, "remixer_now_playing", NowPlayingActivity.isAvailable(context));
         addUnless(keys, "doze_tap_gesture_ambient", tapAmbientAvailable(context));
+        addUnless(keys, "power_button_hold",
+                PowerMenuSettingsUtils.isLongPressPowerSettingAvailable(context));
         addUnless(keys, "misc_flash_call", context.getPackageManager()
                 .hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH));
+        // RR Backup snapshots carry the customizations; the page stays for links into it.
+        addUnless(keys, "misc_backup", !RRBackupApp.available(context));
         return keys;
     }
 
@@ -216,6 +222,7 @@ public class RemixerSection extends SettingsPreferenceFragment {
         }
         bindTapAmbient();
         bindFlashOnCall();
+        bindPowerHold();
 
         bindVisibility("status_bar_clock_date_display", value -> !"0".equals(value),
                 "status_bar_clock_date_position", "status_bar_clock_date_style",
@@ -279,6 +286,16 @@ public class RemixerSection extends SettingsPreferenceFragment {
             apply.accept((String) value);
             return true;
         });
+    }
+
+    private void bindPowerHold() {
+        final ListPreference hold = findPreference("power_button_hold");
+        if (hold == null) {
+            return;
+        }
+        hold.setOnPreferenceChangeListener((preference, value) -> "assistant".equals(value)
+                ? PowerMenuSettingsUtils.setLongPressPowerForAssistant(getContext())
+                : PowerMenuSettingsUtils.setLongPressPowerForPowerMenu(getContext()));
     }
 
     private void remove(String key) {
@@ -351,6 +368,10 @@ public class RemixerSection extends SettingsPreferenceFragment {
         if (quickLaunch != null) {
             quickLaunch.setSummary(QuickLaunchActivity.summary(getContext()));
         }
+        final Preference sensitiveTiles = findPreference(SensitiveTiles.KEY);
+        if (sensitiveTiles != null) {
+            SensitiveTiles.bind(sensitiveTiles);
+        }
         final Preference shortcuts = findPreference("remixer_lockscreen_shortcuts");
         if (shortcuts != null) {
             final Context context = getContext();
@@ -381,6 +402,11 @@ public class RemixerSection extends SettingsPreferenceFragment {
             iconColors.setSummary(com.resurrection.settings.iconcolor.IconColors
                     .summary(getContext()));
         }
+        final Preference callIcons = findPreference("remixer_call_icons");
+        if (callIcons != null) {
+            callIcons.setSummary(com.resurrection.settings.callicon.CallIcons
+                    .summary(getContext()));
+        }
         final Preference signalIcon = findPreference("remixer_signal_icon");
         if (signalIcon != null) {
             signalIcon.setSummary(IconStyleActivity.currentName(getContext(),
@@ -393,6 +419,11 @@ public class RemixerSection extends SettingsPreferenceFragment {
         final Preference volumePage = findPreference("volume_page");
         if (volumePage != null) {
             volumePage.setSummary(VolumePanelActivity.currentName(getContext()));
+        }
+        final ListPreference powerHold = findPreference("power_button_hold");
+        if (powerHold != null) {
+            powerHold.setValue(PowerMenuSettingsUtils.isLongPressPowerForAssistantEnabled(
+                    getContext()) ? "assistant" : "menu");
         }
         final Preference eyeComfort = findPreference("eye_comfort_page");
         if (eyeComfort != null) {
@@ -524,6 +555,8 @@ public class RemixerSection extends SettingsPreferenceFragment {
         switch (key) {
             case "remixer_fonts":
                 return new Intent(context, FontActivity.class);
+            case RemixerSearch.KEY_BACKUP:
+                return RRBackupApp.available(context) ? RRBackupApp.intent() : null;
             case "remixer_haptics":
                 return new Intent(context, HapticRemixActivity.class);
             case "remixer_wallpapers":
@@ -555,6 +588,9 @@ public class RemixerSection extends SettingsPreferenceFragment {
             case "remixer_icon_colors":
                 return new Intent(context,
                         com.resurrection.settings.iconcolor.IconColorsActivity.class);
+            case "remixer_call_icons":
+                return new Intent(context,
+                        com.resurrection.settings.callicon.CallIconsActivity.class);
             case "remixer_signal_icon":
                 return IconStyleActivity.intent(context, IconStyleActivity.KIND_SIGNAL);
             case "remixer_wifi_icon":

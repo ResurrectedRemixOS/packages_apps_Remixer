@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <size android:width="40dp" android:height="40dp" />
+            <corners android:radius="14dp" />
+            <solid android:color="@color/remixer_misc_socket" />
+            <stroke android:width="1dp" android:color="@color/remixer_misc_ring" />
+        </shape>
+    </item>
+    <item android:width="21dp" android:height="21dp" android:gravity="center">
+        <vector android:width="21dp" android:height="21dp"
+            android:viewportWidth="24" android:viewportHeight="24">
+            <path
+                android:pathData="M13,3.5H6.5a2,2 0,0 0,-2 2v13a2,2 0,0 0,2 2H13a2,2 0,0 0,2 -2v-13a2,2 0,0 0,-2 -2z M15,8v5 M18,8.2a3.4,3.4 0,0 1,0 4.6 M20.3,6a6.6,6.6 0,0 1,0 9"
+                android:fillColor="@android:color/transparent"
+                android:strokeColor="@color/remixer_misc_glyph"
+                android:strokeWidth="1.8"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round" />
+        </vector>
+    </item>
+</layer-list>

@@ -66,6 +66,7 @@ class WorkbenchActivity : CollapsingToolbarBaseActivity() {
         setTitle(R.string.workbench_settings_title)
         findViewById<View>(R.id.workbench_scroll).isNestedScrollingEnabled = false
         ui = ChargingUi(this)
+        ui.tint(findViewById(android.R.id.content))
 
         val stageFrame = findViewById<View>(R.id.workbench_stage)
         stageFrame.background = ui.stage()
@@ -76,7 +77,7 @@ class WorkbenchActivity : CollapsingToolbarBaseActivity() {
                 com.google.android.material.R.attr.colorSurfaceContainerHigh,
             )
         stage = findViewById(R.id.workbench_preview)
-        stage.setAccent(ui.accent)
+        stage.setAccent(ui.accent, ui.onAccent)
         stageName = findViewById(R.id.workbench_stage_name)
         stageTag = findViewById(R.id.workbench_stage_tag)
         options = findViewById(R.id.workbench_options)
@@ -107,8 +108,8 @@ class WorkbenchActivity : CollapsingToolbarBaseActivity() {
         }
         layoutLeft.accessibilityDelegate = choiceDelegate(layoutLeft)
         layoutTop.accessibilityDelegate = choiceDelegate(layoutTop)
-        layoutLeftPreview.setAccent(ui.accent)
-        layoutTopPreview.setAccent(ui.accent)
+        layoutLeftPreview.setAccent(ui.accent, ui.onAccent)
+        layoutTopPreview.setAccent(ui.accent, ui.onAccent)
 
         chips(
             R.string.workbench_windows_flat to WINDOWS_FLAT,

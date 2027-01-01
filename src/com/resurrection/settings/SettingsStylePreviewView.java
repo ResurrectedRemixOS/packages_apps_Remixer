@@ -130,7 +130,7 @@ public class SettingsStylePreviewView extends View {
             ring(canvas, 32f + i * 26f, 107f, 5.5f, 1.6f, turn(mAccentHigh, 0), i == 0 ? 1f : 0.45f);
         }
         pill(canvas, 12f, 124f, W - 12f, 142f, 9f, ColorUtils.blendARGB(mAccentDeeper, mAccentDeep, 0.35f));
-        pill(canvas, W - 46f, 128f, W - 18f, 138f, 5f, Color.WHITE);
+        pill(canvas, W - 46f, 128f, W - 18f, 138f, 5f, mNight ? Color.WHITE : mAccentHigh);
         bar(canvas, 24f, 130f, 70f, 136f, alpha(mInk, 0xCC));
         float tw = (W - 24f - 8f) / 2f;
         float th = 44f;

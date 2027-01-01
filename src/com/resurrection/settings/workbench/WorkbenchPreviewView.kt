@@ -94,9 +94,11 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
     private var side = WorkbenchSide.LEFT
     private var windows = WINDOWS_TILTED
     private var accent = Color.WHITE
+    private var onAccent = Color.BLACK
 
-    fun setAccent(color: Int) {
+    fun setAccent(color: Int, onColor: Int) {
         accent = color
+        onAccent = onColor
         invalidate()
     }
 
@@ -371,7 +373,7 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
         val bottom = min(shown[5], shown[7]) - 8f
         fill.color = accent
         canvas.drawCircle(left + 11f, bottom - 11f, 11f, fill)
-        ink.color = 0xFF26080D.toInt()
+        ink.color = onAccent
         ink.strokeWidth = 2.5f
         ink.strokeCap = Paint.Cap.ROUND
         val cx = left + 11f

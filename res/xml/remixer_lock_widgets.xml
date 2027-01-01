@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/lockscreen_widgets_title">
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="lockscreen_widgets_enabled"
+        android:title="@string/lockscreen_widgets_title"
+        android:summary="@string/lockscreen_widgets_summary"
+        android:layout="@layout/remixer_lock_widgets_master"
+        android:selectable="false"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="lockscreen_widgets_boards"
+        android:title="@string/lockscreen_widgets_boards_title"
+        android:summary="@string/lockscreen_widgets_boards_summary"
+        android:layout="@layout/remixer_lock_widgets_section"
+        android:selectable="false"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false"
+        app:keywords="@string/lockscreen_widgets_boards_keywords" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="lockscreen_widgets_board"
+        android:title="@string/lockscreen_widgets_board_title"
+        android:summary="@string/lockscreen_widgets_board_summary"
+        android:layout="@layout/remixer_lock_widgets_section"
+        android:selectable="false"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false"
+        app:keywords="@string/lockscreen_widgets_board_keywords" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="lockscreen_widgets_deck"
+        android:title="@string/lockscreen_widgets_deck_title"
+        android:summary="@string/lockscreen_widgets_deck_summary"
+        android:layout="@layout/remixer_lock_widgets_section"
+        android:selectable="false"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false"
+        app:keywords="@string/lockscreen_widgets_deck_keywords" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="lockscreen_widgets_shape"
+        android:title="@string/lockscreen_widgets_shape_title"
+        android:summary="@string/lockscreen_widgets_shape_summary"
+        android:layout="@layout/remixer_lock_widgets_section"
+        android:selectable="false"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false"
+        app:keywords="@string/lockscreen_widgets_shape_keywords" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="lockscreen_widgets_position"
+        android:title="@string/lockscreen_widgets_position_title"
+        android:summary="@string/lockscreen_widgets_position_summary"
+        android:layout="@layout/remixer_lock_widgets_section"
+        android:selectable="false"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="lockscreen_widgets_look"
+        android:title="@string/lockscreen_widgets_look_title"
+        android:summary="@string/lockscreen_widgets_look_summary"
+        android:layout="@layout/remixer_lock_widgets_section"
+        android:selectable="false"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false"
+        app:keywords="@string/lockscreen_widgets_look_keywords" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="lockscreen_widgets_behaviour"
+        android:title="@string/lockscreen_widgets_behaviour_title"
+        android:summary="@string/lockscreen_widgets_behaviour_summary"
+        android:layout="@layout/remixer_lock_widgets_section"
+        android:selectable="false"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false"
+        app:keywords="@string/lockscreen_widgets_behaviour_keywords" />
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="lockscreen_widgets_footer"
+        android:layout="@layout/remixer_lock_widgets_footer"
+        android:selectable="false"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false" />
+</PreferenceScreen>

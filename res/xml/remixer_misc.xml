@@ -39,7 +39,17 @@
 
     <PreferenceCategory
         android:key="misc_power_menu"
-        android:title="@string/misc_category_power_menu">
+        android:title="@string/misc_category_power_button">
+
+        <ListPreference
+            android:key="power_button_hold"
+            android:icon="@drawable/ic_misc_power_hold"
+            android:title="@string/power_menu_setting_name"
+            android:entries="@array/power_button_hold_entries"
+            android:entryValues="@array/power_button_hold_values"
+            android:persistent="false"
+            android:summary="%s"
+            app:keywords="@string/power_button_hold_keywords" />
 
         <Preference
             android:key="remixer_power_menu"

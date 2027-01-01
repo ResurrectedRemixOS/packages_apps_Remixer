@@ -178,7 +178,7 @@
                     android:layout_marginTop="22dp"
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/back_arrow_long"
-                    android:textColor="?attr/colorPrimary"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="14sp" />
                 <TextView
                     android:layout_width="match_parent"

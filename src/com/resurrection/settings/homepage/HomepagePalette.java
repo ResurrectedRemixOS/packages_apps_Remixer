@@ -42,12 +42,6 @@ final class HomepagePalette {
     final int offStroke;
     final int offInk;
 
-    final int barBottom = 0xFF0C0C0C;
-    final int barText = Color.WHITE;
-    final int barSubtext;
-    final int pill = Color.WHITE;
-    final int pillInk = 0xFF141012;
-
     private final Context mContext;
 
     HomepagePalette(Context context) {
@@ -55,7 +49,6 @@ final class HomepagePalette {
         night = (context.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         hues = HomepageStyle.tileHues(context);
-        barSubtext = color(android.R.color.system_neutral2_200);
         if (night) {
             text = color(android.R.color.system_neutral1_50);
             subtext = color(android.R.color.system_neutral2_200);
@@ -162,18 +155,38 @@ final class HomepagePalette {
         }
     }
 
-    /** The Remixer and device bars: dark in both modes. */
+    /** The Remixer and device bars. */
     final class Bar {
         final int top;
+        final int bottom;
         final int edge;
         final int mark;
         final int glow;
+        final int ink;
+        final int pill;
+        final int pillInk;
 
         private Bar(int offset) {
-            top = accent(android.R.color.system_accent1_900, offset);
-            mark = accent(android.R.color.system_accent1_400, offset);
-            edge = alpha(mark, 0x40);
-            glow = alpha(mark, 0x8C);
+            if (night) {
+                top = accent(android.R.color.system_accent1_900, offset);
+                bottom = 0xFF0C0C0C;
+                mark = accent(android.R.color.system_accent1_400, offset);
+                edge = alpha(mark, 0x40);
+                glow = alpha(mark, 0x8C);
+                ink = Color.WHITE;
+                pill = Color.WHITE;
+                pillInk = 0xFF141012;
+            } else {
+                top = accent(android.R.color.system_accent1_100, offset);
+                bottom = ColorUtils.blendARGB(
+                        accent(android.R.color.system_accent1_50, offset), Color.WHITE, 0.5f);
+                mark = accent(android.R.color.system_accent1_600, offset);
+                edge = alpha(mark, 0x29);
+                glow = alpha(mark, 0x33);
+                ink = text;
+                pill = mark;
+                pillInk = Color.WHITE;
+            }
         }
     }
 }

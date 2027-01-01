@@ -114,6 +114,7 @@ class ScreenOffActivity : CollapsingToolbarBaseActivity(), Choreographer.FrameCa
         findViewById<View>(R.id.screen_off_scroll).isNestedScrollingEnabled = false
         setTitle(R.string.screen_off_title)
         ui = ChargingUi(this)
+        ui.tint(findViewById(android.R.id.content))
         gl = ScreenOffGl(this)
         read()
 
@@ -135,8 +136,8 @@ class ScreenOffActivity : CollapsingToolbarBaseActivity(), Choreographer.FrameCa
         phone()
         speeds()
         tryIt = findViewById(R.id.screen_off_try)
-        tryIt.strokeColor = ColorStateList.valueOf(ui.accent)
-        tryIt.setTextColor(ui.accent)
+        tryIt.strokeColor = ColorStateList.valueOf(0x4DFFFFFF)
+        tryIt.setTextColor(Color.WHITE)
         tryIt.setOnClickListener { tryFull() }
 
         rrDeck = findViewById(R.id.screen_off_deck_rr)

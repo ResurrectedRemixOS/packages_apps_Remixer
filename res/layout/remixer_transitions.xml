@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="true"
+    android:orientation="vertical"
+    android:theme="@style/Theme.Material3.DynamicColors.DayNight">
+    <LinearLayout
+        android:id="@+id/transitions_stage"
+        android:layout_width="match_parent"
+        android:layout_height="372dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="10dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+        <FrameLayout
+            android:id="@+id/transitions_phone"
+            android:layout_width="162dp"
+            android:layout_height="344dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/transitions_phone"
+            android:padding="3.5dp">
+            <com.resurrection.settings.transitions.TransitionsStageView
+                android:id="@+id/transitions_preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/transitions_screen"
+                android:clipToOutline="true" />
+            <TextView
+                android:id="@+id/transitions_paused"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_gravity="bottom|start"
+                android:layout_marginStart="8.5dp"
+                android:layout_marginBottom="10.5dp"
+                android:background="@drawable/transitions_badge"
+                android:drawableStart="@drawable/transitions_ic_pause"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:paddingStart="6dp"
+                android:paddingEnd="11dp"
+                android:singleLine="true"
+                android:text="@string/transitions_paused"
+                android:textColor="#FFFFFFFF"
+                android:textFontWeight="600"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </FrameLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <LinearLayout
+                android:id="@+id/transitions_sides"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <include
+                    android:id="@+id/transitions_appear"
+                    layout="@layout/remixer_transitions_direction" />
+                <include
+                    android:id="@+id/transitions_disappear"
+                    layout="@layout/remixer_transitions_direction" />
+                <TextView
+                    style="@style/TransitionsStageLabel"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginTop="3dp"
+                    android:importantForAccessibility="no"
+                    android:text="@string/transitions_speed" />
+                <TextView
+                    android:id="@+id/transitions_stage_speed"
+                    style="@style/TransitionsStageValue"
+                    android:layout_marginStart="14dp"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/transitions_playback"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal">
+                <ImageView
+                    android:id="@+id/transitions_replay"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:clickable="true"
+                    android:contentDescription="@string/transitions_replay"
+                    android:focusable="true"
+                    android:padding="11.5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/transitions_ic_replay"
+                    android:tint="#EAE4E3" />
+                <TextView
+                    android:id="@+id/transitions_slow"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:autoSizeMaxTextSize="14sp"
+                    android:autoSizeMinTextSize="9sp"
+                    android:autoSizeStepGranularity="0.5sp"
+                    android:autoSizeTextType="uniform"
+                    android:clickable="true"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingHorizontal="8dp"
+                    android:text="@string/transitions_slow"
+                    android:textFontWeight="650" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/transitions_remix"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:clickable="true"
+                android:contentDescription="@string/remixer_remix"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+                <ImageView
+                    android:id="@+id/transitions_remix_icon"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/remixer_ic_shuffle" />
+                <TextView
+                    android:id="@+id/transitions_remix_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="9dp"
+                    android:ellipsize="end"
+                    android:importantForAccessibility="no"
+                    android:singleLine="true"
+                    android:text="@string/remixer_remix"
+                    android:textFontWeight="750"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/transitions_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:id="@+id/transitions_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="28dp">
+            <LinearLayout
+                android:id="@+id/transitions_master"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="2dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="22dp"
+                android:paddingEnd="16dp">
+                <TextView
+                    android:id="@+id/transitions_master_label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:text="@string/transitions_master"
+                    android:textAlignment="viewStart"
+                    android:textFontWeight="750"
+                    android:textSize="17sp" />
+                <com.resurrection.settings.lockwidgets.LockWidgetsSwitchView
+                    android:id="@+id/transitions_master_switch"
+                    android:layout_width="50dp"
+                    android:layout_height="30dp"
+                    android:layout_marginStart="12dp"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/transitions_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp">
+                <TextView
+                    style="@style/TransitionsHeading"
+                    android:text="@string/transitions_surfaces" />
+                <TextView
+                    style="@style/TransitionsSummary"
+                    android:text="@string/transitions_surfaces_summary" />
+                <com.resurrection.settings.nowbar.NowBarFlowLayout
+                    android:id="@+id/transitions_tabs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/transitions_deck_title"
+                        style="@style/TransitionsHeading"
+                        android:layout_width="0dp"
+                        android:layout_marginTop="0dp"
+                        android:layout_weight="1" />
+                    <TextView
+                        android:id="@+id/transitions_both"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="12dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingHorizontal="15dp"
+                        android:singleLine="true"
+                        android:text="@string/transitions_both"
+                        android:textColor="@*android:color/materialColorOnSurface"
+                        android:textFontWeight="650"
+                        android:textSize="14sp" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/transitions_effect_summary"
+                    style="@style/TransitionsSummary"
+                    android:minLines="2" />
+                <GridLayout
+                    android:id="@+id/transitions_deck"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-5dp"
+                    android:layout_marginTop="-5dp"
+                    android:layout_marginEnd="-5dp"
+                    android:layout_marginBottom="-5dp"
+                    android:columnCount="3" />
+                <TextView
+                    style="@style/TransitionsHeading"
+                    android:text="@string/transitions_speed" />
+                <TextView
+                    style="@style/TransitionsSummary"
+                    android:text="@string/transitions_speed_summary" />
+                <LinearLayout
+                    android:id="@+id/transitions_speed_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="16dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="16dp"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/transitions_speed_name"
+                            style="@style/TransitionsRowTitle"
+                            android:layout_width="0dp"
+                            android:layout_weight="1" />
+                        <TextView
+                            android:id="@+id/transitions_speed_value"
+                            style="@style/TransitionsCaption"
+                            android:layout_marginStart="12dp"
+                            android:textFontWeight="550"
+                            android:textSize="13.5sp" />
+                    </LinearLayout>
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/transitions_speed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="2dp"
+                        android:contentDescription="@string/transitions_speed"
+                        android:stepSize="5"
+                        android:valueFrom="50"
+                        android:valueTo="150"
+                        app:labelBehavior="gone"
+                        app:thumbHeight="28dp"
+                        app:thumbTrackGapSize="6dp"
+                        app:thumbWidth="6dp"
+                        app:tickVisible="false"
+                        app:trackHeight="16dp"
+                        app:trackStopIndicatorSize="0dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="16dp"
+                        android:layout_marginTop="-2dp"
+                        android:orientation="horizontal">
+                        <TextView
+                            style="@style/TransitionsCaption"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:text="@string/transitions_slower" />
+                        <TextView
+                            style="@style/TransitionsCaption"
+                            android:text="@string/transitions_faster" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/transitions_action"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/TransitionsHeading"
+                        android:text="@string/transitions_action" />
+                    <TextView
+                        style="@style/TransitionsSummary"
+                        android:text="@string/transitions_action_summary" />
+                    <LinearLayout
+                        android:id="@+id/transitions_action_card"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+                        <LinearLayout
+                            android:id="@+id/transitions_action_group"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="4dp" />
+                        <TextView
+                            android:id="@+id/transitions_action_value"
+                            style="@style/TransitionsCaption"
+                            android:layout_marginHorizontal="4dp"
+                            android:layout_marginTop="10dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/transitions_saver"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="28dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/transitions_saver_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/transitions_ic_battery" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        style="@style/TransitionsRowTitle"
+                        android:text="@string/transitions_saver_title" />
+                    <TextView
+                        style="@style/TransitionsCaption"
+                        android:text="@string/transitions_saver_summary" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView
+                android:id="@+id/transitions_apply"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="28dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:singleLine="true"
+                android:textFontWeight="750"
+                android:textSize="16sp" />
+            <TextView
+                android:id="@+id/transitions_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="22dp"
+                android:layout_marginTop="14dp"
+                android:lineHeight="18sp"
+                android:textAlignment="viewStart"
+                android:textColor="@*android:color/materialColorOnSurfaceVariant"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

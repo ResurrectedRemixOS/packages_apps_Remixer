@@ -382,20 +382,20 @@ public class HomepageHeaderView extends LinearLayout {
         mBattery.applyColors(p);
 
         final HomepagePalette.Bar remix = p.bar(0);
-        mRemixer.setBackground(bar(p, remix));
+        mRemixer.setBackground(bar(remix));
         tint(R.id.rr_remixer_mark, remix.mark);
-        ((TextView) findViewById(R.id.rr_remixer_word)).setTextColor(p.barText);
-        ((TextView) findViewById(R.id.rr_remixer_tagline)).setTextColor(p.barSubtext);
-        pill(findViewById(R.id.rr_remixer_action), p);
+        ((TextView) findViewById(R.id.rr_remixer_word)).setTextColor(remix.ink);
+        ((TextView) findViewById(R.id.rr_remixer_tagline)).setTextColor(p.subtext);
+        pill(findViewById(R.id.rr_remixer_action), remix);
 
         final HomepagePalette.Bar device = p.bar(HomepagePalette.DEVICE);
-        mDeviceBar.setBackground(bar(p, device));
+        mDeviceBar.setBackground(bar(device));
         final TextView mark = findViewById(R.id.rr_device_bar_mark);
         mark.setTextColor(device.mark);
         mark.setShadowLayer(dp(8), 0, 0, device.glow);
-        ((TextView) findViewById(R.id.rr_device_bar_word)).setTextColor(p.barText);
-        ((TextView) findViewById(R.id.rr_device_bar_tagline)).setTextColor(p.barSubtext);
-        pill(findViewById(R.id.rr_device_bar_action), p);
+        ((TextView) findViewById(R.id.rr_device_bar_word)).setTextColor(device.ink);
+        ((TextView) findViewById(R.id.rr_device_bar_tagline)).setTextColor(p.subtext);
+        pill(findViewById(R.id.rr_device_bar_action), device);
 
         for (Group group : new Group[] {mNetwork, mApps, mDisplay, mSecurity, mAccounts,
                 mAccessibility, mSystem}) {
@@ -423,18 +423,18 @@ public class HomepageHeaderView extends LinearLayout {
         }
     }
 
-    private Drawable bar(HomepagePalette p, HomepagePalette.Bar bar) {
+    private Drawable bar(HomepagePalette.Bar bar) {
         final GradientDrawable shape = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[] {bar.top, p.barBottom});
+                new int[] {bar.top, bar.bottom});
         shape.setCornerRadius(dp(28));
         shape.setStroke(dp(1), bar.edge);
-        return new RippleDrawable(ColorStateList.valueOf(0x1FFFFFFF), shape, null);
+        return new RippleDrawable(ColorStateList.valueOf(withAlpha(bar.ink, 0.12f)), shape, null);
     }
 
-    private void pill(TextView view, HomepagePalette p) {
-        view.setBackground(round(p.pill, 100));
-        view.setTextColor(p.pillInk);
-        view.setCompoundDrawableTintList(ColorStateList.valueOf(p.pillInk));
+    private void pill(TextView view, HomepagePalette.Bar bar) {
+        view.setBackground(round(bar.pill, 100));
+        view.setTextColor(bar.pillInk);
+        view.setCompoundDrawableTintList(ColorStateList.valueOf(bar.pillInk));
     }
 
     private void tint(int id, int color) {
