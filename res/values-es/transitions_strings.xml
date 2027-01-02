@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="transitions_title">Transiciones</string>
+    <string name="transitions_summary">Efectos de apertura y cierre</string>
+    <string name="transitions_master">Usar efectos personalizados</string>
+    <string name="transitions_surfaces">Aplicar a</string>
+    <string name="transitions_surfaces_summary">Cada elemento conserva sus propios efectos y velocidad</string>
+    <string name="transitions_tab_windows">Ventanas</string>
+    <string name="transitions_tab_toasts">Avisos emergentes</string>
+    <string name="transitions_tab_power">Menú de apagado</string>
+    <string name="transitions_appear">Aparición</string>
+    <string name="transitions_disappear">Desaparición</string>
+    <string name="transitions_replay">Reproducir de nuevo</string>
+    <string name="transitions_slow">Cámara lenta</string>
+    <string name="transitions_paused">En pausa</string>
+    <string name="transitions_preview_windows">Vista previa de ventanas: <xliff:g id="appear" example="Fracture">%1$s</xliff:g> al aparecer, <xliff:g id="disappear" example="Ink Bleed">%2$s</xliff:g> al desaparecer</string>
+    <string name="transitions_preview_toasts">Vista previa de avisos: <xliff:g id="appear" example="Fade">%1$s</xliff:g> al aparecer, <xliff:g id="disappear" example="Fade">%2$s</xliff:g> al desaparecer</string>
+    <string name="transitions_preview_power">Vista previa del menú de apagado: <xliff:g id="appear" example="Zoom">%1$s</xliff:g> al aparecer, <xliff:g id="disappear" example="Fade">%2$s</xliff:g> al desaparecer</string>
+    <string name="transitions_preview_toast">Operación completada</string>
+    <string name="transitions_appear_effect">Efecto de aparición</string>
+    <string name="transitions_disappear_effect">Efecto de desaparición</string>
+    <string name="transitions_both">Usar en ambos</string>
+    <string name="transitions_style_default">Predeterminado</string>
+    <string name="transitions_style_rotation">Rotación</string>
+    <string name="transitions_style_flip">Volteo</string>
+    <string name="transitions_style_zoom">Zoom</string>
+    <string name="transitions_style_slide">Deslizamiento</string>
+    <string name="transitions_style_fade">Desvanecimiento</string>
+    <string name="transitions_style_bounce">Rebote</string>
+    <string name="transitions_style_pixel_dissolve">Disolución de píxeles</string>
+    <string name="transitions_style_fracture">Fractura</string>
+    <string name="transitions_style_liquid_peel">Desprendimiento líquido</string>
+    <string name="transitions_style_gravity_well">Pozo gravitatorio</string>
+    <string name="transitions_style_prism_shift">Desplazamiento prismático</string>
+    <string name="transitions_style_domino">Dominó</string>
+    <string name="transitions_style_ink_bleed">Mancha de tinta</string>
+    <string name="transitions_style_time_echo">Eco temporal</string>
+    <string name="transitions_style_default_summary">Mantiene la animación original de Android o RR.</string>
+    <string name="transitions_style_rotation_summary">Gira y se desvanece alrededor del centro.</string>
+    <string name="transitions_style_flip_summary">Se pliega horizontalmente hacia dentro y después se despliega.</string>
+    <string name="transitions_style_zoom_summary">Cambia de tamaño suavemente desde el centro.</string>
+    <string name="transitions_style_slide_summary">Se desliza verticalmente mientras se desvanece.</string>
+    <string name="transitions_style_fade_summary">Aparece o desaparece gradualmente sin desplazarse.</string>
+    <string name="transitions_style_bounce_summary">Aumenta y reduce su tamaño con un ligero rebote al aparecer.</string>
+    <string name="transitions_style_pixel_dissolve_summary">Las superficies se disuelven en pequeños cuadrados y se reconstruyen en sentido inverso.</string>
+    <string name="transitions_style_fracture_summary">Las superficies se fragmentan en trozos de cristal y se reconstruyen en sentido inverso.</string>
+    <string name="transitions_style_liquid_peel_summary">Las superficies se enrollan desde la esquina inferior derecha y vuelven a su posición.</string>
+    <string name="transitions_style_gravity_well_summary">Las superficies giran en espiral hacia un punto luminoso del color de acento del sistema y se despliegan en sentido inverso.</string>
+    <string name="transitions_style_prism_shift_summary">Las superficies se dividen en bandas de colores y se pliegan formando un haz diagonal del color de acento del sistema.</string>
+    <string name="transitions_style_domino_summary">Las piezas se inclinan hacia atrás formando una onda diagonal y muestran sus bordes con el color de acento del sistema.</string>
+    <string name="transitions_style_ink_bleed_summary">Las superficies se concentran en una gota del color de acento del sistema y vuelven a expandirse.</string>
+    <string name="transitions_style_time_echo_summary">Tres copias translúcidas dejan una estela hasta un punto de luz del color de acento del sistema.</string>
+    <string name="transitions_speed">Velocidad</string>
+    <string name="transitions_speed_summary">Para la aparición y la desaparición</string>
+    <string name="transitions_speed_value"><xliff:g id="speed" example="1.0">%1$s</xliff:g>×</string>
+    <string name="transitions_slower">Más lento</string>
+    <string name="transitions_faster">Más rápido</string>
+    <string name="transitions_action">Botones de acción</string>
+    <string name="transitions_action_summary">Qué hace un botón del menú de apagado mientras se mantiene pulsado</string>
+    <string name="transitions_action_scale">Escala</string>
+    <string name="transitions_action_default_value">Pulsación original</string>
+    <string name="transitions_action_scale_value">Se reduce mientras se mantiene pulsado</string>
+    <string name="transitions_action_fade_value">Se oscurece mientras se mantiene pulsado</string>
+    <string name="transitions_saver_title">En pausa por el Ahorro de batería</string>
+    <string name="transitions_saver_summary">Tus ajustes seguirán guardados.</string>
+    <string name="transitions_windows_note">La vista previa del gesto de retroceso se desactiva cuando hay un efecto de desaparición activo. Las ventanas emergentes y los diálogos dentro de las aplicaciones mantienen su animación original.</string>
+    <string name="transitions_toasts_note">Los avisos son breves, por lo que el efecto se reproduce dentro del propio aviso.</string>
+</resources>
